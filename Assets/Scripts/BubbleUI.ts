@@ -67,7 +67,15 @@ export class BubbleUI {
     const size = Math.max(0.85, Math.min(2.4, d.length / 125))
     const t = this.root.getTransform()
     const right = new vec3(d.z, 0, -d.x).normalize()
-    t.setWorldPosition(above.add(right.uniformScale(6 * size * this.side)).add(new vec3(0, 7 * size, 0)))
+    const p = head.getInvertedWorldTransform().multiplyPoint(above.add(right.uniformScale(6 * size * this.side)).add(new vec3(0, 7 * size, 0)))
+    // The whole bubble stays readable: it slides in from the edge of the view, unless Roachy is far outside.
+    const wide = Math.max(0, -p.z * 0.285 - 14.8 * size)
+    const high = Math.max(0, -p.z * 0.3 - 6 * size)
+    if (p.z < 0 && Math.abs(p.x) < -p.z * 0.6) {
+      p.x = Math.max(-wide, Math.min(wide, p.x))
+      p.y = Math.min(high, p.y)
+    }
+    t.setWorldPosition(head.getWorldTransform().multiplyPoint(p))
     t.setLocalScale(vec3.one().uniformScale(size))
     t.setWorldRotation(head.getWorldRotation())
   }

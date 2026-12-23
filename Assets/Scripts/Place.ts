@@ -199,11 +199,14 @@ export class SurfacePad {
 
   listen(): void {
     this.interactable.onTriggerStart.add((e: InteractorEvent) => {
+      if (this.holder) return
       this.holder = e.interactor
       const p = this.point
       if (p) this.onPress(p)
     })
-    const end = () => (this.holder = null)
+    const end = (e: InteractorEvent) => {
+      if (e.interactor === this.holder) this.holder = null
+    }
     this.interactable.onTriggerEnd.add(end)
     this.interactable.onTriggerEndOutside.add(end)
     this.interactable.onTriggerCanceled.add(end)
@@ -217,6 +220,10 @@ export class SurfacePad {
       this.collider.shape = this.box
     }
     this.root.enabled = on
+  }
+
+  get open(): boolean {
+    return this.root.enabled
   }
 
   /** Where you point while you pinch, as a local place. Null when you don't pinch. */

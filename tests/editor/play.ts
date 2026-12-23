@@ -49,10 +49,11 @@ const on = (x: number, y: number, z: number) => {
 }
 const step = (i: number) => {
   const s = state.surface!
-  const to = s.at.add(new vec3(0, s.kind === 'wall' ? 6 : 23, 0)).sub(state.eye)
+  const to = s.at.add(new vec3(0, s.kind === 'wall' ? 6 : Math.min(23, state.eye.sub(s.at).length * 0.11), 0)).sub(state.eye)
+  const k = Math.min(1, to.length * 0.72 / 112)
   const at = state.eye.add(to.normalize().uniformScale(Math.min(112, to.length * 0.72)))
   const d = state.eye.sub(at).normalize(), right = new vec3(d.z, 0, -d.x).normalize(), up = d.cross(right)
-  return at.add(right.uniformScale(i % 2 ? 10.8 : -10.8)).add(up.uniformScale(8 - Math.floor(i / 2) * 7.2))
+  return at.add(right.uniformScale((i % 2 ? 10.8 : -10.8) * k)).add(up.uniformScale((8 - Math.floor(i / 2) * 7.2) * k))
 }
 const tool = (x: number) => {
   const s = state.surface!, z = s.kind === 'floor' ? 28 : s.kind === 'wall' ? 24 : 17

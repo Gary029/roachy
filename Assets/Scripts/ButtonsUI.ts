@@ -18,7 +18,7 @@ function paint(v: RoundedRectangleVisual): void {
   v.defaultBaseType = v.hoveredBaseType = v.triggeredBaseType = "Color"
   v.baseDefaultColor = new vec4(0.1, 0.46, 0.43, 1)
   v.baseHoveredColor = new vec4(0.16, 0.7, 0.64, 1)
-  v.baseTriggeredColor = new vec4(0.86, 0.46, 0.16, 1)
+  v.baseTriggeredColor = new vec4(0.3, 0.86, 0.78, 1)
   v.defaultHasBorder = v.hoveredHasBorder = v.triggeredHasBorder = true
   v.defaultBorderType = v.hoveredBorderType = v.triggeredBorderType = "Color"
   v.defaultBorderSize = 0.12

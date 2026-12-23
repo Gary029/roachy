@@ -180,10 +180,13 @@ export class RoachyGuide {
     const lookPitch = Math.max(-42, Math.min(32, -Math.atan2(to.y - 14, Math.hypot(to.x, to.z)) * DEG))
     this.eyeX += (Math.max(-1, Math.min(1, (lookYaw - this.headYaw) / 22)) - this.eyeX) * follow(dt, 22)
     this.eyeY += (Math.max(-1, Math.min(1, -(lookPitch - this.headPitch) / 18)) - this.eyeY) * follow(dt, 22)
-    // While he watches the cockroach his eyes do most of it, so you still see his face.
-    const part = this.watch && !this.walkTo ? 0.5 : 1
-    this.headYaw += (lookYaw * part - this.headYaw) * follow(dt, 7)
-    this.headPitch += (lookPitch * part - this.headPitch) * follow(dt, 7)
+    // While he watches the cockroach his eyes do most of it, and his face stays turned up to you.
+    const part = this.watch && !this.walkTo ? 0.35 : 1
+    const you = user.sub(this.position)
+    const youYaw = Math.max(-55, Math.min(55, wrap(Math.atan2(you.x, you.z) - this.yaw) * DEG))
+    const youPitch = Math.max(-42, Math.min(32, -Math.atan2(you.y - 14, Math.hypot(you.x, you.z)) * DEG))
+    this.headYaw += (youYaw + (lookYaw - youYaw) * part - this.headYaw) * follow(dt, 7)
+    this.headPitch += (youPitch + (lookPitch - youPitch) * part - this.headPitch) * follow(dt, 7)
     this.pose(dt)
   }
 

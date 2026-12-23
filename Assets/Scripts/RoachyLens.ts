@@ -236,7 +236,8 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.after(wait, () => {
       if (this.stage !== "steps") return
       const eye = this.camera.getTransform().getWorldPosition()
-      const to = this.place.world(0, 0, 0).add(new vec3(0, this.place.kind === "wall" ? 6 : 23, 0)).sub(eye)
+      const flat = this.place.world(0, 0, 0)
+      const to = flat.add(new vec3(0, this.place.kind === "wall" ? 6 : Math.min(23, eye.distance(flat) * 0.11), 0)).sub(eye)
       this.ladder.open(eye.add(to.normalize().uniformScale(Math.min(112, to.length * 0.72))), eye, this.done)
     })
   }
@@ -275,7 +276,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.only(this.stopButton, this.stepsButton)
     this.newCockroach(0, -this.place.area.z * 0.2)
     // Half a metre of slow walking, unless you already stand close.
-    this.reach = Math.max(95, Math.min(125, this.userDistance() - 45))
+    this.reach = Math.max(95, Math.min(this.place.kind === "wall" ? 145 : 125, this.userDistance() - 45))
     this.task(WALK_LINE)
     this.guide.play("point")
     this.after(2.4, () => {
@@ -353,6 +354,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.watchWalking(getDeltaTime(), eye)
     this.finder.update(dt, cam)
     if (this.stage === "place") this.askPlace(dt)
+    if (this.stage === "intro") this.guide.flyAlong(this.beside(), dt)
     if (this.playing) this.playing.update(dt)
     for (const s of this.steps) if (s instanceof LightStep && s !== this.playing) s.settle(dt)
     this.talkOn(dt)
@@ -418,6 +420,8 @@ export class RoachyLens extends BaseScriptComponent implements Game {
       if (this.noteLeft <= 0 && this.job && !this.won) this.bubble.say(this.job)
     }
     this.glance -= dt
+    // While you aim at the play area, a pinch near him still belongs to the play area.
+    this.guide.interactable.enabled = !this.pad.open
     if (this.stage !== "walk up" && this.stage !== "play") return
     if (this.guide.doing !== "scared") this.standBy(false, 24)
     // He looks at you while he talks, then back at the cockroach.

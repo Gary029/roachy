@@ -25,6 +25,9 @@ export class Player {
 
   constructor() {
     this.finger.eventTimeoutMs = DEFAULT_EVENT_TIMEOUT_MS
+    // Its ray starts at the eyes, and here those are the stand-in head's, wherever the preview's camera is.
+    const eyes = {getWorldPosition: () => this.head.getWorldPosition()}
+    Object.defineProperty(this.finger, "camera", {value: eyes, configurable: true, writable: true})
     this.stand(0)
     this.lens.camera = this.head.getSceneObject()
     this.lens.forget()
@@ -160,9 +163,11 @@ export class Player {
       await nextFrame()
       const p = this.at(tool)
       const him = this.at("RealCockroach")
-      if (this.lens.place.local(p).y > 18 && Math.abs(p.x - him.x) < 1.5) lifted++
-      const goalY = lifted > 4 ? low - 4 : low + (this.lens.place.kind === "wall" ? 13 : 26)
-      const go = (v: number) => Math.max(-3, Math.min(3, v * 0.18))
+      if (this.lens.place.local(p).y > 18 && Math.abs(p.x - him.x) < 1.5) lifted += getDeltaTime()
+      const goalY = lifted > 0.07 ? low - 4 : low + (this.lens.place.kind === "wall" ? 13 : 26)
+      // The same speed on a slow computer.
+      const f = Math.min(4, getDeltaTime() * 60)
+      const go = (v: number) => Math.max(-3 * f, Math.min(3 * f, v * Math.min(0.6, 0.18 * f)))
       push.x = go(him.x - p.x)
       push.y = go(goalY - p.y)
     }

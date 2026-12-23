@@ -1,4 +1,4 @@
-import {Appear, Joint, clamp01, follow, newObject, smooth} from "./Rig"
+import {Appear, Joint, clamp01, follow, newObject, smooth, softLight} from "./Rig"
 import {Mood, Spot} from "./Rules/WalkRules"
 
 const MODEL = requireAsset("../Models/Cockroach.glb") as ObjectPrefab
@@ -55,7 +55,7 @@ export class RealCockroach {
       this.wings.push({joint: new Joint(model, "Wing_" + s), side, hind: false}, {joint: new Joint(model, "Hind_" + s), side, hind: true})
     }
     const glow = newObject("FindGlow", this.root)
-    GLOW.instantiate(glow)
+    softLight(GLOW.instantiate(glow))
     glow.getTransform().setLocalPosition(new vec3(0, 0.06, 0))
     this.glow = new Appear(glow, 0.3)
     this.appear = new Appear(this.root, 0.3)

@@ -1,6 +1,6 @@
 import {Game, Step} from "./Game"
 import {RealCockroach} from "./RealCockroach"
-import {Appear, newObject} from "./Rig"
+import {Appear, newObject, softLight} from "./Rig"
 import {CRUMBS, CalmRules, FLIGHT, checkCrumb, fleeLight, flightSpot} from "./Rules/StepRules"
 import {Spot} from "./Rules/WalkRules"
 
@@ -75,7 +75,7 @@ export class CrumbStep implements Step {
     this.target = -1
     this.used = this.eaten = 0
     this.going = this.over = false
-    g.newCockroach(-g.place.side * x * 0.6, z * 0.45)
+    g.newCockroach(-g.place.side * x * (g.place.kind === "wall" ? 0.35 : 0.6), z * 0.45)
     g.house.show(true)
     g.pad.show(true)
     g.pad.onPress = (p) => this.drop(p)
@@ -160,7 +160,7 @@ export class LightStep implements Step {
     TORCH.instantiate(torch)
     this.torch = new Appear(torch, 0.3)
     const pool = newObject("LightPool" + count, g.place.root)
-    POOL.instantiate(pool)
+    softLight(POOL.instantiate(pool))
     this.pool = new Appear(pool, 0.18, 1.1)
   }
 
@@ -171,11 +171,13 @@ export class LightStep implements Step {
     while (this.others.length < this.count - 1) this.others.push(new RealCockroach(g.place.root, "Cousin" + (this.others.length + 1)))
     this.over = this.lit = false
     this.out = [g.roach, ...this.others]
-    g.newCockroach(-g.place.side * x * 0.55, z * 0.4)
+    // On a wall Roachy floats in front of it, so they start further from him.
+    const clear = g.place.kind === "wall" ? 0.28 * x * g.place.side : 0
+    g.newCockroach(clear - g.place.side * x * 0.55, z * 0.4)
     const spots = [[-0.1, 0.55], [-0.75, 0.05], [-0.2, 0.05]]
     this.others.forEach((r, i) => {
       r.appear.size = g.bigger
-      r.place(spots[i][0] * x * g.place.side, spots[i][1] * z, 120 + i * 70)
+      r.place(clear + spots[i][0] * x * g.place.side, spots[i][1] * z, 120 + i * 70)
     })
     g.house.show(true)
     g.pad.show(true)

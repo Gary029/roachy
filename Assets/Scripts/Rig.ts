@@ -119,3 +119,10 @@ export function newObject(name: string, parent: SceneObject | null): SceneObject
   if (parent) o.setParent(parent)
   return o
 }
+
+/** Soft see-through light must not hide what is behind its empty corners. */
+export function softLight(root: SceneObject): void {
+  const visual = root.getComponent("Component.RenderMeshVisual") as RenderMeshVisual | null
+  for (let i = 0; visual && i < visual.getMaterialsCount(); i++) visual.getMaterial(i).mainPass.depthWrite = false
+  for (const c of root.children) softLight(c)
+}

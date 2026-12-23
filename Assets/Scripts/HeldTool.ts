@@ -53,17 +53,19 @@ export class HeldTool {
     this.interactable = root.createComponent(Interactable.getTypeName()) as Interactable
     this.interactable.colliders = [collider]
     this.interactable.enableInstantDrag = true
-    this.interactable.allowMultipleInteractors = false
+    // The other hand may point at it too; whoever pinches first holds it.
+    this.interactable.allowMultipleInteractors = true
   }
 
   /** Call from OnStartEvent. */
   listen(): void {
     this.interactable.onTriggerStart.add((e: InteractorEvent) => {
+      if (this.holder) return
       this.holder = e.interactor
       this.onGrab()
     })
-    const end = () => {
-      if (!this.holder) return
+    const end = (e: InteractorEvent) => {
+      if (!this.holder || e.interactor !== this.holder) return
       this.holder = null
       this.onRelease()
     }

@@ -46,6 +46,8 @@ export class LadderUI {
   /** at: the middle of the menu. */
   open(at: vec3, eye: vec3, done: boolean[]): void {
     this.root.setWorldPosition(at)
+    // Always looks the same size, from near or far.
+    this.root.setLocalScale(vec3.one().uniformScale(Math.min(1, at.distance(eye) / 112)))
     this.root.setWorldRotation(quat.lookAt(eye.sub(at).normalize(), vec3.up()))
     done.forEach((d, i) => this.badges[i].show(d))
     this.next = done.indexOf(false)
