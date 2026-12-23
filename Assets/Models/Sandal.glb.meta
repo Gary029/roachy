@@ -1,0 +1,343 @@
+- !<AssetImportMetadata/b2f2e9f1-381d-4761-bb0f-d3bc07cc3eef>
+  ImportedAssetIds:
+    .hidden/Coral: !<reference> 4b880484-8dd6-4c7f-800b-ab1bfa748b80
+    26ba073d67b9d0dd: !<reference> c0578ec2-4489-45da-a2c1-6312b0795b76
+    349ca5deb4218504: !<reference> b6118e18-fa4e-4274-99d2-6afcb51c0479
+    358228879fb6d192: !<reference> e6f443cc-216d-4abd-846f-abf3037a9a47
+    484f3eaf769aafce: !<reference> d5dcf477-8ac6-459f-95a7-0a29ca6e8e0d
+    4e818cf9f9da1c1b: !<reference> c1d954a2-d820-4d5f-8c23-951911605da0
+    5343c3e16f6f4203: !<reference> e2481f4a-d4e3-4c54-b767-96fbb8acc18a
+    657c264db4d38ac9: !<reference> 37dbb976-76d1-4c01-981c-347206df8c02
+    88ab437fd121cc69: !<reference> b00a429a-13d1-4cd8-9341-f43874fae4a9
+    9b2545f95ba640ed: !<reference> c36f1f16-4cbe-42ef-ba4d-256ce6f9e080
+    Materials/Coral: !<reference> 7b0ce2ae-1042-4ced-b514-17894e1cba50
+    Materials/Coral|Coral|GraphPassInfo: !<reference> 2bad0840-d738-4aef-ab3e-1eda7c921580
+    Materials/Cream: !<reference> c6785ec3-bdde-4771-a6de-a5e3bd985c64
+    Materials/Cream|Cream|GraphPassInfo: !<reference> ab981689-e92a-492d-ac41-1717d4bde521
+    Materials/Teal: !<reference> 6bf27298-5b62-44ae-98ac-d64d7975562c
+    Materials/Teal|Teal|GraphPassInfo: !<reference> bfa7d5b0-4b1e-4eda-a4d6-a14543d19e00
+    Meshes/Bed: !<reference> 967ba8ed-74bc-41ee-9cb1-bfd2a3d792f9
+    Meshes/Dots: !<reference> f156285c-2c8e-4f6d-9410-62081922e066
+    Meshes/Mid: !<reference> 42809224-a67a-4a99-8965-5bf1c5205716
+    Meshes/Sole: !<reference> b2185cdd-9c31-4edb-96d3-cc9e8366e20d
+    Meshes/StrapL: !<reference> f0b3c8e3-ad14-4cdc-a6fe-795a56116b11
+    Meshes/StrapR: !<reference> 0341b670-e8e2-4df2-9c27-a4a71bb7dae2
+    Scene: !<reference> bd84b935-9ea2-4a98-9fed-c7735b3a37f3
+    a33ca7048c95b94d: !<reference> 7dc652fc-cdfc-444f-9f12-23aaecd6f4c6
+    ab8217adee7e30b7: !<reference> e18fe512-ab50-48ac-bb0f-2f8522da31c1
+    b33fb3f6a88f9c20: !<reference> 9fdfcbd0-28f2-4f3a-a1f5-1fd568984ac9
+    b39fe8bb94a38b93: !<reference> 11e7ac32-10da-4ca7-a4cb-34ffd0f5abbc
+    b3bbfb50f475236f: !<reference> 12303276-e684-4d9d-b3c6-10cd0a3e196e
+    c49ec20fd8cd6a7a: !<reference> b7785b28-ba9b-40a5-a6f4-36b30ac75f6f
+    c6c8a4bbb7818272: !<reference> b507baeb-9af7-44d4-acb9-05cdc3b4064b
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> bd84b935-9ea2-4a98-9fed-c7735b3a37f3
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> b13d3bb6-1e38-4c46-9cbe-b3fb39f67dd2
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/11e7ac32-10da-4ca7-5b34-cb002f0a5443>
+  PrefabRemaps:
+    []
+  Name: Mid
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9fdfcbd0-28f2-4f3a-5e0a-e02a9767b536
+- !<SceneObject/12303276-e684-4d9d-4c39-ef32f5c1e691>
+  PrefabRemaps:
+    []
+  Name: Dots
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e18fe512-ab50-48ac-44f0-d07add25ce3e
+- !<SceneObject/37dbb976-76d1-4c01-67e3-cb8df92073fd>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c1d954a2-d820-4d5f-73dc-6ae6ee9fa25f
+  Components:
+    []
+- !<SceneObject/7dc652fc-cdfc-444f-60ed-dc5513290b39>
+  PrefabRemaps:
+    []
+  Name: Sole
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b7785b28-ba9b-40a5-590b-c94cf538a090
+- !<RenderMeshVisual/9fdfcbd0-28f2-4f3a-5e0a-e02a9767b536>
+  PrefabRemaps:
+    []
+  Name: Mid
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c6785ec3-bdde-4771-a6de-a5e3bd985c64
+  Mesh: !<reference> 42809224-a67a-4a99-8965-5bf1c5205716
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/b00a429a-13d1-4cd8-6cbe-0bc78b051b56>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 37dbb976-76d1-4c01-67e3-cb8df92073fd
+  Components:
+    []
+- !<ObjectPrefabAssetData/b13d3bb6-1e38-4c46-9cbe-b3fb39f67dd2>
+  Prototype: !<ObjectOwner/ecf8d4a7-75be-42db-8ea3-36c2a75558ce>
+    PackagePath: ""
+    objects:
+      - !<own> c0578ec2-4489-45da-5d3e-9ced4f86a489
+- !<SceneObject/b507baeb-9af7-44d4-5346-fa323c4bf9b4>
+  PrefabRemaps:
+    []
+  Name: Bed
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e6f443cc-216d-4abd-7b90-540cfc8565b8
+- !<SceneObject/b6118e18-fa4e-4274-662d-95034ae3fb86>
+  PrefabRemaps:
+    []
+  Name: StrapR
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c36f1f16-4cbe-42ef-45b2-da9319061f7f
+- !<RenderMeshVisual/b7785b28-ba9b-40a5-590b-c94cf538a090>
+  PrefabRemaps:
+    []
+  Name: Sole
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 7b0ce2ae-1042-4ced-b514-17894e1cba50
+  Mesh: !<reference> b2185cdd-9c31-4edb-96d3-cc9e8366e20d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/c0578ec2-4489-45da-5d3e-9ced4f86a489>
+  PrefabRemaps:
+    []
+  Name: Sandal
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> b00a429a-13d1-4cd8-6cbe-0bc78b051b56
+  Components:
+    []
+- !<SceneObject/c1d954a2-d820-4d5f-73dc-6ae6ee9fa25f>
+  PrefabRemaps:
+    []
+  Name: Sandal
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> b507baeb-9af7-44d4-5346-fa323c4bf9b4
+    - !<own> 12303276-e684-4d9d-4c39-ef32f5c1e691
+    - !<own> 11e7ac32-10da-4ca7-5b34-cb002f0a5443
+    - !<own> 7dc652fc-cdfc-444f-60ed-dc5513290b39
+    - !<own> e2481f4a-d4e3-4c54-4898-690447533e75
+    - !<own> b6118e18-fa4e-4274-662d-95034ae3fb86
+  Components:
+    []
+- !<RenderMeshVisual/c36f1f16-4cbe-42ef-45b2-da9319061f7f>
+  PrefabRemaps:
+    []
+  Name: StrapR
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6bf27298-5b62-44ae-98ac-d64d7975562c
+  Mesh: !<reference> 0341b670-e8e2-4df2-9c27-a4a71bb7dae2
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/d5dcf477-8ac6-459f-6a58-f5d6359171f2>
+  PrefabRemaps:
+    []
+  Name: StrapL
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6bf27298-5b62-44ae-98ac-d64d7975562c
+  Mesh: !<reference> f0b3c8e3-ad14-4cdc-a6fe-795a56116b11
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/e18fe512-ab50-48ac-44f0-d07add25ce3e>
+  PrefabRemaps:
+    []
+  Name: Dots
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c6785ec3-bdde-4771-a6de-a5e3bd985c64
+  Mesh: !<reference> f156285c-2c8e-4f6d-9410-62081922e066
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/e2481f4a-d4e3-4c54-4898-690447533e75>
+  PrefabRemaps:
+    []
+  Name: StrapL
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d5dcf477-8ac6-459f-6a58-f5d6359171f2
+- !<RenderMeshVisual/e6f443cc-216d-4abd-7b90-540cfc8565b8>
+  PrefabRemaps:
+    []
+  Name: Bed
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 7b0ce2ae-1042-4ced-b514-17894e1cba50
+  Mesh: !<reference> 967ba8ed-74bc-41ee-9cb1-bfd2a3d792f9
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

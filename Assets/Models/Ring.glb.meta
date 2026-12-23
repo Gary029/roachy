@@ -1,0 +1,144 @@
+- !<AssetImportMetadata/4d79a454-8cfe-4567-9a0d-b4ff31faa866>
+  ImportedAssetIds:
+    .hidden/RingGold: !<reference> 21e5904d-eff6-466c-841b-4145666a20d2
+    0ef579622574aa64: !<reference> 4d380977-6ff6-4139-a91e-a1b6e30a279d
+    26ba073d67b9d0dd: !<reference> e0bcee46-d47c-4441-af81-ecc2fd654970
+    3f7790e0dd44cd04: !<reference> 45ca5d43-127b-4864-9373-acfbdb7dcff8
+    657c264db4d38ac9: !<reference> d2415547-ad0b-41a9-b8fa-2ea326842993
+    7b24fb4127982c62: !<reference> ae747d24-ba16-430f-a678-fca99eda2769
+    88ab437fd121cc69: !<reference> d6058f9d-1f76-4d03-8542-baae3ba94f50
+    Materials/RingGold: !<reference> 355e96ac-a477-45fe-94d4-a990d5e6e794
+    Materials/RingGold|RingGold|GraphPassInfo: !<reference> 43743ff6-0a46-42fd-bbaf-0f3ed31ca16d
+    Meshes/RingMesh: !<reference> d3166ff4-fd39-4d67-b617-6af3e3dd6afa
+    Scene: !<reference> b67cd467-23f6-4c11-bc7c-661e87bd43a2
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> b67cd467-23f6-4c11-bc7c-661e87bd43a2
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 53d33d68-dffe-4a93-9ca8-558abcf11428
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/45ca5d43-127b-4864-6c8c-530424823007>
+  PrefabRemaps:
+    []
+  Name: RingMesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ae747d24-ba16-430f-5987-03566125d896
+- !<SceneObject/4d380977-6ff6-4139-56e1-5e491cf5d862>
+  PrefabRemaps:
+    []
+  Name: Ring
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 45ca5d43-127b-4864-6c8c-530424823007
+  Components:
+    []
+- !<ObjectPrefabAssetData/53d33d68-dffe-4a93-9ca8-558abcf11428>
+  Prototype: !<ObjectOwner/8f1de567-1c22-4009-bf24-e39517ff37a3>
+    PackagePath: ""
+    objects:
+      - !<own> e0bcee46-d47c-4441-507e-133d029ab68f
+- !<RenderMeshVisual/ae747d24-ba16-430f-5987-03566125d896>
+  PrefabRemaps:
+    []
+  Name: RingMesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 355e96ac-a477-45fe-94d4-a990d5e6e794
+  Mesh: !<reference> d3166ff4-fd39-4d67-b617-6af3e3dd6afa
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/d2415547-ad0b-41a9-4705-d15cd97bd66c>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 4d380977-6ff6-4139-56e1-5e491cf5d862
+  Components:
+    []
+- !<SceneObject/d6058f9d-1f76-4d03-7abd-4551c456b0af>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d2415547-ad0b-41a9-4705-d15cd97bd66c
+  Components:
+    []
+- !<SceneObject/e0bcee46-d47c-4441-507e-133d029ab68f>
+  PrefabRemaps:
+    []
+  Name: Ring
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d6058f9d-1f76-4d03-7abd-4551c456b0af
+  Components:
+    []

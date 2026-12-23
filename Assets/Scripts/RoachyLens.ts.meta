@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/8948c6b0-6459-40d7-8326-53fe41e33026>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 32201e27-e93a-42a6-89d3-6b6a04e2598e
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 32201e27-e93a-42a6-89d3-6b6a04e2598e
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 0ee7c58d-925f-4d98-b0ff-190f2b25c083
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/0ee7c58d-925f-4d98-b0ff-190f2b25c083>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 4b80c471-0306-4c53-a76a-e67684eb5ce4
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    tableDistance: false
+    tableY: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      tableY: !<float> -75.000000
+      tableDistance: !<float> 235.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input SceneObject camera {\"hint\":\"The camera object that follows the user's head\"}"
+    - '// @input float tableY = -75 {"hint":"Height of the virtual table top, in cm from the starting eye height"}'
+    - '// @input float tableDistance = 235 {"hint":"Distance of the table centre from the start, in cm"}'

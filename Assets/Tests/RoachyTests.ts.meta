@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/4736f0aa-7d3c-42aa-bcbd-438f9d997713>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 09fbb3b6-56b9-454a-ba12-71732f03433b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 09fbb3b6-56b9-454a-ba12-71732f03433b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 71d0c8f4-6c57-4f39-8d17-add5b813e5a6
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/71d0c8f4-6c57-4f39-8d17-add5b813e5a6>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 0cce37c8-6b06-4781-ba43-a184eb70a6cc
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    runAll: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - runAll: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input bool runAll = true {"hint":"Runs every scenario one after the other when the Lens starts, without the LEAF panel"}'

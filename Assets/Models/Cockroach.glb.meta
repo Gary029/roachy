@@ -1,0 +1,1031 @@
+- !<AssetImportMetadata/afd223d0-3c05-4c9e-b5fe-7903712350d2>
+  ImportedAssetIds:
+    .hidden/Cockroach: !<reference> 57b76b18-dff7-42dc-b4e8-7bfc90aebea9
+    011d934e5e0ac864: !<reference> 2dd5e0da-5821-4d52-b827-5406ea561d21
+    040bba180c645411: !<reference> 86a6a83f-0a1a-416d-8677-c00e393e8f9e
+    06a1eb903d195a79: !<reference> ac80750a-5127-49fd-9849-dabdb723242f
+    0cb562ef32e9d2c0: !<reference> eb091419-fdcf-4b7e-b353-4aaafa48d5b8
+    12f200753a346c55: !<reference> e162b5cb-d43a-4fbe-8817-4c0dbd5f033b
+    1e5fdf3ca76bc8a7: !<reference> 8a97aa23-1b41-46db-b0ca-d289604dac14
+    1fff9364521ad20d: !<reference> 7bf8a220-5e24-4877-8e3c-b8509c7b6882
+    24a625fbf9e18e76: !<reference> ab68afd9-a52a-42f0-8c53-31bc9dcd68fd
+    26ba073d67b9d0dd: !<reference> d1a18892-3037-4129-8c1a-46e0b9230cd5
+    28da563f5f14403b: !<reference> af125902-7fda-4372-9cb5-560374e670a8
+    2a1f3280fb52f67f: !<reference> dee9ec55-4af2-4e0f-8881-cb971c093dfa
+    2ca44daebe659cd1: !<reference> c27eeba8-4223-425c-83ed-50e9ddd75993
+    30d1aaffd723c97f: !<reference> 6c2070c2-93eb-4cb0-b13c-d066d2b91daf
+    3156c3b9250bfad4: !<reference> 43d337bd-8d40-4c68-93ab-c3792da55dc6
+    3ad108d98dac5d19: !<reference> 0ff26be5-0d5f-46fd-a16a-2eba47fb65de
+    3bad314fb67d9fd9: !<reference> ee8f19fb-538b-43e8-8878-eb6f8b7d0d58
+    40c94bb331c6eabb: !<reference> d4502f2a-0600-4c9b-af59-0cbaa33115aa
+    40f0ac1ded249e61: !<reference> d9d91cb9-f814-4c37-b3e6-541ac2206514
+    4baa0373feb01f73: !<reference> 26429dfc-4d56-4f05-a929-a4e99df6129a
+    4bc177aab268889b: !<reference> 1612abe9-6d08-451e-85e6-64033b9c0c01
+    4c970816c37f0401: !<reference> eba3630f-49b6-4185-b7ab-83f404ad1d5f
+    4fff4d89db4119ba: !<reference> 16faf236-6014-4c80-ace1-0d3420df845f
+    533095645d06d5b3: !<reference> 4709317c-9e15-48be-9dfb-3155b1f7422f
+    5c252470078a600b: !<reference> cefd6556-87b3-4a7f-b9fd-669df63194a7
+    5f027c68e9654182: !<reference> 522f360d-f1a6-4857-97bc-6fe44abee4e5
+    600c0ba870d48586: !<reference> 2c17fe39-100d-48bf-8876-35f1afd61463
+    6178d592ca1c5565: !<reference> 3ba4d446-5b66-4c97-a668-fd312f596a60
+    61d6a4e7e951fad8: !<reference> 56e3b069-52ee-44b0-abba-cd23503fb6ae
+    657c264db4d38ac9: !<reference> f46a3059-966b-4582-b3ea-011fb5f0248b
+    675c130143e7ce3b: !<reference> 986c6f3d-f138-4224-9222-be312ac49ed5
+    7e99da0525770411: !<reference> 4195db55-f4af-4bec-b6dd-305309df631d
+    821b6f66ce5be02f: !<reference> a1be7293-be06-4af7-a6d2-95e04c7d32b7
+    8633d43b839e3cb0: !<reference> 6302085d-e5b1-4c15-885c-f84362150c72
+    86cc70fe77d5ae35: !<reference> 8c28e1f7-eedd-40f8-8468-4a63bb68aab3
+    88ab437fd121cc69: !<reference> dab5d7b9-d8bd-4cc3-ab22-487629878c35
+    8aaf887a46118eaa: !<reference> 50ab5933-a52e-4f21-94c6-603eb5b2563e
+    8d335417c6bfb608: !<reference> 5682ddab-3cc8-41c0-8823-64ad55ce4ca0
+    996f3f33e0c89743: !<reference> c9d71b2b-f390-4ee0-b796-ff44d4b8b372
+    9b43070b9bb2293c: !<reference> 654d9d9a-35af-4267-8deb-4eee05127ecb
+    Materials/Cockroach: !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+    Materials/Cockroach|Cockroach|GraphPassInfo: !<reference> 60a04d4e-4c47-4c96-bba8-3b5ff6c1f4b1
+    Meshes/Body_mesh: !<reference> e8f4f51c-abba-4cb8-8197-d2aed7cadfcf
+    Meshes/Feeler_L_mesh: !<reference> 8dfcb5c6-8921-4d9c-812a-8646ce66ac39
+    Meshes/Feeler_L_tip_mesh: !<reference> b928f33f-0ada-4911-9df0-eec01ea43e13
+    Meshes/Feeler_R_mesh: !<reference> ee54cdde-5db5-48c7-8a6e-d84ca5a40762
+    Meshes/Feeler_R_tip_mesh: !<reference> fc1c2fcc-96ec-4554-945c-e974a15e6013
+    Meshes/Leg_Back_L_knee_mesh: !<reference> f726d72d-255f-4c36-a7a1-669b150004ce
+    Meshes/Leg_Back_L_mesh: !<reference> e2d30020-e4c9-451d-b661-ecf17a11ad06
+    Meshes/Leg_Back_R_knee_mesh: !<reference> 49948929-fe66-4b2a-b325-5df23c168c66
+    Meshes/Leg_Back_R_mesh: !<reference> c41ceec5-f80d-4ec7-be56-52f4caeed269
+    Meshes/Leg_Front_L_knee_mesh: !<reference> 88486db8-3e03-4352-90a9-a6814a20ee36
+    Meshes/Leg_Front_L_mesh: !<reference> 77eae6b1-c241-40b3-ad0b-3dbc1fac3585
+    Meshes/Leg_Front_R_knee_mesh: !<reference> 767eca2c-524a-47ff-ab82-ea78803c9623
+    Meshes/Leg_Front_R_mesh: !<reference> 4b6f9947-4787-48a5-bcf8-b631ccb4eaca
+    Meshes/Leg_Mid_L_knee_mesh: !<reference> 26576146-1635-4729-97fe-10e1c5db8234
+    Meshes/Leg_Mid_L_mesh: !<reference> b310b80e-2f61-4bb7-a561-e649783fdc39
+    Meshes/Leg_Mid_R_knee_mesh: !<reference> 29304a0a-4b84-4ea7-9088-c69064a017d5
+    Meshes/Leg_Mid_R_mesh: !<reference> f58494de-363e-43b3-8c6d-d5b9d63d7992
+    Scene: !<reference> c69e3401-da7b-43e5-9945-a44ffbd140a5
+    Textures/CockroachColour: !<reference> e1766e11-6df1-40f9-97df-c1b08f8f6878
+    Textures/CockroachNormal: !<reference> 509fcf80-5cbc-4af8-a10f-77dad26b39b1
+    Textures/CockroachRough: !<reference> 2b34f01a-4376-40a8-b094-b21274ebf2a8
+    a6759e7e863ed54a: !<reference> 3637a58d-dad1-4987-b6f2-0bb9f395b862
+    aac81b2bf217bb51: !<reference> 96843ebf-b153-4bc4-8129-637b658a1466
+    ae83d2831932f208: !<reference> a2a1525e-7194-463e-ac67-0f7ef994ad4a
+    b3fc4bb5e54e171a: !<reference> 046f16a5-1a1c-49f0-bb36-ff2865a9546b
+    b4bd1515a6d74260: !<reference> ff197d68-2210-4a7c-86d9-a09f0e1fe992
+    c760836a2e0c1166: !<reference> d1cdf5b3-906d-4fdc-a1ea-831591303d33
+    d3273fee0c97948a: !<reference> 0716a582-93c7-4fdf-b0b0-adba1a71f5e2
+    dabf214b76a4c09c: !<reference> 16078aa7-eb63-4fc2-b3d3-8ac5fbf83f22
+    deb5a7c38d4e756b: !<reference> 8195be3e-4b07-4194-a2c0-4cc05839a686
+    ed616ea4bb7f825c: !<reference> 8c933e83-1f16-49df-b3a1-1df07c1006ec
+    f33e213e9291bf91: !<reference> 657b8f25-e9a5-4f16-91bb-2cc3437a6e78
+    f6c4b6aab3746722: !<reference> 8b74efe6-2d70-4230-b0e4-a90b7527ff4c
+    f74911045d709cd6: !<reference> b5562e35-ced1-4d45-a28c-fd0127595c8d
+    f9c76b3003490c9b: !<reference> f3b23482-4a58-470a-ae4b-e1aa9b4a2c09
+    f9dee385501378c6: !<reference> 7dae6318-553e-4a17-81d6-1c4afa4fd2b0
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> c69e3401-da7b-43e5-9945-a44ffbd140a5
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> bc4d9476-342e-4099-90ce-899e982056f4
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      png: Performance Compression
+    Overrides:
+      {}
+- !<SceneObject/046f16a5-1a1c-49f0-44c9-00d79a56ab94>
+  PrefabRemaps:
+    []
+  Name: Feeler_L_tip_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8c28e1f7-eedd-40f8-7b97-b59c4497554c
+- !<SceneObject/0716a582-93c7-4fdf-4f4f-5245e58e0a1d>
+  PrefabRemaps:
+    []
+  Name: Body_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d1cdf5b3-906d-4fdc-5e15-7cea6ecfc2cc
+- !<SceneObject/0ff26be5-0d5f-46fd-5e95-d145b8049a21>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_L_knee
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.680000, y: 0.280000, z: -0.100000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> eba3630f-49b6-4185-4854-7c0bfb52e2a0
+  Components:
+    []
+- !<SceneObject/16078aa7-eb63-4fc2-4c2c-753a0407c0dd>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_R_knee_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b5562e35-ced1-4d45-5d73-02fed8a6a372
+- !<RenderMeshVisual/1612abe9-6d08-451e-7a19-9bfcc463f3fe>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> f58494de-363e-43b3-8c6d-d5b9d63d7992
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/16faf236-6014-4c80-531e-f2cbdf207ba0>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_R_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> af125902-7fda-4372-634a-a9fc8b198f57
+- !<SceneObject/26429dfc-4d56-4f05-56d6-5b166209ed65>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_R_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4195db55-f4af-4bec-4922-cfacf6209ce2
+- !<SceneObject/2c17fe39-100d-48bf-7789-ca0e5029eb9c>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.270000, y: 0.220000, z: 1.120000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5682ddab-3cc8-41c0-77dc-9b52aa31b35f
+    - !<own> ac80750a-5127-49fd-67b6-254248dcdbd0
+  Components:
+    []
+- !<RenderMeshVisual/2dd5e0da-5821-4d52-47d8-abf915a9e2de>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> e2d30020-e4c9-451d-b661-ecf17a11ad06
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/3637a58d-dad1-4987-490d-f4460c6a479d>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_R_knee
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.510000, y: 0.200000, z: 0.500000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d4502f2a-0600-4c9b-50a6-f3455cceea55
+  Components:
+    []
+- !<SceneObject/3ba4d446-5b66-4c97-5997-02ced0a6959f>
+  PrefabRemaps:
+    []
+  Name: Feeler_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.100000, y: 0.330000, z: 1.880000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> dee9ec55-4af2-4e0f-777e-3468e3f6c205
+    - !<own> 986c6f3d-f138-4224-6ddd-41ced53b612a
+  Components:
+    []
+- !<RenderMeshVisual/4195db55-f4af-4bec-4922-cfacf6209ce2>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> c41ceec5-f80d-4ec7-be56-52f4caeed269
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/43d337bd-8d40-4c68-6c54-3c86d25aa239>
+  PrefabRemaps:
+    []
+  Name: Feeler_R_tip_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a1be7293-be06-4af7-592d-6a1fb382cd48
+- !<SceneObject/4709317c-9e15-48be-6204-ceaa4e08bdd0>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.340000, y: 0.220000, z: -0.080000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 522f360d-f1a6-4857-6843-901bb5411b1a
+    - !<own> 6c2070c2-93eb-4cb0-4ec3-2f992d46e250
+  Components:
+    []
+- !<SceneObject/50ab5933-a52e-4f21-6b39-9fc14a4da9c1>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_R_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1612abe9-6d08-451e-7a19-9bfcc463f3fe
+- !<SceneObject/522f360d-f1a6-4857-6843-901bb5411b1a>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_L_knee
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.720000, y: 0.340000, z: -0.540000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8c933e83-1f16-49df-4c5e-e20f83eff913
+  Components:
+    []
+- !<SceneObject/5682ddab-3cc8-41c0-77dc-9b52aa31b35f>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_L_knee
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.510000, y: 0.200000, z: 0.500000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 86a6a83f-0a1a-416d-7988-3ff1c6c17061
+  Components:
+    []
+- !<SceneObject/56e3b069-52ee-44b0-5445-32dcafc04951>
+  PrefabRemaps:
+    []
+  Name: Feeler_L_tip
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.850000, y: 0.460000, z: 1.200000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 046f16a5-1a1c-49f0-44c9-00d79a56ab94
+  Components:
+    []
+- !<RenderMeshVisual/6302085d-e5b1-4c15-77a3-07bc9deaf38d>
+  PrefabRemaps:
+    []
+  Name: Feeler_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> ee54cdde-5db5-48c7-8a6e-d84ca5a40762
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/654d9d9a-35af-4267-7214-b111faed8134>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.340000, y: 0.220000, z: 0.520000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 0ff26be5-0d5f-46fd-5e95-d145b8049a21
+    - !<own> cefd6556-87b3-4a7f-4602-996209ce6b58
+  Components:
+    []
+- !<RenderMeshVisual/657b8f25-e9a5-4f16-6e44-d33cbc859187>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_R_knee_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 767eca2c-524a-47ff-ab82-ea78803c9623
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/6c2070c2-93eb-4cb0-4ec3-2f992d46e250>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_L_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2dd5e0da-5821-4d52-47d8-abf915a9e2de
+- !<SceneObject/7bf8a220-5e24-4877-71c3-47af6384977d>
+  PrefabRemaps:
+    []
+  Name: Feeler_L_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e162b5cb-d43a-4fbe-77e8-b3f242a0fcc4
+- !<SceneObject/7dae6318-553e-4a17-7e29-e3b505b02d4f>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.340000, y: 0.220000, z: 0.520000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> eb091419-fdcf-4b7e-4cac-b55505b72a47
+    - !<own> 50ab5933-a52e-4f21-6b39-9fc14a4da9c1
+  Components:
+    []
+- !<RenderMeshVisual/8195be3e-4b07-4194-5d3f-b33fa7c65979>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_L_knee_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> f726d72d-255f-4c36-a7a1-669b150004ce
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/86a6a83f-0a1a-416d-7988-3ff1c6c17061>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_L_knee_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ff197d68-2210-4a7c-7926-5f60f1e0166d
+- !<SceneObject/8a97aa23-1b41-46db-4f35-2d769fb253eb>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_R_knee
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.720000, y: 0.340000, z: -0.540000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 16078aa7-eb63-4fc2-4c2c-753a0407c0dd
+  Components:
+    []
+- !<SceneObject/8b74efe6-2d70-4230-4f1b-56f48ad800b3>
+  PrefabRemaps:
+    []
+  Name: Cockroach
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 0716a582-93c7-4fdf-4f4f-5245e58e0a1d
+    - !<own> 96843ebf-b153-4bc4-7ed6-9c849a75eb99
+    - !<own> 3ba4d446-5b66-4c97-5997-02ced0a6959f
+    - !<own> 4709317c-9e15-48be-6204-ceaa4e08bdd0
+    - !<own> c9d71b2b-f390-4ee0-4869-00bb2b474c8d
+    - !<own> 2c17fe39-100d-48bf-7789-ca0e5029eb9c
+    - !<own> ab68afd9-a52a-42f0-73ac-ce4362329702
+    - !<own> 654d9d9a-35af-4267-7214-b111faed8134
+    - !<own> 7dae6318-553e-4a17-7e29-e3b505b02d4f
+  Components:
+    []
+- !<RenderMeshVisual/8c28e1f7-eedd-40f8-7b97-b59c4497554c>
+  PrefabRemaps:
+    []
+  Name: Feeler_L_tip_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> b928f33f-0ada-4911-9df0-eec01ea43e13
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/8c933e83-1f16-49df-4c5e-e20f83eff913>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_L_knee_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8195be3e-4b07-4194-5d3f-b33fa7c65979
+- !<SceneObject/96843ebf-b153-4bc4-7ed6-9c849a75eb99>
+  PrefabRemaps:
+    []
+  Name: Feeler_L
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -0.100000, y: 0.330000, z: 1.880000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 7bf8a220-5e24-4877-71c3-47af6384977d
+    - !<own> 56e3b069-52ee-44b0-5445-32dcafc04951
+  Components:
+    []
+- !<SceneObject/986c6f3d-f138-4224-6ddd-41ced53b612a>
+  PrefabRemaps:
+    []
+  Name: Feeler_R_tip
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.850000, y: 0.460000, z: 1.200000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 43d337bd-8d40-4c68-6c54-3c86d25aa239
+  Components:
+    []
+- !<RenderMeshVisual/a1be7293-be06-4af7-592d-6a1fb382cd48>
+  PrefabRemaps:
+    []
+  Name: Feeler_R_tip_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> fc1c2fcc-96ec-4554-945c-e974a15e6013
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a2a1525e-7194-463e-5398-f081066b52b5>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_L_knee_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 26576146-1635-4729-97fe-10e1c5db8234
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/ab68afd9-a52a-42f0-73ac-ce4362329702>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.270000, y: 0.220000, z: 1.120000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3637a58d-dad1-4987-490d-f4460c6a479d
+    - !<own> 16faf236-6014-4c80-531e-f2cbdf207ba0
+  Components:
+    []
+- !<SceneObject/ac80750a-5127-49fd-67b6-254248dcdbd0>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_L_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c27eeba8-4223-425c-7c12-af162228a66c
+- !<RenderMeshVisual/af125902-7fda-4372-634a-a9fc8b198f57>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_R_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 4b6f9947-4787-48a5-bcf8-b631ccb4eaca
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/b5562e35-ced1-4d45-5d73-02fed8a6a372>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_R_knee_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 49948929-fe66-4b2a-b325-5df23c168c66
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<ObjectPrefabAssetData/bc4d9476-342e-4099-90ce-899e982056f4>
+  Prototype: !<ObjectOwner/9ab974f8-fc60-4fb2-a11c-bca1b5640fc4>
+    PackagePath: ""
+    objects:
+      - !<own> d1a18892-3037-4129-73e5-b91f46dcf32a
+- !<RenderMeshVisual/c27eeba8-4223-425c-7c12-af162228a66c>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 77eae6b1-c241-40b3-ad0b-3dbc1fac3585
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/c9d71b2b-f390-4ee0-4869-00bb2b474c8d>
+  PrefabRemaps:
+    []
+  Name: Leg_Back_R
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.340000, y: 0.220000, z: -0.080000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8a97aa23-1b41-46db-4f35-2d769fb253eb
+    - !<own> 26429dfc-4d56-4f05-56d6-5b166209ed65
+  Components:
+    []
+- !<SceneObject/cefd6556-87b3-4a7f-4602-996209ce6b58>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_L_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f3b23482-4a58-470a-51b4-1e5564b5d3f6
+- !<SceneObject/d1a18892-3037-4129-73e5-b91f46dcf32a>
+  PrefabRemaps:
+    []
+  Name: Cockroach
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> dab5d7b9-d8bd-4cc3-54dd-b789d67873ca
+  Components:
+    []
+- !<RenderMeshVisual/d1cdf5b3-906d-4fdc-5e15-7cea6ecfc2cc>
+  PrefabRemaps:
+    []
+  Name: Body_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> e8f4f51c-abba-4cb8-8197-d2aed7cadfcf
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/d4502f2a-0600-4c9b-50a6-f3455cceea55>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_R_knee_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 657b8f25-e9a5-4f16-6e44-d33cbc859187
+- !<RenderMeshVisual/d9d91cb9-f814-4c37-4c19-abe53ddf9aeb>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_R_knee_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 29304a0a-4b84-4ea7-9088-c69064a017d5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/dab5d7b9-d8bd-4cc3-54dd-b789d67873ca>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f46a3059-966b-4582-4c15-fee04a0fdb74
+  Components:
+    []
+- !<SceneObject/dee9ec55-4af2-4e0f-777e-3468e3f6c205>
+  PrefabRemaps:
+    []
+  Name: Feeler_R_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 6302085d-e5b1-4c15-77a3-07bc9deaf38d
+- !<RenderMeshVisual/e162b5cb-d43a-4fbe-77e8-b3f242a0fcc4>
+  PrefabRemaps:
+    []
+  Name: Feeler_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 8dfcb5c6-8921-4d9c-812a-8646ce66ac39
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/eb091419-fdcf-4b7e-4cac-b55505b72a47>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_R_knee
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.680000, y: 0.280000, z: -0.100000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ee8f19fb-538b-43e8-7787-14907482f2a7
+  Components:
+    []
+- !<SceneObject/eba3630f-49b6-4185-4854-7c0bfb52e2a0>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_L_knee_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a2a1525e-7194-463e-5398-f081066b52b5
+- !<SceneObject/ee8f19fb-538b-43e8-7787-14907482f2a7>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_R_knee_mesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d9d91cb9-f814-4c37-4c19-abe53ddf9aeb
+- !<RenderMeshVisual/f3b23482-4a58-470a-51b4-1e5564b5d3f6>
+  PrefabRemaps:
+    []
+  Name: Leg_Mid_L_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> b310b80e-2f61-4bb7-a561-e649783fdc39
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/f46a3059-966b-4582-4c15-fee04a0fdb74>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8b74efe6-2d70-4230-4f1b-56f48ad800b3
+  Components:
+    []
+- !<RenderMeshVisual/ff197d68-2210-4a7c-7926-5f60f1e0166d>
+  PrefabRemaps:
+    []
+  Name: Leg_Front_L_knee_mesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6f299abd-4396-460c-a829-06f617c3200b
+  Mesh: !<reference> 88486db8-3e03-4352-90a9-a6814a20ee36
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

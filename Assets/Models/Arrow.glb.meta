@@ -1,0 +1,144 @@
+- !<AssetImportMetadata/9db78f2d-83e3-4010-bcf2-891af8539284>
+  ImportedAssetIds:
+    .hidden/ArrowAmber: !<reference> 9b1b70c5-4a7a-4807-ade9-9c190567909f
+    1fde30413a7cdbca: !<reference> 82f7b323-d29d-4bc1-be1c-9b8eece65124
+    26ba073d67b9d0dd: !<reference> 2e717606-0c32-4704-98cf-2046c51f0615
+    657c264db4d38ac9: !<reference> 1b14cacb-4276-46ea-b2fa-44ba617d1229
+    88ab437fd121cc69: !<reference> 544e351c-6917-4027-8405-2757edb0ada0
+    9ea8c5cc86325ce1: !<reference> 6f174113-2da6-4c62-bd94-ed443f975888
+    Materials/ArrowAmber: !<reference> 20b151e8-dbf1-4e3f-ae45-b91b0c1d246f
+    Materials/ArrowAmber|ArrowAmber|GraphPassInfo: !<reference> e181e8a6-f710-4df4-be51-0ec8abd67369
+    Meshes/ArrowMesh: !<reference> e1453f20-3e60-4d83-afd6-327044ef3f96
+    Scene: !<reference> eb811969-1de5-4d43-9b23-1ff7b7bf2970
+    f563ff0fc6a2fa42: !<reference> b4a2ce93-74fb-45c7-90d6-d6cd64a11ba1
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> eb811969-1de5-4d43-9b23-1ff7b7bf2970
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> c8327da4-a2d9-4e86-94cd-b9168a8608bc
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/1b14cacb-4276-46ea-4d05-bb459e82edd6>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 82f7b323-d29d-4bc1-41e3-64711319aedb
+  Components:
+    []
+- !<SceneObject/2e717606-0c32-4704-6730-dfb93ae0f9ea>
+  PrefabRemaps:
+    []
+  Name: Arrow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 544e351c-6917-4027-7bfa-d8a8124f525f
+  Components:
+    []
+- !<SceneObject/544e351c-6917-4027-7bfa-d8a8124f525f>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1b14cacb-4276-46ea-4d05-bb459e82edd6
+  Components:
+    []
+- !<SceneObject/6f174113-2da6-4c62-426b-12bbc068a777>
+  PrefabRemaps:
+    []
+  Name: ArrowMesh
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b4a2ce93-74fb-45c7-6f29-29329b5ee45e
+- !<SceneObject/82f7b323-d29d-4bc1-41e3-64711319aedb>
+  PrefabRemaps:
+    []
+  Name: Arrow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6f174113-2da6-4c62-426b-12bbc068a777
+  Components:
+    []
+- !<RenderMeshVisual/b4a2ce93-74fb-45c7-6f29-29329b5ee45e>
+  PrefabRemaps:
+    []
+  Name: ArrowMesh
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 20b151e8-dbf1-4e3f-ae45-b91b0c1d246f
+  Mesh: !<reference> e1453f20-3e60-4d83-afd6-327044ef3f96
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<ObjectPrefabAssetData/c8327da4-a2d9-4e86-94cd-b9168a8608bc>
+  Prototype: !<ObjectOwner/2ba4edba-96b1-4fc5-ba59-b9e1328083c8>
+    PackagePath: ""
+    objects:
+      - !<own> 2e717606-0c32-4704-6730-dfb93ae0f9ea
