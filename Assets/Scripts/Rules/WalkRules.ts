@@ -7,6 +7,8 @@ export const WALK_RULES = {
   windowSeconds: 0.5,
   /** After a run he settles again when you were calm for this long. */
   settleSeconds: 2,
+  /** Stepping back or sideways counts this much, so backing off never scares him into a run. */
+  notCloser: 0.45,
   /** A single frame faster than this is a tracking jump, not walking. */
   jumpAbove: 6
 }
@@ -23,11 +25,15 @@ export class SpeedMeter {
     this.started = false
   }
 
-  /** x and z in centimetres. */
-  step(dt: number, x: number, z: number): number {
+  /** x and z in centimetres. With a target, only walking up to it counts in full. */
+  step(dt: number, x: number, z: number, target: Spot | null = null): number {
     if (dt <= 0) return this.speed
     let metres = this.started ? Math.hypot(x - this.lastX, z - this.lastZ) / 100 : 0
     if (metres / dt > WALK_RULES.jumpAbove) metres = 0
+    if (target && this.started) {
+      const closer = Math.hypot(this.lastX - target.x, this.lastZ - target.z) - Math.hypot(x - target.x, z - target.z)
+      if (closer < metres * 100 * 0.3) metres *= WALK_RULES.notCloser
+    }
     this.lastX = x
     this.lastZ = z
     this.started = true

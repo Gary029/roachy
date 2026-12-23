@@ -3,14 +3,14 @@
     .hidden/RingGold: !<reference> 21e5904d-eff6-466c-841b-4145666a20d2
     0ef579622574aa64: !<reference> 4d380977-6ff6-4139-a91e-a1b6e30a279d
     26ba073d67b9d0dd: !<reference> e0bcee46-d47c-4441-af81-ecc2fd654970
-    3f7790e0dd44cd04: !<reference> 45ca5d43-127b-4864-9373-acfbdb7dcff8
     657c264db4d38ac9: !<reference> d2415547-ad0b-41a9-b8fa-2ea326842993
-    7b24fb4127982c62: !<reference> ae747d24-ba16-430f-a678-fca99eda2769
+    70ff5befda18678e: !<reference> ba6702cb-fa4b-4278-85b4-f7f97986486e
     88ab437fd121cc69: !<reference> d6058f9d-1f76-4d03-8542-baae3ba94f50
     Materials/RingGold: !<reference> 355e96ac-a477-45fe-94d4-a990d5e6e794
     Materials/RingGold|RingGold|GraphPassInfo: !<reference> 43743ff6-0a46-42fd-bbaf-0f3ed31ca16d
-    Meshes/RingMesh: !<reference> d3166ff4-fd39-4d67-b617-6af3e3dd6afa
+    Meshes/Ring_RingGold: !<reference> fc12e214-fb48-42c3-ae9b-7a14dd6c1a48
     Scene: !<reference> b67cd467-23f6-4c11-bc7c-661e87bd43a2
+    c0f914ad6dc45426: !<reference> 72dba8dc-e9a2-4c36-ac42-5ea3d1ce0ff4
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> b67cd467-23f6-4c11-bc7c-661e87bd43a2
   PackageType: LegacyPackage

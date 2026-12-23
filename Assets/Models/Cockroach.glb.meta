@@ -3,12 +3,14 @@
     .hidden/Cockroach: !<reference> 57b76b18-dff7-42dc-b4e8-7bfc90aebea9
     011d934e5e0ac864: !<reference> 2dd5e0da-5821-4d52-b827-5406ea561d21
     040bba180c645411: !<reference> 86a6a83f-0a1a-416d-8677-c00e393e8f9e
+    04bf905a59d7f10b: !<reference> 85c90be0-b83f-44ea-82cb-bb8e4df27850
     06a1eb903d195a79: !<reference> ac80750a-5127-49fd-9849-dabdb723242f
     0cb562ef32e9d2c0: !<reference> eb091419-fdcf-4b7e-b353-4aaafa48d5b8
+    0d23d7c18bad4bb6: !<reference> e3cfa766-b5f3-4e94-91bb-ff7ce25ecc2e
+    10e21b7abc965894: !<reference> f3ea4f88-5d4a-4dc4-9b0b-84946973b0db
     12f200753a346c55: !<reference> e162b5cb-d43a-4fbe-8817-4c0dbd5f033b
     1e5fdf3ca76bc8a7: !<reference> 8a97aa23-1b41-46db-b0ca-d289604dac14
     1fff9364521ad20d: !<reference> 7bf8a220-5e24-4877-8e3c-b8509c7b6882
-    24a625fbf9e18e76: !<reference> ab68afd9-a52a-42f0-8c53-31bc9dcd68fd
     26ba073d67b9d0dd: !<reference> d1a18892-3037-4129-8c1a-46e0b9230cd5
     28da563f5f14403b: !<reference> af125902-7fda-4372-9cb5-560374e670a8
     2a1f3280fb52f67f: !<reference> dee9ec55-4af2-4e0f-8881-cb971c093dfa
@@ -19,34 +21,43 @@
     3bad314fb67d9fd9: !<reference> ee8f19fb-538b-43e8-8878-eb6f8b7d0d58
     40c94bb331c6eabb: !<reference> d4502f2a-0600-4c9b-af59-0cbaa33115aa
     40f0ac1ded249e61: !<reference> d9d91cb9-f814-4c37-b3e6-541ac2206514
+    47eed9a6ee624246: !<reference> 8f306092-b3af-4edd-9626-99fd6610ef9e
     4baa0373feb01f73: !<reference> 26429dfc-4d56-4f05-a929-a4e99df6129a
     4bc177aab268889b: !<reference> 1612abe9-6d08-451e-85e6-64033b9c0c01
+    4c55302701b6e90c: !<reference> f9055c1a-2489-46ff-911d-8c6ef782e7d6
     4c970816c37f0401: !<reference> eba3630f-49b6-4185-b7ab-83f404ad1d5f
+    4cec634ba0bfcc8c: !<reference> 11d83e5d-2237-4470-870a-a92ddf6e667b
     4fff4d89db4119ba: !<reference> 16faf236-6014-4c80-ace1-0d3420df845f
-    533095645d06d5b3: !<reference> 4709317c-9e15-48be-9dfb-3155b1f7422f
+    5671509e67bda4a1: !<reference> 940bc870-cf62-4b8a-b3d5-f63c615880ac
     5c252470078a600b: !<reference> cefd6556-87b3-4a7f-b9fd-669df63194a7
     5f027c68e9654182: !<reference> 522f360d-f1a6-4857-97bc-6fe44abee4e5
-    600c0ba870d48586: !<reference> 2c17fe39-100d-48bf-8876-35f1afd61463
     6178d592ca1c5565: !<reference> 3ba4d446-5b66-4c97-a668-fd312f596a60
     61d6a4e7e951fad8: !<reference> 56e3b069-52ee-44b0-abba-cd23503fb6ae
     657c264db4d38ac9: !<reference> f46a3059-966b-4582-b3ea-011fb5f0248b
     675c130143e7ce3b: !<reference> 986c6f3d-f138-4224-9222-be312ac49ed5
+    7aa73928f10ebe5a: !<reference> f965430f-4629-42eb-9f24-380fda52e471
     7e99da0525770411: !<reference> 4195db55-f4af-4bec-b6dd-305309df631d
+    7ff3a5153e7faf24: !<reference> 1042d751-c97b-4abc-8e28-08f8cacf57cb
+    81ef8a0b25a8e255: !<reference> ee99003a-5773-404b-a328-a5429d87b0c6
     821b6f66ce5be02f: !<reference> a1be7293-be06-4af7-a6d2-95e04c7d32b7
     8633d43b839e3cb0: !<reference> 6302085d-e5b1-4c15-885c-f84362150c72
     86cc70fe77d5ae35: !<reference> 8c28e1f7-eedd-40f8-8468-4a63bb68aab3
     88ab437fd121cc69: !<reference> dab5d7b9-d8bd-4cc3-ab22-487629878c35
     8aaf887a46118eaa: !<reference> 50ab5933-a52e-4f21-94c6-603eb5b2563e
     8d335417c6bfb608: !<reference> 5682ddab-3cc8-41c0-8823-64ad55ce4ca0
-    996f3f33e0c89743: !<reference> c9d71b2b-f390-4ee0-b796-ff44d4b8b372
-    9b43070b9bb2293c: !<reference> 654d9d9a-35af-4267-8deb-4eee05127ecb
+    8fc6b79d8f57e64b: !<reference> a4dc1b6c-5a74-4bca-9156-a735cffaf436
+    93adf2ba5dd6030a: !<reference> 9a9b6c98-6d94-4377-b528-1189acd44c8b
     Materials/Cockroach: !<reference> 6f299abd-4396-460c-a829-06f617c3200b
     Materials/Cockroach|Cockroach|GraphPassInfo: !<reference> 60a04d4e-4c47-4c96-bba8-3b5ff6c1f4b1
+    Materials/Hindwing: !<reference> c330094d-c05e-40d4-9435-02e90a06e0fb
+    Materials/Hindwing|Hindwing|GraphPassInfo: !<reference> bb0ccd55-7a72-4fe9-ac2b-d2788fb38528
     Meshes/Body_mesh: !<reference> e8f4f51c-abba-4cb8-8197-d2aed7cadfcf
     Meshes/Feeler_L_mesh: !<reference> 8dfcb5c6-8921-4d9c-812a-8646ce66ac39
     Meshes/Feeler_L_tip_mesh: !<reference> b928f33f-0ada-4911-9df0-eec01ea43e13
     Meshes/Feeler_R_mesh: !<reference> ee54cdde-5db5-48c7-8a6e-d84ca5a40762
     Meshes/Feeler_R_tip_mesh: !<reference> fc1c2fcc-96ec-4554-945c-e974a15e6013
+    Meshes/Hind_L_mesh: !<reference> a3c5e637-5453-40bb-be55-f72f2e46aa1c
+    Meshes/Hind_R_mesh: !<reference> 75fa5739-20e8-40a7-bf75-e23dcad2927c
     Meshes/Leg_Back_L_knee_mesh: !<reference> f726d72d-255f-4c36-a7a1-669b150004ce
     Meshes/Leg_Back_L_mesh: !<reference> e2d30020-e4c9-451d-b661-ecf17a11ad06
     Meshes/Leg_Back_R_knee_mesh: !<reference> 49948929-fe66-4b2a-b325-5df23c168c66
@@ -59,25 +70,33 @@
     Meshes/Leg_Mid_L_mesh: !<reference> b310b80e-2f61-4bb7-a561-e649783fdc39
     Meshes/Leg_Mid_R_knee_mesh: !<reference> 29304a0a-4b84-4ea7-9088-c69064a017d5
     Meshes/Leg_Mid_R_mesh: !<reference> f58494de-363e-43b3-8c6d-d5b9d63d7992
+    Meshes/Wing_L_mesh: !<reference> ce38901a-599e-4800-afc9-96312af73262
+    Meshes/Wing_R_mesh: !<reference> ce9dbb33-932d-4f43-a2bc-88b6a103db6b
     Scene: !<reference> c69e3401-da7b-43e5-9945-a44ffbd140a5
     Textures/CockroachColour: !<reference> e1766e11-6df1-40f9-97df-c1b08f8f6878
+    Textures/CockroachColour1: !<reference> aaf14187-5052-46d0-b747-9acf868e3246
     Textures/CockroachNormal: !<reference> 509fcf80-5cbc-4af8-a10f-77dad26b39b1
     Textures/CockroachRough: !<reference> 2b34f01a-4376-40a8-b094-b21274ebf2a8
+    a0d6e67124002dd6: !<reference> e461712e-94bd-4812-9572-ba53d418dd9d
     a6759e7e863ed54a: !<reference> 3637a58d-dad1-4987-b6f2-0bb9f395b862
     aac81b2bf217bb51: !<reference> 96843ebf-b153-4bc4-8129-637b658a1466
+    ac9c7599528d7c39: !<reference> ac8b3f2e-e6b2-437b-a61a-0416a394c9c3
     ae83d2831932f208: !<reference> a2a1525e-7194-463e-ac67-0f7ef994ad4a
     b3fc4bb5e54e171a: !<reference> 046f16a5-1a1c-49f0-bb36-ff2865a9546b
     b4bd1515a6d74260: !<reference> ff197d68-2210-4a7c-86d9-a09f0e1fe992
+    b89afb84fe8bfb87: !<reference> 9eba7838-010f-4ab9-9a54-d03e7216279d
     c760836a2e0c1166: !<reference> d1cdf5b3-906d-4fdc-a1ea-831591303d33
     d3273fee0c97948a: !<reference> 0716a582-93c7-4fdf-b0b0-adba1a71f5e2
     dabf214b76a4c09c: !<reference> 16078aa7-eb63-4fc2-b3d3-8ac5fbf83f22
     deb5a7c38d4e756b: !<reference> 8195be3e-4b07-4194-a2c0-4cc05839a686
+    ec2915cd27df82cb: !<reference> fa5e93cf-537f-4521-b6d8-0842f751c992
     ed616ea4bb7f825c: !<reference> 8c933e83-1f16-49df-b3a1-1df07c1006ec
     f33e213e9291bf91: !<reference> 657b8f25-e9a5-4f16-91bb-2cc3437a6e78
+    f3503ba1dd9b2280: !<reference> d18bba51-1d27-4584-8ae5-27d6b182da08
     f6c4b6aab3746722: !<reference> 8b74efe6-2d70-4230-b0e4-a90b7527ff4c
     f74911045d709cd6: !<reference> b5562e35-ced1-4d45-a28c-fd0127595c8d
     f9c76b3003490c9b: !<reference> f3b23482-4a58-470a-ae4b-e1aa9b4a2c09
-    f9dee385501378c6: !<reference> 7dae6318-553e-4a17-81d6-1c4afa4fd2b0
+    fecf0c867353f865: !<reference> f323550d-b289-4766-8396-a533c6f857e9
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> c69e3401-da7b-43e5-9945-a44ffbd140a5
   PackageType: LegacyPackage

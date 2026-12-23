@@ -3,14 +3,14 @@
     .hidden/ArrowAmber: !<reference> 9b1b70c5-4a7a-4807-ade9-9c190567909f
     1fde30413a7cdbca: !<reference> 82f7b323-d29d-4bc1-be1c-9b8eece65124
     26ba073d67b9d0dd: !<reference> 2e717606-0c32-4704-98cf-2046c51f0615
+    45cf59981025f270: !<reference> 1cf0f35a-1a43-44db-b40b-b931053ac719
     657c264db4d38ac9: !<reference> 1b14cacb-4276-46ea-b2fa-44ba617d1229
     88ab437fd121cc69: !<reference> 544e351c-6917-4027-8405-2757edb0ada0
-    9ea8c5cc86325ce1: !<reference> 6f174113-2da6-4c62-bd94-ed443f975888
     Materials/ArrowAmber: !<reference> 20b151e8-dbf1-4e3f-ae45-b91b0c1d246f
     Materials/ArrowAmber|ArrowAmber|GraphPassInfo: !<reference> e181e8a6-f710-4df4-be51-0ec8abd67369
-    Meshes/ArrowMesh: !<reference> e1453f20-3e60-4d83-afd6-327044ef3f96
+    Meshes/Arrow_ArrowAmber: !<reference> f705869f-8cdf-4886-9903-c40402a955b5
     Scene: !<reference> eb811969-1de5-4d43-9b23-1ff7b7bf2970
-    f563ff0fc6a2fa42: !<reference> b4a2ce93-74fb-45c7-90d6-d6cd64a11ba1
+    bc8cd843612f4d61: !<reference> a9ea671c-3495-408e-a637-f56e4273123e
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> eb811969-1de5-4d43-9b23-1ff7b7bf2970
   PackageType: LegacyPackage

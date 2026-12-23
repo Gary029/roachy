@@ -1,0 +1,472 @@
+- !<AssetImportMetadata/198dff55-88b6-4f5f-839c-df5372a978eb>
+  ImportedAssetIds:
+    .hidden/Amber: !<reference> 31fe3604-2bc6-47d8-b38e-d125bff9e550
+    15e2c5184b8af6be: !<reference> e0652484-28e6-43d2-9b73-0e9231d5a24b
+    161220fadcb6513d: !<reference> de1d42b4-34f9-44f2-a716-0bbe2398cb2d
+    16b76338216f5ea3: !<reference> a8f1b6f9-f903-4a0d-8a2a-2514e5717ed6
+    249a394a69be5268: !<reference> 44382480-1b87-403b-b4a0-b89e661c68dd
+    26ba073d67b9d0dd: !<reference> 6b3cc780-8016-443a-89c5-52816e708870
+    3cc45425cf978cdc: !<reference> 5adc6556-de29-4f3c-87a4-43a4417ff1fb
+    42826cdacf1b4f2d: !<reference> 2325f43f-972a-4cf7-bded-58133d595cdf
+    4e657c6bef6a203b: !<reference> 1255d9fc-f31c-45fd-ba25-a129c5d47bf1
+    61509eebed47d1e8: !<reference> 369545b3-b221-4ceb-975d-1429f1075290
+    657c264db4d38ac9: !<reference> ff4592e2-49b1-42eb-bbf9-43fdb1ac1a37
+    664add93a5868279: !<reference> ae3d4dfa-b2d0-4a8b-be89-60d8fcdb4f04
+    79ee737024059483: !<reference> a25c2c9d-a91a-45ba-8155-9b1cd7c19e84
+    83bf78626bcfa44d: !<reference> 205bb108-821b-463f-b59f-2d660d42584a
+    88ab437fd121cc69: !<reference> c9ca8e2a-664f-470b-bc7c-55b55d9e1884
+    8e70ae08cd8dbde6: !<reference> 8f709b44-7cc2-4278-bbb6-f6c1dae17674
+    90700b07d5d2064a: !<reference> 4174803f-66e4-40cb-bf9c-58ca7fccda56
+    9107628ec13aba5c: !<reference> 66327127-d980-42fb-9ea9-a84c37f24509
+    92585f5e8ae3a2ba: !<reference> 39de934c-0242-4dcb-8e40-77dc230a15b0
+    Materials/Amber: !<reference> e818f969-8016-49a9-98d1-5a4c1e3f03f5
+    Materials/Amber|Amber|GraphPassInfo: !<reference> ac25fb16-c1f8-42ae-83ec-fd1f562207c8
+    Materials/Blanket: !<reference> d1ce529c-6981-445a-a736-b532d39da0b3
+    Materials/Blanket|Blanket|GraphPassInfo: !<reference> 687e1058-f15c-49aa-a984-a35506bf1596
+    Materials/Card: !<reference> 2f9d542b-35ea-4985-9f92-da7c8e547d0f
+    Materials/CardInside: !<reference> 2d74d5fb-06e5-43b4-bd18-39e3502a6e42
+    Materials/CardInside|CardInside|GraphPassInfo: !<reference> eaa275d3-f2d2-4580-882b-31df7a84690d
+    Materials/Card|Card|GraphPassInfo: !<reference> e0734494-3a46-4d0a-9f80-4565ef2cdd9c
+    Materials/Coral: !<reference> 1023a7fd-d684-4cde-973c-de2e0bf24f5c
+    Materials/Coral|Coral|GraphPassInfo: !<reference> 8f9d6273-f5a4-4414-9494-eb0f8578dc27
+    Materials/Cream: !<reference> f8e55116-8f40-4cee-a16f-beb1f5a03145
+    Materials/Cream|Cream|GraphPassInfo: !<reference> f4c49e2b-35d5-49b4-a355-d9d89cc33adb
+    Materials/LeafGreen: !<reference> 9996c3a1-aff5-4328-b515-ac5ff4819645
+    Materials/LeafGreen|LeafGreen|GraphPassInfo: !<reference> 91e41ce9-a92d-4a7e-9ce0-9517eb4a88fc
+    Materials/Teal: !<reference> 88d37a44-03d2-481c-a7a3-9cd0ca0155ce
+    Materials/Teal|Teal|GraphPassInfo: !<reference> 905ce331-f0b8-4ffc-b8a1-de198136398d
+    Materials/Wood: !<reference> 12938fde-4f68-4c42-a3d6-5d89af8ff88c
+    Materials/Wood|Wood|GraphPassInfo: !<reference> fbdfbdeb-dd76-41fd-8c2d-a72c23c64ce3
+    Meshes/Matchbox_Amber: !<reference> 583a9bd4-0860-44d7-8778-cd3bbc82cd04
+    Meshes/Matchbox_Blanket: !<reference> 82488162-4509-4046-b1c3-0b67f06f9482
+    Meshes/Matchbox_Card: !<reference> f063e6a9-6244-4011-b679-b47259aa5e4e
+    Meshes/Matchbox_CardInside: !<reference> a47f3b52-da95-4dfc-a25f-621f9c0abdcb
+    Meshes/Matchbox_Coral: !<reference> 8520fcac-ff05-40ed-aa6c-4a4e48502cb5
+    Meshes/Matchbox_Cream: !<reference> 5856b8ef-47c3-47d0-b087-9dc2ab598758
+    Meshes/Matchbox_LeafGreen: !<reference> a49b3356-dbdd-41db-bfd5-6512faebfa72
+    Meshes/Matchbox_Teal: !<reference> 02a2370e-2520-4c26-aeb8-a509971eaeb4
+    Meshes/Matchbox_Wood: !<reference> 4b7ddb2e-49d8-4374-a62c-3ab182a8113f
+    Scene: !<reference> 29aaec80-f895-464e-a4f8-30ca257a8874
+    a207c83959e4424c: !<reference> 9c6b6911-2ca9-4963-889c-3f6263be1ace
+    a92424c749b9a600: !<reference> 43eb056d-d1f5-4281-8697-1a872419c1c8
+    e2dec82d8603c5c3: !<reference> 3e405dc3-7eac-472a-805d-46771cb95e50
+    e33d8c40e309f6e7: !<reference> a6fd65c1-8b13-4dde-ae86-779e3a68c29a
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 29aaec80-f895-464e-a4f8-30ca257a8874
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 0042f55e-d5e3-4298-9b6c-6c733e623589
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/0042f55e-d5e3-4298-9b6c-6c733e623589>
+  Prototype: !<ObjectOwner/aa166536-7c0d-4fa5-b45b-67a901fce9d5>
+    PackagePath: ""
+    objects:
+      - !<own> 6b3cc780-8016-443a-763a-ad7e918f778f
+- !<RenderMeshVisual/1255d9fc-f31c-45fd-45da-5ed63a2b840e>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Coral
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1023a7fd-d684-4cde-973c-de2e0bf24f5c
+  Mesh: !<reference> 8520fcac-ff05-40ed-aa6c-4a4e48502cb5
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/205bb108-821b-463f-4a60-d299f2bda7b5>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Card
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9c6b6911-2ca9-4963-7763-c09d9c41e531
+- !<SceneObject/2325f43f-972a-4cf7-4212-a7ecc2a6a320>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Wood
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a25c2c9d-a91a-45ba-7eaa-64e3283e617b
+- !<RenderMeshVisual/369545b3-b221-4ceb-68a2-ebd60ef8ad6f>
+  PrefabRemaps:
+    []
+  Name: Matchbox_LeafGreen
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9996c3a1-aff5-4328-b515-ac5ff4819645
+  Mesh: !<reference> a49b3356-dbdd-41db-bfd5-6512faebfa72
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/39de934c-0242-4dcb-71bf-8823dcf5ea4f>
+  PrefabRemaps:
+    []
+  Name: Matchbox
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 8f709b44-7cc2-4278-4449-093e251e898b
+    - !<own> a8f1b6f9-f903-4a0d-75d5-daeb1a8e8129
+    - !<own> 205bb108-821b-463f-4a60-d299f2bda7b5
+    - !<own> e0652484-28e6-43d2-648c-f16dce2a5db4
+    - !<own> 44382480-1b87-403b-4b5f-476199e39722
+    - !<own> 66327127-d980-42fb-6156-57b3c80dbaf6
+    - !<own> 4174803f-66e4-40cb-4063-a735803325a9
+    - !<own> ae3d4dfa-b2d0-4a8b-4176-9f270324b0fb
+    - !<own> 2325f43f-972a-4cf7-4212-a7ecc2a6a320
+  Components:
+    []
+- !<RenderMeshVisual/3e405dc3-7eac-472a-7fa2-b988e346a1af>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Blanket
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d1ce529c-6981-445a-a736-b532d39da0b3
+  Mesh: !<reference> 82488162-4509-4046-b1c3-0b67f06f9482
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/4174803f-66e4-40cb-4063-a735803325a9>
+  PrefabRemaps:
+    []
+  Name: Matchbox_LeafGreen
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 369545b3-b221-4ceb-68a2-ebd60ef8ad6f
+- !<RenderMeshVisual/43eb056d-d1f5-4281-7968-e578dbe63e37>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Amber
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> e818f969-8016-49a9-98d1-5a4c1e3f03f5
+  Mesh: !<reference> 583a9bd4-0860-44d7-8778-cd3bbc82cd04
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/44382480-1b87-403b-4b5f-476199e39722>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Coral
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1255d9fc-f31c-45fd-45da-5ed63a2b840e
+- !<RenderMeshVisual/5adc6556-de29-4f3c-785b-bc5bbe800e04>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Cream
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> f8e55116-8f40-4cee-a16f-beb1f5a03145
+  Mesh: !<reference> 5856b8ef-47c3-47d0-b087-9dc2ab598758
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/66327127-d980-42fb-6156-57b3c80dbaf6>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Cream
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5adc6556-de29-4f3c-785b-bc5bbe800e04
+- !<SceneObject/6b3cc780-8016-443a-763a-ad7e918f778f>
+  PrefabRemaps:
+    []
+  Name: Matchbox
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c9ca8e2a-664f-470b-4383-aa4aa261e77b
+  Components:
+    []
+- !<SceneObject/8f709b44-7cc2-4278-4449-093e251e898b>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Amber
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 43eb056d-d1f5-4281-7968-e578dbe63e37
+- !<RenderMeshVisual/9c6b6911-2ca9-4963-7763-c09d9c41e531>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Card
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2f9d542b-35ea-4985-9f92-da7c8e547d0f
+  Mesh: !<reference> f063e6a9-6244-4011-b679-b47259aa5e4e
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a25c2c9d-a91a-45ba-7eaa-64e3283e617b>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Wood
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 12938fde-4f68-4c42-a3d6-5d89af8ff88c
+  Mesh: !<reference> 4b7ddb2e-49d8-4374-a62c-3ab182a8113f
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/a6fd65c1-8b13-4dde-5179-8861c5973d65>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Teal
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 88d37a44-03d2-481c-a7a3-9cd0ca0155ce
+  Mesh: !<reference> 02a2370e-2520-4c26-aeb8-a509971eaeb4
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/a8f1b6f9-f903-4a0d-75d5-daeb1a8e8129>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Blanket
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 3e405dc3-7eac-472a-7fa2-b988e346a1af
+- !<SceneObject/ae3d4dfa-b2d0-4a8b-4176-9f270324b0fb>
+  PrefabRemaps:
+    []
+  Name: Matchbox_Teal
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a6fd65c1-8b13-4dde-5179-8861c5973d65
+- !<SceneObject/c9ca8e2a-664f-470b-4383-aa4aa261e77b>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ff4592e2-49b1-42eb-4406-bc024e53e5c8
+  Components:
+    []
+- !<RenderMeshVisual/de1d42b4-34f9-44f2-58e9-f441dc6734d2>
+  PrefabRemaps:
+    []
+  Name: Matchbox_CardInside
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2d74d5fb-06e5-43b4-bd18-39e3502a6e42
+  Mesh: !<reference> a47f3b52-da95-4dfc-a25f-621f9c0abdcb
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/e0652484-28e6-43d2-648c-f16dce2a5db4>
+  PrefabRemaps:
+    []
+  Name: Matchbox_CardInside
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> de1d42b4-34f9-44f2-58e9-f441dc6734d2
+- !<SceneObject/ff4592e2-49b1-42eb-4406-bc024e53e5c8>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 39de934c-0242-4dcb-71bf-8823dcf5ea4f
+  Components:
+    []

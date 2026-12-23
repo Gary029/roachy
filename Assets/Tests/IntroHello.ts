@@ -9,7 +9,6 @@ export class IntroHello extends Scenario {
       await p.startOver()
       expect(p.says().indexOf("Hi! I'm Roachy"), "Roachy says hello").toBe(0)
       expect(p.shown("RoachyGuide"), "Roachy is there").toBe(true)
-      expect(p.shown("PracticeTable"), "the table is there").toBe(true)
       expect(p.shown("RealCockroach"), "no cockroach yet").toBe(false)
     })
   }

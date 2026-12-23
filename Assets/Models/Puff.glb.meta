@@ -1,16 +1,21 @@
 - !<AssetImportMetadata/e20a850b-6307-4198-b973-26361095c1e6>
   ImportedAssetIds:
-    .hidden/PuffWhite: !<reference> 9eadc7c8-f45b-4f7f-94c1-1d9b5f999ecc
+    .hidden/PuffCore: !<reference> 53a3513a-9fe4-4fe2-96bf-cae0747b1807
+    0203ef6e5f60f843: !<reference> d327636b-3c08-4a18-b995-d1bbbfc4d437
     26ba073d67b9d0dd: !<reference> a0d90766-0940-4f7e-85ed-eade06e72c89
+    29635c6021563ba4: !<reference> f2fe18dc-ade9-4366-8fa4-39999b2bf6a1
+    2f5eb5246e962a5b: !<reference> d4336e3f-96b3-48f7-9e98-11316fb777cb
+    5280373031149b6b: !<reference> 73d21b32-77b7-4218-b1da-83a4ed8141d2
     657c264db4d38ac9: !<reference> 363e5286-8b25-42b9-b1ad-8acfaf972adf
     82b5e1ab7adfc1ec: !<reference> 50b194f5-44f9-477a-a165-a869dd32a48d
-    84d7d74343bc0f4c: !<reference> 56237a10-4fe0-4c0c-a9d7-6c4e3be2dd00
     88ab437fd121cc69: !<reference> eb1be91c-66a4-4b91-a63f-e0b6d21f0938
-    Materials/PuffWhite: !<reference> b193d2fd-b68a-4441-ae30-3c168b706cdd
-    Materials/PuffWhite|PuffWhite|GraphPassInfo: !<reference> c945c19b-17b3-4ecc-b19f-916dd873dd4b
-    Meshes/PuffMesh: !<reference> 174da8b7-94b7-43ea-a972-cf986dbf3cbf
+    Materials/PuffCore: !<reference> b24cb969-b0c0-46cf-b4a9-eab21c74d264
+    Materials/PuffCore|PuffCore|GraphPassInfo: !<reference> 396d476e-9910-4490-ba7a-1d19c529d692
+    Materials/PuffHaze: !<reference> 8c48ba28-84f0-4848-9510-20f496a590bf
+    Materials/PuffHaze|PuffHaze|GraphPassInfo: !<reference> cbe72f8c-3201-46dc-8f77-e0823caf500f
+    Meshes/Puff_PuffCore: !<reference> df1b5fa9-82ed-417c-b71a-9ddb6618eaf8
+    Meshes/Puff_PuffHaze: !<reference> 0b1c1ac2-75ac-45ea-9451-061fcbc57375
     Scene: !<reference> f6ae4614-3815-48e4-8369-168236f9cf3c
-    b927d9e55af62850: !<reference> 6e0c4fce-1fa8-43a6-af74-ea87c217a99a
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> f6ae4614-3815-48e4-8369-168236f9cf3c
   PackageType: LegacyPackage

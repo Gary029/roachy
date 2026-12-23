@@ -1,0 +1,185 @@
+- !<AssetImportMetadata/c04694b4-aa99-445b-b274-64010d33afbe>
+  ImportedAssetIds:
+    .hidden/Bread: !<reference> ebb0b8bd-33c5-47e2-9157-9836a977f14e
+    26ba073d67b9d0dd: !<reference> f3802274-0acd-404a-8d3f-25ac0f920f2e
+    4aeb0ef82ab7a922: !<reference> c3e8085d-457d-417f-a086-575967589372
+    4cf7ec7926d63a0f: !<reference> b037b2a1-f8fc-4f3e-a978-666e3ca60d3f
+    657c264db4d38ac9: !<reference> 6bcfb1d4-7202-4270-aa65-db6525e3064b
+    88938b842f2370cb: !<reference> dc4cf381-30c9-4e15-b214-f109013ff915
+    88ab437fd121cc69: !<reference> 6cae2359-fb7f-423c-bba5-004ba80b78d4
+    Materials/Bread: !<reference> d8a2ab06-0ec5-4a27-95ba-e70faaaefd14
+    Materials/Bread|Bread|GraphPassInfo: !<reference> 30e1295a-e4df-4233-9bf0-ade18694566d
+    Materials/Crust: !<reference> f6c9fd86-2f11-46ae-bfba-0fce78c9b715
+    Materials/Crust|Crust|GraphPassInfo: !<reference> 3625383c-ff8e-4453-862e-0818591cddbf
+    Meshes/Crumb_Bread: !<reference> a22014b3-2ac1-4d17-a3bb-b80d8568ba90
+    Meshes/Crumb_Crust: !<reference> 32715986-8470-4e40-a6a8-38df65ddfa33
+    Scene: !<reference> 2611483b-b0a2-4506-8a79-5a8b2a39367c
+    c20529bbeed22f5c: !<reference> d5e2cfda-23f7-4083-a4f1-38443b3fcf3b
+    d447815c58d48169: !<reference> f27f37a1-f65a-4955-ae34-95e0a7cc1646
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 2611483b-b0a2-4506-8a79-5a8b2a39367c
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 8a267a23-b129-4777-bc82-22a9fe7e3dca
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/6bcfb1d4-7202-4270-559a-249ada1cf9b4>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> c3e8085d-457d-417f-5f79-a8a698a76c8d
+  Components:
+    []
+- !<SceneObject/6cae2359-fb7f-423c-445a-ffb457f4872b>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6bcfb1d4-7202-4270-559a-249ada1cf9b4
+  Components:
+    []
+- !<ObjectPrefabAssetData/8a267a23-b129-4777-bc82-22a9fe7e3dca>
+  Prototype: !<ObjectOwner/6ded6855-a846-4064-9e65-fde70e139d02>
+    PackagePath: ""
+    objects:
+      - !<own> f3802274-0acd-404a-72c0-da53f06df0d1
+- !<SceneObject/b037b2a1-f8fc-4f3e-5687-9991c359f2c0>
+  PrefabRemaps:
+    []
+  Name: Crumb_Crust
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d5e2cfda-23f7-4083-5b0e-c7bbc4c030c4
+- !<SceneObject/c3e8085d-457d-417f-5f79-a8a698a76c8d>
+  PrefabRemaps:
+    []
+  Name: Crumb
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> dc4cf381-30c9-4e15-4deb-0ef6fec006ea
+    - !<own> b037b2a1-f8fc-4f3e-5687-9991c359f2c0
+  Components:
+    []
+- !<RenderMeshVisual/d5e2cfda-23f7-4083-5b0e-c7bbc4c030c4>
+  PrefabRemaps:
+    []
+  Name: Crumb_Crust
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> f6c9fd86-2f11-46ae-bfba-0fce78c9b715
+  Mesh: !<reference> 32715986-8470-4e40-a6a8-38df65ddfa33
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/dc4cf381-30c9-4e15-4deb-0ef6fec006ea>
+  PrefabRemaps:
+    []
+  Name: Crumb_Bread
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f27f37a1-f65a-4955-51cb-6a1f5833e9b9
+- !<RenderMeshVisual/f27f37a1-f65a-4955-51cb-6a1f5833e9b9>
+  PrefabRemaps:
+    []
+  Name: Crumb_Bread
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> d8a2ab06-0ec5-4a27-95ba-e70faaaefd14
+  Mesh: !<reference> a22014b3-2ac1-4d17-a3bb-b80d8568ba90
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/f3802274-0acd-404a-72c0-da53f06df0d1>
+  PrefabRemaps:
+    []
+  Name: Crumb
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6cae2359-fb7f-423c-445a-ffb457f4872b
+  Components:
+    []

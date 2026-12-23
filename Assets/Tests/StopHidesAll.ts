@@ -8,7 +8,7 @@ export class StopHidesAll extends Scenario {
     await play(async (p) => {
       await p.toTutorial()
       await p.press("Pick spray")
-      const things = ["PracticeTable", "RealCockroach", "RoachyGuide", "ToolButtons", "BubbleBody", "Held spray", "StopBody"]
+      const things = ["Edge", "RealCockroach", "RoachyGuide", "ToolButtons", "BubbleBody", "Held spray", "StopBody"]
       for (const name of things) expect(p.shown(name), name + " shows before Stop").toBe(true)
       await p.press("Stop")
       const pressed = getTime()

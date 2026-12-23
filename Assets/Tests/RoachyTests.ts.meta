@@ -29,6 +29,7 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    only: false
     runAll: false
   ScriptTypesHidden:
     {}
@@ -40,8 +41,10 @@
     []
   DefaultScriptInputs:
     - runAll: true
+      only: ""
   ScriptTypes:
     -
       {}
   InputLines:
     - '// @input bool runAll = true {"hint":"Runs every scenario one after the other when the Lens starts, without the LEAF panel"}'
+    - '// @input string only {"hint":"Only runs scenarios with one of these words in their name. Empty runs all of them"}'

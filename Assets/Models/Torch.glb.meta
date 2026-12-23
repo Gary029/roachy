@@ -1,0 +1,406 @@
+- !<AssetImportMetadata/679855b6-ba40-480f-9e85-99002c9f060a>
+  ImportedAssetIds:
+    .hidden/Amber: !<reference> 9a050f0d-88c8-4681-9fba-3fb3445b5471
+    0206bee6fe8294ca: !<reference> f13b25b0-6582-4235-ac53-f26c9e578a12
+    0e9a632b5b1165ad: !<reference> c8010bf9-1cca-43b1-a8d4-27db7c95aaeb
+    268b50634c83e238: !<reference> 453cd6aa-8611-4b4f-9481-3a4cbbb4025a
+    26ba073d67b9d0dd: !<reference> 49ceff1e-63b8-455b-8726-5ae1011ff0b9
+    3531ae1cca91bd12: !<reference> 2459cead-a377-4ca8-bd0c-632c4438244f
+    3c91dda0386e4cec: !<reference> 8e799937-c8be-487a-b2a2-d7adc1b02f30
+    6311a2de6296a9de: !<reference> c6194fee-f5b7-4c97-9d29-24c834d89d35
+    657c264db4d38ac9: !<reference> a69bb35e-d399-4716-a057-35266beef56c
+    665488ee5ae60ad5: !<reference> ffc1d2a0-9086-49b4-82ff-26fcd5e74ced
+    88ab437fd121cc69: !<reference> 52066d9b-297e-4cf3-adbc-1ae1b29785df
+    93b00a4945b04008: !<reference> f7be7152-583b-4155-a857-978a98fa1161
+    9f85b4a9564ef91c: !<reference> 86de8e11-ee34-4a36-be7f-c2e987b89575
+    Materials/Amber: !<reference> 1938ecdb-79df-4f90-b988-d7c2609c0692
+    Materials/Amber|Amber|GraphPassInfo: !<reference> 2bb5eae7-0cbe-40b8-ba44-3c082e306e45
+    Materials/Coral: !<reference> e50efd11-3a68-462d-8886-960645132806
+    Materials/Coral|Coral|GraphPassInfo: !<reference> b2c91885-6549-468c-91e7-2cfdb1c97582
+    Materials/Cream: !<reference> 9947975e-694e-4e75-8b58-7bfa0cf92064
+    Materials/Cream|Cream|GraphPassInfo: !<reference> 77bf082c-8215-4bb5-8a35-98401a597eef
+    Materials/DeepTeal: !<reference> 75506e53-fbd4-4bea-9eba-1671d249f00c
+    Materials/DeepTeal|DeepTeal|GraphPassInfo: !<reference> bfc2f934-6256-41f2-b192-6d3e331f7123
+    Materials/LensGlow: !<reference> 54a454b6-f573-489a-a182-d6ed1dbd75ff
+    Materials/LensGlow|LensGlow|GraphPassInfo: !<reference> b5b98f55-8b84-4900-85ae-1fd250d1a8b3
+    Materials/Shine: !<reference> 32893199-535f-41d1-b7fc-f362c73bd202
+    Materials/Shine|Shine|GraphPassInfo: !<reference> a9a00b78-da24-49ac-a33b-24cdc0df82cd
+    Materials/Teal: !<reference> dae2139d-4d2d-45d6-9eee-06759a1e5ec1
+    Materials/Teal|Teal|GraphPassInfo: !<reference> be490368-1702-41d6-bd29-cd17bb192c2d
+    Meshes/Lens_LensGlow: !<reference> 52b2ca81-b1d4-450a-95b3-588587a7e149
+    Meshes/Torch_Amber: !<reference> 7cac915f-cb26-4e9c-9332-839b72dbe1e2
+    Meshes/Torch_Coral: !<reference> 978089c7-1c49-46ac-b855-8dfe1db7831d
+    Meshes/Torch_Cream: !<reference> b4676500-63a2-47d0-b19e-62e369c5d8c8
+    Meshes/Torch_DeepTeal: !<reference> 7baef573-e599-4f43-b152-4d96a8006ae6
+    Meshes/Torch_Shine: !<reference> 73dbdbc3-72d5-4a76-a001-bac1dc92cb37
+    Meshes/Torch_Teal: !<reference> 0b77bca7-6f34-41e8-a03c-c511764aa3e1
+    Scene: !<reference> 0647aeb4-a8d2-4172-9e5f-68555cd53a14
+    a17d4be7037f94a0: !<reference> d87a6e1c-2b98-4909-a068-d3bb9eeaef2d
+    b5d8eb09d067f63d: !<reference> d66e734c-41fd-4260-afe2-e4ce53725b0a
+    b7d4a0f2aaf8b9b1: !<reference> b2fa5840-658c-469e-8873-714698783ef9
+    b9dd80bf8bf84a52: !<reference> 64347d38-9acb-41a2-a4e5-9b6a65b4a5e2
+    cbcf180e66e61db9: !<reference> a635d0df-aeba-493f-8498-959892635b28
+    e61c178ed2e9ec7a: !<reference> 6346d894-d72f-4133-b803-26550c4eefc3
+    f88081d5e1365021: !<reference> 8f733336-5408-408c-8753-ce992dad2e60
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 0647aeb4-a8d2-4172-9e5f-68555cd53a14
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> ef02a0b3-dd57-4706-ad90-33d89c19113b
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<RenderMeshVisual/2459cead-a377-4ca8-42f3-9cd3bbc7dbb0>
+  PrefabRemaps:
+    []
+  Name: Torch_DeepTeal
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 75506e53-fbd4-4bea-9eba-1671d249f00c
+  Mesh: !<reference> 7baef573-e599-4f43-b152-4d96a8006ae6
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/453cd6aa-8611-4b4f-6b7e-c5b3444bfda5>
+  PrefabRemaps:
+    []
+  Name: Torch_Coral
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 64347d38-9acb-41a2-5b1a-64959a4b5a1d
+- !<SceneObject/49ceff1e-63b8-455b-78d9-a51efee00f46>
+  PrefabRemaps:
+    []
+  Name: Torch
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 52066d9b-297e-4cf3-5243-e51e4d687a20
+  Components:
+    []
+- !<SceneObject/52066d9b-297e-4cf3-5243-e51e4d687a20>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a69bb35e-d399-4716-5fa8-cad994110a93
+  Components:
+    []
+- !<RenderMeshVisual/6346d894-d72f-4133-47fc-d9aaf3b1103c>
+  PrefabRemaps:
+    []
+  Name: Torch_Cream
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 9947975e-694e-4e75-8b58-7bfa0cf92064
+  Mesh: !<reference> b4676500-63a2-47d0-b19e-62e369c5d8c8
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/64347d38-9acb-41a2-5b1a-64959a4b5a1d>
+  PrefabRemaps:
+    []
+  Name: Torch_Coral
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> e50efd11-3a68-462d-8886-960645132806
+  Mesh: !<reference> 978089c7-1c49-46ac-b855-8dfe1db7831d
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/86de8e11-ee34-4a36-4180-3d1678476a8a>
+  PrefabRemaps:
+    []
+  Name: Torch_Shine
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a635d0df-aeba-493f-7b67-6a676d9ca4d7
+- !<SceneObject/8e799937-c8be-487a-4d5d-28523e4fd0cf>
+  PrefabRemaps:
+    []
+  Name: Torch_Amber
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ffc1d2a0-9086-49b4-7d00-d9032a18b312
+- !<SceneObject/8f733336-5408-408c-78ac-3166d252d19f>
+  PrefabRemaps:
+    []
+  Name: Torch_Cream
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 6346d894-d72f-4133-47fc-d9aaf3b1103c
+- !<RenderMeshVisual/a635d0df-aeba-493f-7b67-6a676d9ca4d7>
+  PrefabRemaps:
+    []
+  Name: Torch_Shine
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 32893199-535f-41d1-b7fc-f362c73bd202
+  Mesh: !<reference> 73dbdbc3-72d5-4a76-a001-bac1dc92cb37
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/a69bb35e-d399-4716-5fa8-cad994110a93>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f7be7152-583b-4155-57a8-68756705ee9e
+  Components:
+    []
+- !<RenderMeshVisual/b2fa5840-658c-469e-778c-8eb96787c106>
+  PrefabRemaps:
+    []
+  Name: Torch_Teal
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> dae2139d-4d2d-45d6-9eee-06759a1e5ec1
+  Mesh: !<reference> 0b77bca7-6f34-41e8-a03c-c511764aa3e1
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/c6194fee-f5b7-4c97-62d6-db37cb2762ca>
+  PrefabRemaps:
+    []
+  Name: Torch_DeepTeal
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2459cead-a377-4ca8-42f3-9cd3bbc7dbb0
+- !<SceneObject/c8010bf9-1cca-43b1-572b-d824836a5514>
+  PrefabRemaps:
+    []
+  Name: Torch_Teal
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b2fa5840-658c-469e-778c-8eb96787c106
+- !<RenderMeshVisual/d66e734c-41fd-4260-501d-1b31ac8da4f5>
+  PrefabRemaps:
+    []
+  Name: Lens_LensGlow
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 54a454b6-f573-489a-a182-d6ed1dbd75ff
+  Mesh: !<reference> 52b2ca81-b1d4-450a-95b3-588587a7e149
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/d87a6e1c-2b98-4909-5f97-2c44611510d2>
+  PrefabRemaps:
+    []
+  Name: Lens
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 2.300000, z: -6.750000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f13b25b0-6582-4235-53ac-0d9361a875ed
+  Components:
+    []
+- !<ObjectPrefabAssetData/ef02a0b3-dd57-4706-ad90-33d89c19113b>
+  Prototype: !<ObjectOwner/69632f08-6b9c-4ad2-80f1-fbf2707c1c5c>
+    PackagePath: ""
+    objects:
+      - !<own> 49ceff1e-63b8-455b-78d9-a51efee00f46
+- !<SceneObject/f13b25b0-6582-4235-53ac-0d9361a875ed>
+  PrefabRemaps:
+    []
+  Name: Lens_LensGlow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d66e734c-41fd-4260-501d-1b31ac8da4f5
+- !<SceneObject/f7be7152-583b-4155-57a8-68756705ee9e>
+  PrefabRemaps:
+    []
+  Name: Torch
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> d87a6e1c-2b98-4909-5f97-2c44611510d2
+    - !<own> 8e799937-c8be-487a-4d5d-28523e4fd0cf
+    - !<own> 453cd6aa-8611-4b4f-6b7e-c5b3444bfda5
+    - !<own> 8f733336-5408-408c-78ac-3166d252d19f
+    - !<own> c6194fee-f5b7-4c97-62d6-db37cb2762ca
+    - !<own> 86de8e11-ee34-4a36-4180-3d1678476a8a
+    - !<own> c8010bf9-1cca-43b1-572b-d824836a5514
+  Components:
+    []
+- !<RenderMeshVisual/ffc1d2a0-9086-49b4-7d00-d9032a18b312>
+  PrefabRemaps:
+    []
+  Name: Torch_Amber
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 1938ecdb-79df-4f90-b988-d7c2609c0692
+  Mesh: !<reference> 7cac915f-cb26-4e9c-9332-839b72dbe1e2
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

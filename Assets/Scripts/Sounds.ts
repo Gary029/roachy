@@ -12,6 +12,11 @@ const TRACKS = {
   pop: requireAsset("../Sounds/Pop.wav") as AudioTrackAsset,
   wash: requireAsset("../Sounds/Wash.wav") as AudioTrackAsset,
   tooFast: requireAsset("../Sounds/TooFast.wav") as AudioTrackAsset,
+  crunch: requireAsset("../Sounds/Crunch.wav") as AudioTrackAsset,
+  flutter: requireAsset("../Sounds/Flutter.wav") as AudioTrackAsset,
+  tick: requireAsset("../Sounds/Tick.wav") as AudioTrackAsset,
+  click: requireAsset("../Sounds/Click.wav") as AudioTrackAsset,
+  giggle: requireAsset("../Sounds/Giggle.wav") as AudioTrackAsset,
   bye: requireAsset("../Sounds/Bye.wav") as AudioTrackAsset
 }
 export type SoundName = keyof typeof TRACKS

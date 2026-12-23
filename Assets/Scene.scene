@@ -2154,15 +2154,12 @@
   Enabled: true
   ScriptAsset: !<reference> 32201e27-e93a-42a6-89d3-6b6a04e2598e
   ScriptInputsDefault:
-    tableY: true
-    tableDistance: true
+    {}
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
-      tableY: !<float> -75.000000
-      tableDistance: !<float> 235.000000
   ScriptTypes:
     "":
       {}
@@ -2204,11 +2201,13 @@
   ScriptAsset: !<reference> 09fbb3b6-56b9-454a-ba12-71732f03433b
   ScriptInputsDefault:
     runAll: true
+    only: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       runAll: true
+      only: ""
   ScriptTypes:
     "":
       {}

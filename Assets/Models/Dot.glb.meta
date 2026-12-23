@@ -1,0 +1,144 @@
+- !<AssetImportMetadata/f414bdd1-fd94-4b4e-be6b-5da226d5e0b1>
+  ImportedAssetIds:
+    .hidden/Pebble: !<reference> cd1f4fde-1127-4128-9a08-b712441bd31e
+    26ba073d67b9d0dd: !<reference> b9303901-0dfa-42ad-a787-937131218f71
+    657c264db4d38ac9: !<reference> ada4157c-48ee-4472-81cf-4035ce4b6319
+    88ab437fd121cc69: !<reference> cdbfaebc-c740-49fb-a7dc-35126ef290ea
+    98f713fd599fcaca: !<reference> 86048c40-9a08-4f01-b079-63b4d50d4db7
+    9fa54d4688305368: !<reference> 53ca8004-727b-43a6-8c81-dcc218017966
+    Materials/Pebble: !<reference> 50285065-d8d2-4bf2-b7b1-295848b5431e
+    Materials/Pebble|Pebble|GraphPassInfo: !<reference> 5424fac5-4046-474a-885b-40298a6d228f
+    Meshes/Dot_Pebble: !<reference> 4a2949c1-b8aa-4b2e-9150-62ed384ff506
+    Scene: !<reference> 08ee1628-e5dc-4f88-a16b-b43aa3dff0ba
+    db6b2dd417c21c39: !<reference> 10fda583-1c81-4231-86cc-5c1e676fc20a
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 08ee1628-e5dc-4f88-a16b-b43aa3dff0ba
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> be9805da-68c2-43be-bb04-bec5c98e63f9
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/10fda583-1c81-4231-7933-a3e198903df5>
+  PrefabRemaps:
+    []
+  Name: Dot_Pebble
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 86048c40-9a08-4f01-4f86-9c4b2af2b248
+- !<SceneObject/53ca8004-727b-43a6-737e-233de7fe8699>
+  PrefabRemaps:
+    []
+  Name: Dot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 10fda583-1c81-4231-7933-a3e198903df5
+  Components:
+    []
+- !<RenderMeshVisual/86048c40-9a08-4f01-4f86-9c4b2af2b248>
+  PrefabRemaps:
+    []
+  Name: Dot_Pebble
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 50285065-d8d2-4bf2-b7b1-295848b5431e
+  Mesh: !<reference> 4a2949c1-b8aa-4b2e-9150-62ed384ff506
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/ada4157c-48ee-4472-7e30-bfca31b49ce6>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 53ca8004-727b-43a6-737e-233de7fe8699
+  Components:
+    []
+- !<SceneObject/b9303901-0dfa-42ad-5878-6c8ecede708e>
+  PrefabRemaps:
+    []
+  Name: Dot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> cdbfaebc-c740-49fb-5823-caed910d6f15
+  Components:
+    []
+- !<ObjectPrefabAssetData/be9805da-68c2-43be-bb04-bec5c98e63f9>
+  Prototype: !<ObjectOwner/171ff1cd-3044-47b5-9b5f-280be601fdf3>
+    PackagePath: ""
+    objects:
+      - !<own> b9303901-0dfa-42ad-5878-6c8ecede708e
+- !<SceneObject/cdbfaebc-c740-49fb-5823-caed910d6f15>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ada4157c-48ee-4472-7e30-bfca31b49ce6
+  Components:
+    []

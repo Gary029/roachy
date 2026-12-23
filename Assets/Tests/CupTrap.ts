@@ -1,7 +1,7 @@
 import {Scenario} from "Leaf.lspkg/Scenarios/scenario/Scenario"
 import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {nextFrame} from "Leaf.lspkg/Utils/common/Utils"
-import {TABLE_Y, play, waitFor} from "./Player"
+import {play, waitFor} from "./Player"
 
 @component
 export class CupTrap extends Scenario {
@@ -17,7 +17,7 @@ export class CupTrap extends Scenario {
       // Checked first: the ring is gone after 0.7 s, which is only a few frames on a busy computer.
       await p.expectCheer("Trapped! You're so brave!")
       expect(look.up.y * mouthUp, "the cup turned upside down").toBeLessThan(0)
-      expect(p.at("Held cup").y, "the cup stands on the table").toBeCloseTo(TABLE_Y, 0)
+      expect(p.at("Held cup").y, "the cup stands on the table").toBeCloseTo(-75, 0)
       const a = p.at("Held cup")
       for (let i = 0; i < 10; i++) {
         await nextFrame()

@@ -1,35 +1,36 @@
 - !<AssetImportMetadata/b2f2e9f1-381d-4761-bb0f-d3bc07cc3eef>
   ImportedAssetIds:
-    .hidden/Coral: !<reference> 4b880484-8dd6-4c7f-800b-ab1bfa748b80
+    .hidden/Amber: !<reference> b89d0a82-6950-4f7c-a00b-484b2ba2fd40
+    18ba9d3389037a17: !<reference> b66b7f37-448a-4476-9be3-3ccd171f69d6
+    1bf1d628350decbd: !<reference> b5e6a59f-f795-44f3-83e6-ab4110b6f21b
     26ba073d67b9d0dd: !<reference> c0578ec2-4489-45da-a2c1-6312b0795b76
-    349ca5deb4218504: !<reference> b6118e18-fa4e-4274-99d2-6afcb51c0479
-    358228879fb6d192: !<reference> e6f443cc-216d-4abd-846f-abf3037a9a47
-    484f3eaf769aafce: !<reference> d5dcf477-8ac6-459f-95a7-0a29ca6e8e0d
+    40e5108a8c6fe400: !<reference> 602914d2-0e5a-4190-a164-1d162cb6cdd0
     4e818cf9f9da1c1b: !<reference> c1d954a2-d820-4d5f-8c23-951911605da0
-    5343c3e16f6f4203: !<reference> e2481f4a-d4e3-4c54-b767-96fbb8acc18a
+    61d8dec8a7f291a9: !<reference> 8a7ae161-75c2-412b-84dd-0bdae474b6e3
     657c264db4d38ac9: !<reference> 37dbb976-76d1-4c01-981c-347206df8c02
+    73f7ee325ba18923: !<reference> 23ca9d80-4115-4113-a28d-817e1313401e
     88ab437fd121cc69: !<reference> b00a429a-13d1-4cd8-9341-f43874fae4a9
-    9b2545f95ba640ed: !<reference> c36f1f16-4cbe-42ef-ba4d-256ce6f9e080
+    Materials/Amber: !<reference> 6fbb85ce-ebbd-4d62-b485-3ea485cbab39
+    Materials/Amber|Amber|GraphPassInfo: !<reference> 7ec69b78-79de-436b-b187-8ecd93485892
     Materials/Coral: !<reference> 7b0ce2ae-1042-4ced-b514-17894e1cba50
     Materials/Coral|Coral|GraphPassInfo: !<reference> 2bad0840-d738-4aef-ab3e-1eda7c921580
     Materials/Cream: !<reference> c6785ec3-bdde-4771-a6de-a5e3bd985c64
     Materials/Cream|Cream|GraphPassInfo: !<reference> ab981689-e92a-492d-ac41-1717d4bde521
+    Materials/DeepTeal: !<reference> bc2a13ef-7880-4f66-9876-31e6b4bc66f2
+    Materials/DeepTeal|DeepTeal|GraphPassInfo: !<reference> 03e3209a-1f1e-4511-82e5-3ccce32f0b38
     Materials/Teal: !<reference> 6bf27298-5b62-44ae-98ac-d64d7975562c
     Materials/Teal|Teal|GraphPassInfo: !<reference> bfa7d5b0-4b1e-4eda-a4d6-a14543d19e00
-    Meshes/Bed: !<reference> 967ba8ed-74bc-41ee-9cb1-bfd2a3d792f9
-    Meshes/Dots: !<reference> f156285c-2c8e-4f6d-9410-62081922e066
-    Meshes/Mid: !<reference> 42809224-a67a-4a99-8965-5bf1c5205716
-    Meshes/Sole: !<reference> b2185cdd-9c31-4edb-96d3-cc9e8366e20d
-    Meshes/StrapL: !<reference> f0b3c8e3-ad14-4cdc-a6fe-795a56116b11
-    Meshes/StrapR: !<reference> 0341b670-e8e2-4df2-9c27-a4a71bb7dae2
+    Meshes/Sandal_Amber: !<reference> ff5a9f29-8f69-4777-a5af-0b11cc0a62e7
+    Meshes/Sandal_Coral: !<reference> f5e142dc-7bc0-442e-8a96-3557dbe40009
+    Meshes/Sandal_Cream: !<reference> f34d1078-1263-4be7-bff1-8f3648435165
+    Meshes/Sandal_DeepTeal: !<reference> 23278b90-2948-4a6f-9ae5-782464e1c3ec
+    Meshes/Sandal_Teal: !<reference> 25a70ea3-956b-4842-b995-d625606b25de
     Scene: !<reference> bd84b935-9ea2-4a98-9fed-c7735b3a37f3
-    a33ca7048c95b94d: !<reference> 7dc652fc-cdfc-444f-9f12-23aaecd6f4c6
-    ab8217adee7e30b7: !<reference> e18fe512-ab50-48ac-bb0f-2f8522da31c1
-    b33fb3f6a88f9c20: !<reference> 9fdfcbd0-28f2-4f3a-a1f5-1fd568984ac9
-    b39fe8bb94a38b93: !<reference> 11e7ac32-10da-4ca7-a4cb-34ffd0f5abbc
-    b3bbfb50f475236f: !<reference> 12303276-e684-4d9d-b3c6-10cd0a3e196e
-    c49ec20fd8cd6a7a: !<reference> b7785b28-ba9b-40a5-a6f4-36b30ac75f6f
-    c6c8a4bbb7818272: !<reference> b507baeb-9af7-44d4-acb9-05cdc3b4064b
+    a28e6eb7a5499135: !<reference> 84f54b45-e7c7-4ef0-9fd6-778b6994ce1d
+    c09f9b9e22540c17: !<reference> 8c13554b-2675-4bf4-973d-adf7d15ede30
+    d0151dcedd5f5fe3: !<reference> 8ff56dd5-2a5d-4d2c-900f-72411d88eb7b
+    d12209fc03cb8c1b: !<reference> 404b13d2-a62b-4ed2-85aa-89b12b3b6afc
+    e7c4e57f469b8414: !<reference> 06800b66-5f01-453f-b2e9-8294b7372114
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> bd84b935-9ea2-4a98-9fed-c7735b3a37f3
   PackageType: LegacyPackage

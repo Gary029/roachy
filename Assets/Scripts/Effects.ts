@@ -35,8 +35,10 @@ export class Effects {
     b.o.enabled = true
   }
 
-  win(at: vec3): void {
-    this.spawn("ring", at.add(new vec3(0, 0.4, 0)), vec3.zero(), 0, 0.7, 0.2, 2.4)
+  /** surface: how the ring lies, flat on a table or upright on a wall. */
+  win(at: vec3, surface: quat = quat.quatIdentity()): void {
+    this.spawn("ring", at.add(surface.multiplyVec3(new vec3(0, 0.4, 0))), vec3.zero(), 0, 0.7, 0.2, 2.4)
+    for (const b of this.bits) if (b.kind === "ring") b.t.setWorldRotation(surface)
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2
       const out = 13 + (i % 3) * 5
@@ -55,7 +57,7 @@ export class Effects {
   mist(from: vec3, to: vec3): void {
     const life = 0.42
     const off = new vec3((Math.random() - 0.5) * 7, Math.random() * 3, (Math.random() - 0.5) * 7)
-    this.spawn("puff", from, to.add(off).sub(from).uniformScale(1 / life), 0, life, 0.12, 1.1)
+    this.spawn("puff", from, to.add(off).sub(from).uniformScale(1 / life), 0, life, 0.15, 1.7)
   }
 
   clear(): void {

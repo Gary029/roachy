@@ -1,7 +1,7 @@
 import {RoundedRectangle} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/RoundedRectangle"
 import {Appear, newObject} from "./Rig"
 
-const PANEL = new vec4(0.05, 0.3, 0.29, 0.94)
+const PANEL = new vec4(0.08, 0.4, 0.38, 0.97)
 const EDGE = new vec4(1, 0.93, 0.78, 1)
 const INK = new vec4(1, 0.97, 0.9, 1)
 
@@ -18,7 +18,7 @@ export class BubbleUI {
     this.root = newObject("Bubble", parent)
     this.holder = newObject("BubbleBody", this.root)
     this.plate = newObject("Plate", this.holder).createComponent(RoundedRectangle.getTypeName()) as RoundedRectangle
-    this.plate.size = new vec2(26, 9)
+    this.plate.size = new vec2(29, 9)
     this.plate.cornerRadius = 2.6
     this.plate.backgroundColor = PANEL
     this.plate.border = true
@@ -33,7 +33,7 @@ export class BubbleUI {
     this.label.verticalAlignment = VerticalAlignment.Center
     this.label.horizontalOverflow = HorizontalOverflow.Wrap
     this.label.verticalOverflow = VerticalOverflow.Overflow
-    this.label.layoutRect = Rect.create(-11.8, 11.8, -5, 5)
+    this.label.layoutRect = Rect.create(-12.4, 12.4, -5, 5)
     this.appear = new Appear(this.holder, 0.22)
   }
 
@@ -48,22 +48,27 @@ export class BubbleUI {
     this.appear.show(true)
     this.left = seconds > 0 ? seconds : 1e9
     const lines = Math.ceil(words.length / 22)
-    this.plate.size = new vec2(26, 3 + lines * 3)
+    this.plate.size = new vec2(29, 3.4 + lines * 3)
   }
 
   hide(): void {
     this.appear.show(false)
   }
 
-  update(dt: number, above: vec3, camera: vec3): void {
+  /** The bubble leans to the side of its speaker that has more room: 1 is right. */
+  side = 1
+
+  update(dt: number, above: vec3, head: Transform): void {
+    const camera = head.getWorldPosition()
     this.left -= dt
     if (this.left <= 0) this.hide()
     this.appear.update(dt)
     const d = camera.sub(above)
     const size = Math.max(0.85, Math.min(2.4, d.length / 125))
     const t = this.root.getTransform()
-    t.setWorldPosition(above.add(new vec3(6 * size, 5.5 * size, 0)))
+    const right = new vec3(d.z, 0, -d.x).normalize()
+    t.setWorldPosition(above.add(right.uniformScale(6 * size * this.side)).add(new vec3(0, 7 * size, 0)))
     t.setLocalScale(vec3.one().uniformScale(size))
-    t.setWorldRotation(quat.lookAt(d.normalize(), vec3.up()))
+    t.setWorldRotation(head.getWorldRotation())
   }
 }

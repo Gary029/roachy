@@ -1,6 +1,6 @@
 # blender -b -P cockroach.py -- OUT_GLB RENDER_PNG
 # A true-to-life American cockroach: 4 cm body, long feelers, six jointed legs. Built from
-# measured proportions in centimetres; colour, bumps and shine are painted per part with numpy.
+# measured proportions in centimetres, in light amber browns because dark colours vanish on the glasses; colour, bumps and shine are painted per part with numpy.
 import bpy, sys, os, math, time
 import numpy as np
 from mathutils import Vector
@@ -27,23 +27,23 @@ def put(n, col, r, ht):
 def uvof(n, u, v):
     x, y, w, h = AREA[n]; return ((x + 3 + u * (w - 6)) / RES, (y + 3 + v * (h - 6)) / RES)
 
-DARK, MID, WARM, AMBER, TAN = map(hexc, ('#451a0a', '#743012', '#98481a', '#c67a30', '#e2b26a'))
+DARK, MID, WARM, AMBER, TAN = map(hexc, ('#5c240e', '#893d18', '#a85423', '#d08d42', '#f0c88c'))
 # forewings: u = 0 inner edge .. 1 outer edge, v = 0 root .. 1 tip
 for n in ('wing0', 'wing1'):
     u, v, h, w = area(n)
-    c = mix(np.broadcast_to(MID, (h, w, 3)), WARM, .25 + .55 * noise(h, w, 16, 5) * sstep(.05, .6, v))
-    c = mix(c, DARK, .5 * (1 - sstep(0, .22, v)) + .25 * noise(h, w, 60, 30))
-    c = mix(c, AMBER, .85 * sstep(.80, .97, u) * (1 - .5 * v))               # paler leading edge
-    c = mix(c, WARM, .45 * sstep(.72, 1, v))
+    c = mix(np.broadcast_to(MID, (h, w, 3)), WARM, .35 + .45 * sstep(.05, .7, v) + .12 * noise(h, w, 6, 4))
+    c = mix(c, DARK, .45 * (1 - sstep(0, .16, v)))
+    c = mix(c, AMBER, .9 * sstep(.74, .95, u) * (1 - .4 * v))                # paler leading edge
+    c = mix(c, AMBER, .30 * sstep(.6, 1, v))
     ht = np.zeros((h, w), np.float32)
-    for k in np.linspace(-.12, 1.0, 17):                                    # long veins fan out from the root
+    for k in np.linspace(.02, .95, 8):                                      # a few soft veins fan out from the root
         line = .52 + (k - .52) * np.clip(.18 + 1.35 * v ** .62, 0, 1.25)
-        d = np.abs(u - line) * w / 640; wv = np.exp(-(d / .0075) ** 2)
-        ht += wv * .9; c = mix(c, DARK, wv * .42); c = mix(c, AMBER, np.exp(-((u - line - .013) / .007) ** 2) * .22)
-    cross = np.abs(((v * 74 + 1.6 * np.sin(u * 40) + 5 * u) % 1) - .5); wv = np.exp(-(cross / .06) ** 2) * noise(h, w, 80, 24)
-    ht += wv * .22; c = mix(c, DARK, wv * .18)
-    claval = np.abs(u - (.10 + .62 * v)) ; g = np.exp(-(claval / .010) ** 2) * (v < .55); ht -= g * 1.2; c = mix(c, DARK, g * .6)
-    put(n, c, .27 + .12 * noise(h, w, 50, 20), ht + .12 * noise(h, w, 220, 100))
+        wv = np.exp(-((u - line) / .011) ** 2) * sstep(.06, .3, v) * (1 - .6 * sstep(.6, 1, v)); ht += wv * .55; c = mix(c, DARK, wv * .20)
+    fold = np.abs(u - (.04 + .60 * np.sqrt(np.clip(v / .5, 0, 1)))); g = np.exp(-(fold / .012) ** 2) * (v < .5); ht -= g * 1.4; c = mix(c, DARK, g * .55)
+    rim = 1 - sstep(0, .035, u)                                              # light lip on the inner edge, so the overlap reads
+    if n == 'wing0': c = mix(c, AMBER, rim * .8)
+    else: c = mix(c, DARK, .55 * (1 - sstep(.10, .42, u)))                   # the wing underneath sits in shade
+    put(n, c, .16 + .05 * noise(h, w, 30, 12), ht)
 # abdomen and chest: u around (0.25 = belly side, 0.75 = back), v head .. tail
 u, v, h, w = area('abdomen'); belly = .5 + .5 * np.sin(u * 2 * np.pi)
 seg = (v - .24) / .76 * 8.5; f = np.where(v > .24, seg % 1, .5)
@@ -63,7 +63,7 @@ u, v, h, w = area('leg'); c = mix(np.broadcast_to(WARM, (h, w, 3)), AMBER, .55 *
 put('leg', c, .3, .3 * noise(h, w, 30, 260))
 u, v, h, w = area('head'); c = mix(np.broadcast_to(MID, (h, w, 3)), DARK, .8 * noise(h, w, 6, 6)); c = mix(c, WARM, sstep(.6, .9, v)); put('head', c, .24, .3 * noise(h, w, 50, 80))
 u, v, h, w = area('feeler'); ring = np.exp(-(((u * 90) % 1 - .5) / .16) ** 2); c = mix(np.broadcast_to(WARM, (h, w, 3)), AMBER, u * .8); c = mix(c, DARK, ring * .55 * (1 - .5 * u)); put('feeler', c, .5, -ring * .8)
-put('eye', np.broadcast_to(hexc('#2a1712'), (188, 200, 3)), .12, .4 * (np.sin(np.mgrid[0:188, 0:200][0] * 1.2) * np.sin(np.mgrid[0:188, 0:200][1] * 1.2)))
+put('eye', np.broadcast_to(hexc('#54301f'), (188, 200, 3)), .12, .4 * (np.sin(np.mgrid[0:188, 0:200][0] * 1.2) * np.sin(np.mgrid[0:188, 0:200][1] * 1.2)))
 put('pale', np.broadcast_to(TAN, (188, 200, 3)), .4, 0 * noise(188, 200, 3, 3))
 
 def image(name, rgb, data):
@@ -75,7 +75,9 @@ I0 = image('CockroachColour', base, False); I1 = image('CockroachNormal', np.sta
 I2 = image('CockroachRough', np.stack([np.ones_like(rough), rough, np.zeros_like(rough)], -1), True)
 M = bpy.data.materials.new('Cockroach'); M.use_nodes = True; nt = M.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
 def tex(im): t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; return t.outputs[0]
-nt.links.new(tex(I0), b.inputs['Base Color']); nm = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(tex(I1), nm.inputs['Color']); nt.links.new(nm.outputs[0], b.inputs['Normal'])
+ct = tex(I0); nt.links.new(ct, b.inputs['Base Color']); nt.links.new(ct, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .18; nm = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(tex(I1), nm.inputs['Color']); nt.links.new(nm.outputs[0], b.inputs['Normal'])
+H = bpy.data.materials.new('Hindwing'); H.use_nodes = True; hb = next(n for n in H.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); H.surface_render_method = 'BLENDED'
+hb.inputs['Base Color'].default_value = (.95, .66, .33, 1); hb.inputs['Alpha'].default_value = .42; hb.inputs['Roughness'].default_value = .15; hb.inputs['Emission Color'].default_value = (.95, .66, .33, 1); hb.inputs['Emission Strength'].default_value = .25
 sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(tex(I2), sp.inputs[0]); nt.links.new(sp.outputs[1], b.inputs['Roughness'])
 
 ROOT = bpy.data.objects.new('Cockroach', None); S.collection.objects.link(ROOT)
@@ -107,7 +109,7 @@ class Part:                                                                 # co
         t = np.linspace(0, np.pi, rings)[:, None]; q = np.linspace(0, 2 * np.pi, sides + 1)[None]
         X = np.sin(t) * np.cos(q) * r[0]; Y = np.sin(t) * np.sin(q) * r[1]; Z = np.cos(t) * r[2] * np.ones_like(q); ct, st = math.cos(tilt), math.sin(tilt)
         s.grid(np.stack([X + c[0], Y * ct - Z * st + c[1], Y * st + Z * ct + c[2]], -1), a)
-    def done(s):
+    def done(s, M=M):
         me = bpy.data.meshes.new(s.name); me.from_pydata(s.v, [], s.f); uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', np.array([c for f in s.uv for c in f], np.float32).ravel())
         me.materials.append(M); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.validate(); o = bpy.data.objects.new(s.name, me); S.collection.objects.link(o); o.parent = s.parent; return o
 
@@ -117,13 +119,19 @@ n, m = 58, 29; v = np.linspace(0, 1, n)[:, None]; q = np.linspace(0, 1, m)[None]
 Y = -1.35 + 3.05 * v; half = .56 * np.clip(1 - ((v - .47) / .56) ** 4, .0, 1) ** .5; half = np.maximum(half, .02)
 seg = np.where(v > .24, ((v - .24) / .76 * 8.5) % 1, .5); half = half * (1 + .035 * sstep(0, .8, seg) - .03 * (seg > .92)); th = np.where(np.sin(ang) < 0, .17, .06) * np.clip(half / .5, 0, 1)
 body.grid(np.stack([np.cos(ang) * half, Y * np.ones_like(q), .27 - .04 * v + np.sin(ang) * th], -1), 'abdomen', False, np.repeat(q, n, 0), np.repeat(v, m, 1))
-# two forewings, the left one lying over the right one
-for side, name, lift in ((1, 'wing1', 0), (-1, 'wing0', .022)):
-    n, m = 46, 17; v = np.linspace(0, 1, n)[:, None]; u = np.linspace(0, 1, m)[None]
-    outer = .52 + .22 * sstep(0, .35, v) - .06 * sstep(.5, 1, v); tip = np.clip(1 - ((v - .55) / .45).clip(0) ** 2.6, 0, 1) ** .55
-    inner = -.10 - .10 * sstep(.05, .5, v); X = (inner + (outer - inner) * u) * tip; y = -1.02 + 3.17 * v + .10 * (u - .5) ** 2 * (1 - v)
-    top = .515 - .13 * v; z = top * np.ones_like(X) - .20 * np.clip(np.abs(X) / .76, 0, 2) ** 2.6 - .05 * (1 - tip) + lift - .015 * (X < 0)
-    G = np.stack([side * X, y * np.ones_like(X), z], -1); body.grid(G, name, side > 0, np.repeat(u, n, 0), np.repeat(v, m, 1))
+# two forewings on hinges, the left one lying over the right one, with a small V between the tips
+for side, name, L, lift in ((1, 'wing1', 'R', 0), (-1, 'wing0', 'L', .045)):
+    n, m = 40, 15; v = 1 - (1 - np.linspace(0, 1, n)[:, None]) ** 1.7; u = np.linspace(0, 1, m)[None]
+    outer = .54 + .20 * sstep(0, .35, v) - .08 * sstep(.5, 1, v); tip = np.clip(1 - ((v - .55) / .45).clip(0) ** 2.2, 0, 1) ** .5
+    inner = -.10 - .12 * sstep(.05, .5, v); X = (inner + (outer - inner) * u) * tip + .10 * sstep(.45, 1, v); y = -1.02 + 3.12 * v + .10 * (u - .5) ** 2 * (1 - v)
+    z = (.515 - .12 * v) - .20 * np.clip(np.abs(X) / .76, 0, 2) ** 2.4 - .04 * (1 - tip) + lift * (1 - .6 * u) - .02 * (X < 0) * (side > 0) + .02 * np.exp(-((u - .1) / .12) ** 2)
+    G = np.stack([side * X, y * np.ones_like(X), z * np.ones_like(X)], -1); hinge = (side * .30, -1.0, .48)
+    p = Part('Wing_%s_mesh' % L, pivot('Wing_' + L, hinge), hinge); U, V = np.repeat(u, n, 0), np.repeat(v, m, 1); p.grid(G, name, side > 0, U, V)
+    E = G[[*range(n)], -1]; p.grid(np.stack([E, E + [0, 0, -.035], E + [-side * .05, 0, -.045]], 1), name, side > 0, np.full((n, 3), .97), np.repeat(v, 3, 1)); p.done()
+    # thin hindwing folded flat underneath: turn it out and stretch it sideways to open the fan
+    n, m = 14, 7; v = np.linspace(0, 1, n)[:, None]; u = np.linspace(0, 1, m)[None]; w = .46 * np.sin(np.pi * np.clip(.12 + .86 * v, 0, 1)) ** .6
+    X = .04 + w * u; y = -.85 + 2.55 * v * (1 - .10 * u); z = .405 - .085 * v - .05 * u ** 2 + .008 * np.cos(u * 6 * np.pi); hinge = (side * .16, -.85, .405)
+    p = Part('Hind_%s_mesh' % L, pivot('Hind_' + L, hinge), hinge); p.grid(np.stack([side * X, y, z * np.ones_like(X)], -1), 'pale', side > 0); p.done(H)
 # shield
 n, m = 12, 41; r = np.linspace(0, 1, n)[:, None]; q = np.linspace(0, 2 * np.pi, m)[None]; sx, sy = np.cos(q) * r, np.sin(q) * r
 wide = .66 * (1 + .05 * sy); X = sx * wide; y = -1.36 + sy * .47 - .04 * (sx ** 2) * (sy > 0); z = .43 + .16 * (1 - r ** 2.6) - .07 * r ** 6
@@ -168,5 +176,8 @@ tris = sum(len(p.vertices) - 2 for o in S.objects if o.type == 'MESH' for p in o
 bpy.ops.export_scene.gltf(filepath=out_glb, export_format='GLB', export_tangents=True, export_image_format='AUTO')
 print('COCKROACH tris', tris, 'meshes', len([o for o in S.objects if o.type == 'MESH']), 'secs %.0f' % (time.time() - T0))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio.py')).read())
-shoot(png, (0, -.004, .002), .17, [(35, 38), (0, 85), (60, 12)], 760, 85)
+shoot(png, (0, -.004, .002), .17, [(35, 38), (0, 85), (60, 12)], 760, 85, (.05, .10, .10))
+for s_, L in ((-1, 'L'), (1, 'R')):                                         # look check with the wings open
+    w = bpy.data.objects['Wing_' + L]; w.rotation_mode = 'XYZ'; w.rotation_euler = (math.radians(24), 0, math.radians(-s_ * 72)); w = bpy.data.objects['Hind_' + L]; w.rotation_euler = (math.radians(8), 0, math.radians(-s_ * 48)); w.scale = (2.4, 1, 1)
+shoot(png.replace('.png', '_open.png'), (0, -.004, .002), .19, [(35, 38)], 760, 85, (.05, .10, .10))
 print('ALL secs %.0f' % (time.time() - T0))

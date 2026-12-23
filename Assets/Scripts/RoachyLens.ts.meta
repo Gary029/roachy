@@ -30,8 +30,6 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     camera: false
-    tableDistance: false
-    tableY: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -42,12 +40,8 @@
     []
   DefaultScriptInputs:
     - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
-      tableY: !<float> -75.000000
-      tableDistance: !<float> 235.000000
   ScriptTypes:
     -
       {}
   InputLines:
     - "// @input SceneObject camera {\"hint\":\"The camera object that follows the user's head\"}"
-    - '// @input float tableY = -75 {"hint":"Height of the virtual table top, in cm from the starting eye height"}'
-    - '// @input float tableDistance = 235 {"hint":"Distance of the table centre from the start, in cm"}'

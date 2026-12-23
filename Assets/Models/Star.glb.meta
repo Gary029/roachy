@@ -1,16 +1,16 @@
 - !<AssetImportMetadata/90608ad2-03b7-484d-9b32-95a10ed24a57>
   ImportedAssetIds:
     .hidden/StarGold: !<reference> 0ea7928c-ec28-4fcf-ba97-54ab720358cf
-    06634f816dc12f4c: !<reference> 1a0f4890-38f7-426a-aa2a-a43c6b226cfa
-    26703dc070484974: !<reference> 9fa95e9f-ebaa-45e5-824c-3cef52f2b4e5
+    0155c424ac1beac6: !<reference> ea2aacfc-b0fa-4c1c-8a05-070487e58db8
     26ba073d67b9d0dd: !<reference> e726ed17-cd0c-4e98-874b-7c720c4639fb
     3d16deef409a61be: !<reference> ea1543f9-98eb-4a39-b915-6a8751e32283
     657c264db4d38ac9: !<reference> 7f844fb4-b51b-421c-b182-5ca6f4f70b72
     88ab437fd121cc69: !<reference> 4e64125d-c484-46ca-9a0e-a7d95134b4f2
     Materials/StarGold: !<reference> ee12f69e-1e40-4b55-99c9-ae2adf00a3dc
     Materials/StarGold|StarGold|GraphPassInfo: !<reference> 44b7dfe9-b159-49fb-b230-f51935ea96d8
-    Meshes/StarMesh: !<reference> a3bb1cab-f6ba-4eef-b7ab-d8a344b10c0a
+    Meshes/Star_StarGold: !<reference> 51c48e1a-6900-473b-b85d-1547d9832e02
     Scene: !<reference> 4bc05997-de35-41d7-8531-10b48d4e9018
+    e3201c6ba411ae7c: !<reference> 07cb16a3-5b7e-4bf3-8e7c-b759fb95f6ef
   ImporterName: GltfImporter
   PrimaryAsset: !<reference> 4bc05997-de35-41d7-8531-10b48d4e9018
   PackageType: LegacyPackage

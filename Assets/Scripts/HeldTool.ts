@@ -2,14 +2,17 @@ import {Interactable} from "InteractionKit.lspkg/Components/Interaction/Interact
 import {InteractorEvent} from "InteractionKit.lspkg/Core/Interactor/InteractorEvent"
 import {Interactor} from "InteractionKit.lspkg/Core/Interactor/Interactor"
 import {IK} from "InteractionKit.lspkg/IK"
+import {Place} from "./Place"
 import {ToolKind} from "./Rules/ToolRules"
 
 /** Where things are this frame. */
 export type HoldFrame = {
   dt: number
   camera: Transform
+  /** The cockroach, in the world and on the surface. */
   target: vec3
-  tableY: number
+  spot: vec3
+  place: Place
 }
 
 /**
@@ -97,6 +100,13 @@ export class HeldTool {
       this.transform.setWorldRotation(quat.lookAt(goal.sub(f.target).normalize(), vec3.up()))
       return
     }
+    if (f.place.kind === "wall" && this.grab > 0.02) {
+      // Turns from upright in the hand to flat against the wall.
+      const back = f.camera.getWorldPosition().sub(goal)
+      const upright = quat.angleAxis(Math.atan2(back.x, back.z), vec3.up())
+      this.transform.setWorldRotation(quat.slerp(upright, f.place.transform.getWorldRotation(), this.grab))
+      return
+    }
     const flat = f.camera.getWorldPosition().sub(goal)
     this.transform.setWorldRotation(quat.angleAxis(Math.atan2(flat.x, flat.z), vec3.up()))
   }
@@ -114,6 +124,7 @@ export class HeldTool {
     const start = this.holder!.startPoint
     const dir = this.holder!.direction
     if (!start || !dir) return this.transform.getWorldPosition()
+    if (f.place.kind === "wall") return this.onWall(start, dir, f)
     if (start.distance(f.target) < 35) return this.aboveTable(start, f)
     const n = f.camera.getWorldPosition().sub(f.target)
     n.y = 0
@@ -124,7 +135,16 @@ export class HeldTool {
     return this.aboveTable(start.add(dir.uniformScale(t)), f)
   }
 
+  /** On a wall, pointing above him holds the tool off the wall, and coming down brings it onto him. */
+  private onWall(start: vec3, dir: vec3, f: HoldFrame): vec3 {
+    const at = f.place.hit(start, dir)
+    if (!at) return this.transform.getWorldPosition()
+    const lift = Math.max(0, Math.min(45, f.spot.z - at.z))
+    return f.place.world(at.x, lift, lift > 0 ? f.spot.z - lift * 0.5 : at.z)
+  }
+
   private aboveTable(p: vec3, f: HoldFrame): vec3 {
-    return new vec3(p.x, Math.max(f.tableY, Math.min(f.tableY + 70, p.y)), p.z)
+    const low = f.place.transform.getWorldPosition().y
+    return new vec3(p.x, Math.max(low, Math.min(low + 70, p.y)), p.z)
   }
 }

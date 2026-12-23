@@ -1,5 +1,6 @@
 // Replays walking and tool moves through the Lens's own rule files. Run: node tests/rules.test.mjs
 import {test} from "node:test"
+import {registerHooks} from "node:module"
 import assert from "node:assert/strict"
 import {NerveRules, SpeedMeter, escapeSpot} from "../Assets/Scripts/Rules/WalkRules.ts"
 import {LowerWatcher, TOOL_RULES, sprayCheck} from "../Assets/Scripts/Rules/ToolRules.ts"
@@ -63,4 +64,98 @@ test("spray needs range and aim", () => {
   assert.equal(sprayCheck(120, 5), "hit")
   assert.equal(sprayCheck(TOOL_RULES.sprayRange + 1, 5), "too far")
   assert.equal(sprayCheck(120, 60), "look at him")
+})
+
+// ---- The place and the brave steps ----
+// Lens Studio imports have no file ending, Node wants one.
+registerHooks({resolve: (what, context, next) => next(/^\.\/\w+$/.test(what) ? what + ".ts" : what, context)})
+const {AREAS, placeKind, towardsUser, TOWARDS_YOU} = await import("../Assets/Scripts/Rules/PlaceRules.ts")
+const {CALM, CRUMBS, CalmRules, FLIGHT, checkCrumb, fleeLight, flightSpot} = await import("../Assets/Scripts/Rules/StepRules.ts")
+const gap = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
+
+test("floor, table, wall and slopes", () => {
+  assert.equal(placeKind(1, 165), "floor")
+  assert.equal(placeKind(1, 144), "table")
+  assert.equal(placeKind(1, 75), "table")
+  assert.equal(placeKind(0.02, 10), "wall")
+  assert.equal(placeKind(0.6, 90), null)
+  assert.equal(placeKind(-1, -60), null)
+})
+
+for (const fps of [12, 20, 60]) {
+  test(`${fps} fps: staying calm takes 20 still seconds, and moving only pauses it`, () => {
+    const c = new CalmRules()
+    let full = false
+    for (let t = 0; t < 10; t += 1 / fps) full = c.step(1 / fps, 0.05)
+    const half = c.part
+    for (let t = 0; t < 5; t += 1 / fps) full = c.step(1 / fps, 0.8)
+    assert.equal(full, false)
+    assert.equal(c.part, half)
+    for (let t = 0; t < CALM.seconds / 2 + 0.2; t += 1 / fps) full = c.step(1 / fps, 0.05)
+    assert.equal(full, true)
+  })
+
+  for (const [kind, area] of Object.entries(AREAS)) {
+    test(`${fps} fps, ${kind}: a light held behind him sends him home, never at you`, () => {
+      for (const user of [{x: 0, z: 90}, {x: 60, z: 70}, {x: -60, z: 70}]) {
+        // The house stands on the side away from you, and he starts on the other one.
+        const side = user.x > 12 ? -1 : 1
+        const home = {x: side * area.x * 0.62, z: -area.z * 0.25}
+        for (const start of [[-0.55, 0.4], [-0.1, 0.55], [-0.75, 0.05], [0.8, 0.8]]) {
+          let me = {x: side * start[0] * area.x, z: start[1] * area.z}
+          let done = false
+          for (let t = 0; t < 25 && !done; t += 1 / fps) {
+            // The player keeps the light 10 cm behind him, seen from his house.
+            const d = gap(me, home) || 1
+            const light = {x: me.x + ((me.x - home.x) / d) * 10, z: me.z + ((me.z - home.z) / d) * 10}
+            const s = fleeLight(me, light, user, home, area, 1 / fps)
+            if (s.moved) assert.ok(towardsUser(me, s.at, user) <= TOWARDS_YOU + 0.05, "heads for you " + towardsUser(me, s.at, user))
+            me = s.at
+            done = s.home
+          }
+          assert.ok(done, `not home from ${start} with you at ${user.x},${user.z}`)
+        }
+      }
+    })
+  }
+}
+
+for (const [kind, area] of Object.entries(AREAS)) {
+  test(`${kind}: he never flies nearer to you, and always finds room`, () => {
+    for (const ux of [-70, -30, 0, 30, 70]) {
+      const user = {x: ux, z: 90}
+      let me = {x: 0, z: -area.z * 0.2}
+      const start = gap(me, user)
+      const hop = Math.min(FLIGHT.metres * 100, area.x)
+      for (let i = 0; i < 6; i++) {
+        let to = null
+        for (const side of [1, -1]) for (const h of [hop, hop * 0.5]) to = to ?? flightSpot(me, user, area, side, h)
+        assert.ok(to, "no room at flight " + i)
+        me = to
+        assert.ok(gap(me, user) >= start - 3)
+      }
+    }
+  })
+}
+
+test("crumbs: near him, on the way home, not on your side", () => {
+  const area = AREAS.table
+  const user = {x: 0, z: 90}
+  const me = {x: -16, z: 7}
+  assert.equal(checkCrumb(me, {x: -5, z: 4}, user, area), "good")
+  assert.equal(checkCrumb(me, {x: 20, z: 0}, user, area), "too far")
+  assert.equal(checkCrumb(me, {x: -14, z: 7}, user, area), "too close")
+  assert.equal(checkCrumb(me, {x: -14, z: 16}, user, area), "towards you")
+  assert.equal(checkCrumb(me, {x: -40, z: 0}, user, area), "off the edge")
+  assert.equal(CRUMBS.needed, 3)
+})
+test("backing away quickly does not scare him", () => {
+  const meter = new SpeedMeter()
+  const rules = new NerveRules()
+  let z = 0
+  for (let t = 0; t < 1.5; t += 1 / 30) {
+    z += 150 / 30
+    rules.step(1 / 30, meter.step(1 / 30, 0, z, {x: 0, z: -80}))
+  }
+  assert.notEqual(rules.mood, "run")
 })

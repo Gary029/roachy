@@ -14,6 +14,7 @@ export class Joint {
   readonly transform: Transform
   private readonly rest: quat
   private readonly restScale: vec3
+  private readonly restPlace: vec3
 
   constructor(root: SceneObject, name: string) {
     const node = findNode(root, name)
@@ -21,10 +22,16 @@ export class Joint {
     this.transform = node.getTransform()
     this.rest = this.transform.getLocalRotation()
     this.restScale = this.transform.getLocalScale()
+    this.restPlace = this.transform.getLocalPosition()
   }
 
   turn(x: number, y: number, z: number): void {
     this.transform.setLocalRotation(this.rest.multiply(quat.fromEulerAngles(x * DEG, y * DEG, z * DEG)))
+  }
+
+  /** Moves the part from its modelled place, in its parent's units. */
+  shift(x: number, y: number, z: number): void {
+    this.transform.setLocalPosition(this.restPlace.add(new vec3(x, y, z)))
   }
 
   stretch(x: number, y: number, z: number): void {
@@ -38,7 +45,7 @@ export class Appear {
   private goal = 0
   readonly transform: Transform
 
-  constructor(readonly object: SceneObject, private seconds = 0.35, private full = 1) {
+  constructor(readonly object: SceneObject, private seconds = 0.35, public full = 1) {
     this.transform = object.getTransform()
     this.apply()
   }
@@ -74,6 +81,28 @@ export class Appear {
     const s = this.goal === 1 ? 1 + 2.2 * Math.pow(v - 1, 3) + 1.2 * Math.pow(v - 1, 2) : v * v
     this.transform.setLocalScale(vec3.one().uniformScale(Math.max(0.0001, s * this.full)))
     this.object.enabled = v > 0 || this.goal === 1
+  }
+}
+
+/** A number on a spring: it lags, overshoots a little and settles. */
+export class Spring {
+  value = 0
+  private speed = 0
+
+  constructor(private stiff = 120, private damp = 11) {}
+
+  step(dt: number, goal: number): number {
+    // Small steps keep it steady when the frame rate drops.
+    for (let left = Math.min(0.1, dt); left > 1e-5; left -= 0.016) {
+      const h = Math.min(0.016, left)
+      this.speed += ((goal - this.value) * this.stiff - this.speed * this.damp) * h
+      this.value += this.speed * h
+    }
+    return this.value
+  }
+
+  kick(speed: number): void {
+    this.speed += speed
   }
 }
 

@@ -16,7 +16,7 @@ const sleep = (ms: number) => new Promise<void>((r) => {
   const timer = setTimeout(() => { keep.roachyTimers.delete(timer); r() }, ms)
   keep.roachyTimers.add(timer)
 })
-const state: {eye: vec3; look: vec3} = keep.roachyPreviews[tag]?.state ?? {eye: new vec3(0, 0, 0), look: new vec3(0, -50, -235)}
+const state: {eye: vec3; look: vec3; surface?: {kind: string; at: vec3; eye: vec3}} = keep.roachyPreviews[tag]?.state ?? {eye: new vec3(0, 0, 0), look: new vec3(0, -50, -235)}
 const notes: string[] = []
 const begin = Date.now()
 const note = (s: string) => notes.push(((Date.now() - begin) / 1000).toFixed(1) + ' ' + s)
@@ -28,13 +28,45 @@ const screen = (p: vec3) => {
   const c = mat4.lookAt(state.eye, state.look, new vec3(0, 1, 0)).multiplyPoint(p)
   return new vec2(0.5 + c.x / -c.z / HALF / 2, 0.5 - c.y / -c.z / HALF / 2)
 }
-const inHand = () => mat4.lookAt(state.eye, state.look, new vec3(0, 1, 0)).inverse().multiplyPoint(new vec3(15, -15, -62))
-const inCorner = (up: number) => mat4.lookAt(state.eye, state.look, new vec3(0, 1, 0)).inverse().multiplyPoint(new vec3(14.5, up, -70))
+// Buttons that follow the head, as right, up, forward in cm.
+const view = (x: number, y: number, z: number) => () => mat4.lookAt(state.eye, state.look, new vec3(0, 1, 0)).inverse().multiplyPoint(new vec3(x, y, -z))
 const NAMED: {[k: string]: () => vec3} = {
-  hand: inHand, stop: () => inCorner(16.5), next: () => inCorner(-15.5), again: () => mat4.lookAt(state.eye, state.look, new vec3(0, 1, 0)).inverse().multiplyPoint(new vec3(0, -8, -70)),
-  sandal: () => new vec3(-10, -70, -209), spray: () => new vec3(0, -70, -209), cup: () => new vec3(10, -70, -209)
+  hand: view(15, -15, 62), stop: view(14.5, 16.5, 70), next: view(14.5, -15.5, 70), again: view(0, -8, 70),
+  here: view(0, -13, 70), pretend: view(0, -13, 70), steps: view(-14.5, -15.5, 70), move: view(-14.5, -15.5, 70)
 }
-const place = (at: any): vec3 => (typeof at === 'string' ? NAMED[at]() : v(at))
+// Where the Lens puts things on the surface. {do: 'surface', kind, at} tells this script which surface was picked, from the current head place.
+const basis = () => {
+  const s = state.surface!, wall = s.kind === 'wall'
+  const up = wall ? new vec3(0, 0, 1) : new vec3(0, 1, 0)
+  const flat = new vec3(s.eye.x - s.at.x, 0, s.eye.z - s.at.z).normalize()
+  const front = wall ? new vec3(0, -1, 0) : flat
+  return {s, up, front, right: up.cross(front)}
+}
+/** Local place on the surface: x right, y off it, z towards you. */
+const on = (x: number, y: number, z: number) => {
+  const b = basis()
+  return b.s.at.add(b.right.uniformScale(x)).add(b.up.uniformScale(y)).add(b.front.uniformScale(z))
+}
+const step = (i: number) => {
+  const s = state.surface!
+  const to = s.at.add(new vec3(0, s.kind === 'wall' ? 6 : 23, 0)).sub(state.eye)
+  const at = state.eye.add(to.normalize().uniformScale(Math.min(112, to.length * 0.72)))
+  const d = state.eye.sub(at).normalize(), right = new vec3(d.z, 0, -d.x).normalize(), up = d.cross(right)
+  return at.add(right.uniformScale(i % 2 ? 10.8 : -10.8)).add(up.uniformScale(8 - Math.floor(i / 2) * 7.2))
+}
+const tool = (x: number) => {
+  const s = state.surface!, z = s.kind === 'floor' ? 28 : s.kind === 'wall' ? 24 : 17
+  const up = s.kind === 'wall' ? 12 : Math.max(-1, Math.min(26, (state.eye.y - s.at.y - 70) * 0.25))
+  const at = on(0, up, z + 9), d = state.eye.sub(at).normalize()
+  return at.add(new vec3(d.z, 0, -d.x).normalize().uniformScale(x))
+}
+/** A place is a name, step1 to step6, {on: [x, y, z]} on the surface, or [x, y, z] in the room. */
+const place = (at: any): vec3 => {
+  if (typeof at !== 'string') return at.on ? on(at.on[0], at.on[1], at.on[2]) : v(at)
+  if (/^step\d$/.test(at)) return step(+at[4] - 1)
+  const row: {[k: string]: number} = {sandal: -10, spray: 0, cup: 10}
+  return at in row ? tool(row[at]) : NAMED[at]()
+}
 let finger = new vec2(0.5, 0.5)
 const touch = (s: any, at: vec2) => { finger = at; preview.sendGesture(new P.Touch(s, [at])) }
 let video: Promise<any> | null = null
@@ -49,18 +81,21 @@ const open = async () => {
   const input = new P.Input()
   input.type = P.StreamType.Interactive
   const scenes: any[] = await P.allScenes()
-  input.sourcePath = scenes.find((s) => s.sourcePath.toString().endsWith('/' + (args.room || 'Sunlit Room'))).sourcePath
+  input.sourcePath = scenes.find((s) => s.sourcePath.toString().endsWith('/' + (args.room || 'Evening Room'))).sourcePath
   config.input = input
   preview.config = config
   aim()
 }
 {
+  // The first touch after a pause only wakes the pointer up.
+  if ((args.steps as any[])[0].do !== 'open') { const c = screen(NAMED.next()); touch(P.GestureState.Began, c); await sleep(120); touch(P.GestureState.Ended, c); await sleep(200) }
   for (const s of args.steps as any[]) {
     note(s.do + ' ' + (s.name || s.at || s.to || s.s || ''))
     if (s.do === 'open') await open()
     else if (s.do === 'close') { preview.dispose(); delete keep.roachyPreviews[tag] }
     else if (s.do === 'reload') preview.refresh()
     else if (s.do === 'jump') { state.eye = v(s.to); state.look = v(s.look); aim() }
+    else if (s.do === 'surface') state.surface = {kind: s.kind, at: v(s.at), eye: state.eye}
     else if (s.do === 'wait') await sleep(s.s * 1000)
     else if (s.do === 'record') video = preview.recordVideo(s.s * 1000)
     else if (s.do === 'shot') {
@@ -83,8 +118,8 @@ const open = async () => {
     } else if (s.do === 'hover' || s.do === 'click' || s.do === 'press') {
       // The preview needs one touch to aim and a second one to pinch.
       const at = screen(place(s.at))
-      touch(P.GestureState.Began, at); await sleep(150); touch(P.GestureState.Ended, at); await sleep(s.gap || 350)
-      if (s.do !== 'hover') { touch(P.GestureState.Began, at); await sleep(200) }
+      touch(P.GestureState.Began, at); await sleep(150); touch(P.GestureState.Ended, at); await sleep(s.gap || 550)
+      if (s.do !== 'hover') { touch(P.GestureState.Began, at); await sleep(s.hold || 450) }
       if (s.do === 'click') { touch(P.GestureState.Ended, at); await sleep(100) }
     } else if (s.do === 'drag') {
       const a = finger, b = screen(place(s.at)), t0 = Date.now()

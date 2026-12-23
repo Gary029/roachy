@@ -1,0 +1,226 @@
+- !<AssetImportMetadata/b36082af-dc2c-4fdf-8da4-73561f125d0b>
+  ImportedAssetIds:
+    .hidden/Amber: !<reference> e3093ea1-17c9-4843-ae07-e7a4d5d0e7da
+    26ba073d67b9d0dd: !<reference> 44a28e72-9437-438e-8dd5-40ccc8470b94
+    657c264db4d38ac9: !<reference> 13d42690-cb1a-499b-a70d-ccbd8e917e06
+    721c82f749ecdcb6: !<reference> 865ef180-d3c1-42ec-8899-7af9f14ead94
+    88ab437fd121cc69: !<reference> 1716a04c-41de-448b-8024-fc9fab490ccb
+    88da35250c1418e1: !<reference> 866bede5-e78c-4639-8b64-47424ede1125
+    Materials/Amber: !<reference> c2b753d3-b0a8-43a2-8b17-7846ae207f48
+    Materials/Amber|Amber|GraphPassInfo: !<reference> dcc7ad6e-1c0b-4708-ba8f-a23430abe94b
+    Materials/StarGold: !<reference> 6e233c37-ecbb-427d-b12e-c6febcf6d968
+    Materials/StarGold|StarGold|GraphPassInfo: !<reference> fa359780-8341-445d-838c-08dfb9022bd6
+    Materials/Teal: !<reference> bbda2a89-5ea5-42ab-aa17-ea31e4186946
+    Materials/Teal|Teal|GraphPassInfo: !<reference> 03e5594f-78c3-43ab-823f-28623e037fe0
+    Meshes/Badge_Amber: !<reference> 5969647b-4447-41c3-99bb-5846368ec612
+    Meshes/Badge_StarGold: !<reference> 2746bb40-516e-4697-a359-1b368cef8fb0
+    Meshes/Badge_Teal: !<reference> 5e84df89-12ba-4cc0-97d3-93095acdabb0
+    Scene: !<reference> a1b58b61-b21a-4d6d-98ab-3058d466195b
+    aa710ee3d14b71bf: !<reference> 9df98076-79ba-479f-9bd1-03204afed7b6
+    b1eef6fa69773635: !<reference> 3031910c-8876-4cc8-ad22-089f8322d1a5
+    ba7f2497a5e9ab45: !<reference> 4522e3f9-acd6-4348-afbd-f9a2ed8db2f1
+    d028da957e212c5c: !<reference> d6a5d886-21ab-4b2e-a11a-0c17f914711c
+    debbbcda4e22d011: !<reference> 5e085773-65ce-48da-a308-7945b7996593
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> a1b58b61-b21a-4d6d-98ab-3058d466195b
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 1553ae5c-a6f2-4eba-9dac-7d0b7629fbbf
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/13d42690-cb1a-499b-58f2-3342716e81f9>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 9df98076-79ba-479f-642e-fcdfb5012849
+  Components:
+    []
+- !<ObjectPrefabAssetData/1553ae5c-a6f2-4eba-9dac-7d0b7629fbbf>
+  Prototype: !<ObjectOwner/480a3986-ac6e-47e4-86ac-97940f81d069>
+    PackagePath: ""
+    objects:
+      - !<own> 44a28e72-9437-438e-722a-bf3337b8f46b
+- !<SceneObject/1716a04c-41de-448b-7fdb-036054b6f334>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 13d42690-cb1a-499b-58f2-3342716e81f9
+  Components:
+    []
+- !<SceneObject/3031910c-8876-4cc8-52dd-f7607cdd2e5a>
+  PrefabRemaps:
+    []
+  Name: Badge_Amber
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5e085773-65ce-48da-5cf7-86ba48669a6c
+- !<SceneObject/44a28e72-9437-438e-722a-bf3337b8f46b>
+  PrefabRemaps:
+    []
+  Name: Badge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1716a04c-41de-448b-7fdb-036054b6f334
+  Components:
+    []
+- !<RenderMeshVisual/4522e3f9-acd6-4348-5042-065d12724d0e>
+  PrefabRemaps:
+    []
+  Name: Badge_Teal
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> bbda2a89-5ea5-42ab-aa17-ea31e4186946
+  Mesh: !<reference> 5e84df89-12ba-4cc0-97d3-93095acdabb0
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<RenderMeshVisual/5e085773-65ce-48da-5cf7-86ba48669a6c>
+  PrefabRemaps:
+    []
+  Name: Badge_Amber
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> c2b753d3-b0a8-43a2-8b17-7846ae207f48
+  Mesh: !<reference> 5969647b-4447-41c3-99bb-5846368ec612
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/865ef180-d3c1-42ec-7766-85060eb1526b>
+  PrefabRemaps:
+    []
+  Name: Badge_StarGold
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d6a5d886-21ab-4b2e-5ee5-f3e806eb8ee3
+- !<SceneObject/866bede5-e78c-4639-749b-b8bdb121eeda>
+  PrefabRemaps:
+    []
+  Name: Badge_Teal
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4522e3f9-acd6-4348-5042-065d12724d0e
+- !<SceneObject/9df98076-79ba-479f-642e-fcdfb5012849>
+  PrefabRemaps:
+    []
+  Name: Badge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3031910c-8876-4cc8-52dd-f7607cdd2e5a
+    - !<own> 865ef180-d3c1-42ec-7766-85060eb1526b
+    - !<own> 866bede5-e78c-4639-749b-b8bdb121eeda
+  Components:
+    []
+- !<RenderMeshVisual/d6a5d886-21ab-4b2e-5ee5-f3e806eb8ee3>
+  PrefabRemaps:
+    []
+  Name: Badge_StarGold
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 6e233c37-ecbb-427d-b12e-c6febcf6d968
+  Mesh: !<reference> 2746bb40-516e-4697-a359-1b368cef8fb0
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}

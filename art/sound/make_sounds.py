@@ -32,3 +32,11 @@ t = T(.18); save('Pop', sweep(300, 950, t) * env(t, .003, .05), .5)
 save('Wash', at([(i * .17, chirp(900 + 90 * (i % 2), 1250 + 90 * (i % 2), .11) * .8) for i in range(6)], 1.1), .3)
 save('TooFast', at([(0, chirp(740, 520, .16)), (.2, chirp(560, 380, .22))], .5), .45)
 save('Bye', at([(0, bell(783.99, .1)), (.1, bell(523.25, .16))], .5), .45)
+# Brave steps: crumbs, wings, the torch switch, progress ticks and Roachy's giggle.
+p = []
+for s in (0, .13, .27, .38): x = T(.05); p.append((s, env(x, .001, .012) * bp(rng.standard_normal(len(x)), 900, 3800) * rng.uniform(.6, 1)))
+save('Crunch', at(p, .5), .4)
+t = T(1.25); save('Flutter', bp(rng.standard_normal(len(t)), 180, 1400) * (.55 + .45 * np.sin(2 * np.pi * 31 * t)) * np.sin(np.pi * t / t[-1]) ** .6, .42)
+save('Tick', bell(1174.7, .07), .3)
+x = T(.03); save('Click', at([(0, env(x, .0006, .004) * bp(rng.standard_normal(len(x)), 1500, 6000)), (.05, env(x, .0006, .003) * bp(rng.standard_normal(len(x)), 2500, 8000) * .6)], .12), .45)
+save('Giggle', at([(i * .1, chirp(1150 - 60 * i, 1500 - 70 * i, .075)) for i in range(5)], .6), .4)

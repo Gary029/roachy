@@ -1,0 +1,316 @@
+import {Game, Step} from "./Game"
+import {RealCockroach} from "./RealCockroach"
+import {Appear, newObject} from "./Rig"
+import {CRUMBS, CalmRules, FLIGHT, checkCrumb, fleeLight, flightSpot} from "./Rules/StepRules"
+import {Spot} from "./Rules/WalkRules"
+
+const CRUMB = requireAsset("../Models/Crumb.glb") as ObjectPrefab
+const TORCH = requireAsset("../Models/Torch.glb") as ObjectPrefab
+const POOL = requireAsset("../Models/LightPool.glb") as ObjectPrefab
+
+const far = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.z - b.z)
+
+/** Step 1. Stand still while he washes his feelers. Moving only pauses the circle. */
+export class CalmStep implements Step {
+  readonly scares = true
+  private rules = new CalmRules()
+  private over = false
+  private told = 0
+
+  constructor(private g: Game) {}
+
+  begin(): void {
+    this.rules = new CalmRules()
+    this.over = false
+    this.told = 0
+    this.g.roach.washFeelers(true)
+    this.g.progress.start(10, 7.5)
+    this.g.task("Stand still. He's washing his feelers.")
+  }
+
+  update(dt: number): void {
+    if (this.over) return
+    const g = this.g
+    const full = this.rules.step(dt, g.speed)
+    g.roach.washFeelers(this.rules.still)
+    g.progress.set(this.rules.part, g.roach.spot)
+    this.told -= dt
+    if (!this.rules.still && this.told <= 0) {
+      this.told = 6
+      g.note("Moving is fine. The circle waits for you.")
+    }
+    if (!full) return
+    this.over = true
+    g.win("You stayed so calm!")
+  }
+
+  end(): void {
+    this.g.roach.washFeelers(false)
+    this.g.progress.hide()
+  }
+}
+
+/** Step 2. Lay crumbs, and he follows them to his house. */
+export class CrumbStep implements Step {
+  readonly scares = false
+  private readonly crumbs: Appear[] = []
+  private target = -1
+  private used = 0
+  private eaten = 0
+  private eating = 0
+  private going = false
+  private over = false
+
+  constructor(private g: Game) {
+    for (let i = 0; i < 4; i++) {
+      const o = newObject("Crumb" + i, g.place.root)
+      CRUMB.instantiate(o)
+      this.crumbs.push(new Appear(o, 0.25))
+    }
+  }
+
+  begin(): void {
+    const g = this.g
+    const {x, z} = g.place.area
+    this.target = -1
+    this.used = this.eaten = 0
+    this.going = this.over = false
+    g.newCockroach(-g.place.side * x * 0.6, z * 0.45)
+    g.house.show(true)
+    g.pad.show(true)
+    g.pad.onPress = (p) => this.drop(p)
+    g.progress.start(CRUMBS.needed, 5.5)
+    g.task("Pinch near him to drop a crumb. Lead him home.")
+  }
+
+  private drop(p: vec3): void {
+    const g = this.g
+    if (this.over || this.going || this.target >= 0) return
+    const answer = checkCrumb(g.roach.spot, p, g.user, g.place.area)
+    g.log("crumb " + answer)
+    if (answer === "too far") return g.note("He can't smell that one. A bit closer to him.")
+    if (answer === "towards you") return g.note("Not on your side. Lead him away from you.")
+    if (answer === "off the edge") return g.note("Keep it inside the lines.")
+    if (answer === "too close") return g.note("A little further, so he walks.")
+    this.target = this.used++ % this.crumbs.length
+    const c = this.crumbs[this.target]
+    c.transform.setLocalPosition(new vec3(p.x, 0, p.z))
+    c.hideNow()
+    c.show(true)
+    g.sounds.play("pop")
+    const him = g.roach.spot
+    const l = far(him, p)
+    // He stops with his mouth at the crumb.
+    g.roach.runTo({x: p.x - ((p.x - him.x) / l) * 2.6, z: p.z - ((p.z - him.z) / l) * 2.6}, 13)
+    this.eating = 0
+  }
+
+  update(dt: number): void {
+    for (const c of this.crumbs) c.update(dt)
+    const g = this.g
+    if (this.over) return
+    g.progress.set(Math.min(1, this.eaten / CRUMBS.needed), g.roach.spot)
+    if (this.going) {
+      if (g.roach.running) return
+      this.over = true
+      g.roach.goHome({x: g.place.home.x, z: g.place.home.z - 4})
+      g.sounds.play("pop")
+      return g.win("Home! He trusted you.")
+    }
+    if (this.target < 0 || g.roach.running) return
+    if (this.eating === 0) {
+      g.roach.eat(1.1)
+      g.sounds.play("crunch")
+      this.crumbs[this.target].show(false)
+    }
+    this.eating += dt
+    if (this.eating < 1.2) return
+    this.target = -1
+    this.eaten++
+    g.log("crumbs eaten " + this.eaten)
+    if (this.eaten < CRUMBS.needed) return
+    if (far(g.roach.spot, g.place.home) < CRUMBS.homeRange) {
+      this.going = true
+      g.task("There's his door!")
+      g.roach.runTo(g.place.home, 13)
+    } else g.task("One more, closer to his house.")
+  }
+
+  end(): void {
+    for (const c of this.crumbs) c.show(false)
+    this.g.pad.show(false)
+    this.g.progress.hide()
+    this.g.house.show(false)
+  }
+}
+
+/** Steps 3 and 6. Cockroaches avoid light, so a torch sends them home. */
+export class LightStep implements Step {
+  readonly scares = false
+  private readonly torch: Appear
+  private readonly pool: Appear
+  private readonly others: RealCockroach[] = []
+  private out: RealCockroach[] = []
+  private over = false
+  private lit = false
+  private quiet = 0
+
+  constructor(private g: Game, private count: number) {
+    const torch = newObject("Torch" + count, g.world)
+    TORCH.instantiate(torch)
+    this.torch = new Appear(torch, 0.3)
+    const pool = newObject("LightPool" + count, g.place.root)
+    POOL.instantiate(pool)
+    this.pool = new Appear(pool, 0.18, 1.1)
+  }
+
+  begin(): void {
+    const g = this.g
+    const {x, z} = g.place.area
+    // The others are heavy, so they are made the first time they are needed.
+    while (this.others.length < this.count - 1) this.others.push(new RealCockroach(g.place.root, "Cousin" + (this.others.length + 1)))
+    this.over = this.lit = false
+    this.out = [g.roach, ...this.others]
+    g.newCockroach(-g.place.side * x * 0.55, z * 0.4)
+    const spots = [[-0.1, 0.55], [-0.75, 0.05], [-0.2, 0.05]]
+    this.others.forEach((r, i) => {
+      r.appear.size = g.bigger
+      r.place(spots[i][0] * x * g.place.side, spots[i][1] * z, 120 + i * 70)
+    })
+    g.house.show(true)
+    g.pad.show(true)
+    g.pad.onPress = () => g.sounds.play("click")
+    this.torch.show(true)
+    if (this.count > 1) g.progress.start(this.count, 0.001)
+    g.task(this.count > 1 ? "His cousins came! Send them all home." : "He hates light. Pinch and hold to shine it behind him.")
+    if (this.count > 1) g.progress.hide()
+  }
+
+  update(dt: number): void {
+    const g = this.g
+    this.torch.update(dt)
+    this.pool.update(dt)
+    for (const r of this.others) r.update(dt)
+    const p = this.over ? null : g.pad.point
+    this.shine(p, dt)
+    if (this.over) return
+    const home = g.place.home
+    this.quiet -= dt
+    for (const r of this.out.slice()) {
+      const s = fleeLight(r.spot, p, g.user, home, g.place.area, dt)
+      r.react(p && far(r.spot, p) < 30 ? "alert" : "still")
+      if (s.home) {
+        this.out.splice(this.out.indexOf(r), 1)
+        r.goHome({x: home.x, z: home.z - 4})
+        g.sounds.play("pop")
+        g.log("home, " + this.out.length + " left")
+        if (this.out.length) g.note(this.out.length === 1 ? "One more!" : this.out.length + " to go!", 1.8)
+      } else if (s.moved) {
+        r.steer(s.at)
+        if (this.quiet <= 0) {
+          this.quiet = 1
+          g.sounds.play("skitter")
+        }
+      }
+    }
+    if (this.out.length) return
+    this.over = true
+    g.win(this.count > 1 ? "All home! You're so brave!" : "Home! Lights out.")
+  }
+
+  private shine(p: vec3 | null, dt: number): void {
+    const g = this.g
+    if ((p !== null) !== this.lit) {
+      this.lit = p !== null
+      this.pool.show(this.lit)
+    }
+    if (p) this.pool.transform.setLocalPosition(new vec3(p.x, 0.12, p.z))
+    const cam = g.camera.getTransform()
+    const hand = cam.getWorldTransform().multiplyPoint(new vec3(12, -13, -58))
+    const aim = p ? g.place.world(p.x, 0, p.z) : cam.getWorldTransform().multiplyPoint(new vec3(4, -8, -160))
+    const t = this.torch.transform
+    const k = 1 - Math.exp(-dt * 12)
+    t.setWorldPosition(vec3.lerp(t.getWorldPosition(), hand, t.getWorldPosition().distance(hand) > 60 ? 1 : k))
+    // The lens is at the model's back (-z), so z points from the light to the hand.
+    t.setWorldRotation(quat.slerp(t.getWorldRotation(), quat.lookAt(hand.sub(aim).normalize(), vec3.up()), k))
+  }
+
+  end(): void {
+    const g = this.g
+    this.torch.show(false)
+    this.pool.show(false)
+    this.lit = false
+    for (const r of this.others) r.leave()
+    g.pad.show(false)
+    g.house.show(false)
+    g.progress.hide()
+  }
+
+  /** Lets things finish shrinking after the step. */
+  settle(dt: number): void {
+    this.torch.update(dt)
+    this.pool.update(dt)
+    for (const r of this.others) r.update(dt)
+  }
+}
+
+/** Step 5. He flies three times, always around you, never at you. Stay calm while he does. */
+export class FlightStep implements Step {
+  readonly scares = false
+  private flights = 0
+  private side = 1
+  private sit = 0
+  private calm = true
+  private inAir = false
+  private over = false
+
+  constructor(private g: Game) {}
+
+  begin(): void {
+    this.flights = 0
+    this.side = 1
+    this.sit = 4
+    this.inAir = this.over = false
+    this.g.progress.start(FLIGHT.flights, 5.5)
+    this.g.task("He'll fly now, never at you. Stand still and breathe.")
+  }
+
+  update(dt: number): void {
+    const g = this.g
+    if (this.over) return
+    g.progress.set(this.flights / FLIGHT.flights, g.roach.spot)
+    if (g.speed > FLIGHT.calmBelow) this.calm = false
+    if (this.inAir) {
+      if (g.roach.flying) return
+      this.inAir = false
+      this.sit = 3
+      if (this.calm) {
+        this.flights++
+        g.log("calm flight " + this.flights)
+        if (this.flights < FLIGHT.flights) g.note(this.flights === 1 ? "See? He flew past." : "Two! One more.", 2)
+      } else g.note("That's okay. Take a breath. He'll go again.")
+      if (this.flights < FLIGHT.flights) return
+      this.over = true
+      g.progress.set(1, g.roach.spot)
+      g.win("You didn't even flinch!")
+      return
+    }
+    this.sit -= dt
+    if (this.sit > 0) return
+    const me = g.roach.spot
+    const hop = Math.min(FLIGHT.metres * 100, g.place.area.x)
+    let to: Spot | null = null
+    for (const side of [this.side, -this.side]) for (const h of [hop, hop * 0.5]) to = to ?? flightSpot(me, g.user, g.place.area, side, h)
+    this.side = to && to.x < me.x ? 1 : -1
+    // Off a wall means nearer to you, so he stays low there.
+    g.roach.fly(to ?? me, g.place.kind === "wall" ? 4 : 24)
+    g.sounds.play("flutter")
+    g.log("flies")
+    this.calm = true
+    this.inAir = true
+  }
+
+  end(): void {
+    this.g.progress.hide()
+  }
+}

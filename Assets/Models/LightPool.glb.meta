@@ -1,0 +1,149 @@
+- !<AssetImportMetadata/648e9a36-9fe9-4561-b3dd-c977ea9d3a43>
+  ImportedAssetIds:
+    .hidden/LightPool: !<reference> 78fe1481-fec7-43b5-b2a4-75fc976894c9
+    1a5b11fb92db83c7: !<reference> ceba0c51-d375-4ad1-8406-e2af20b9d208
+    26ba073d67b9d0dd: !<reference> 36a547e5-bfd2-4802-b720-5c0bf5c11336
+    281b9595b21e2c2f: !<reference> eac74228-257b-4b26-869c-d4504b655248
+    657c264db4d38ac9: !<reference> 3b1355ba-638b-48fa-ab18-d60a88ecdf8f
+    88ab437fd121cc69: !<reference> 330ea772-1e73-49f6-8114-0e2bc99d446b
+    Materials/LightPool: !<reference> 2110c9c7-1380-403c-8b6c-9720e0503fb0
+    Materials/LightPool|LightPool|GraphPassInfo: !<reference> ad36ac19-acf4-4e85-b0e9-94d16c657f6e
+    Meshes/LightPool_LightPool: !<reference> 52e46893-ac5b-4e3b-be3e-e901f4494785
+    Scene: !<reference> 583629c5-770c-4446-8f7b-dc3080e74383
+    Textures/LightPool: !<reference> 07a78466-d928-4fc9-a59b-c54e5b56c45a
+    fac7be4c209ca0a3: !<reference> 43db8c7e-830b-4a9d-b4d5-a3377d93eca2
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 583629c5-770c-4446-8f7b-dc3080e74383
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> 00a63bf0-1773-4f19-b058-e10e50927d2e
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+      Performance Compression: !<PerformanceCompressionSettings>
+        Level: Medium
+        Mipmap: false
+    ExtensionMappings:
+      mesh: None Compression
+      png: Performance Compression
+    Overrides:
+      {}
+- !<ObjectPrefabAssetData/00a63bf0-1773-4f19-b058-e10e50927d2e>
+  Prototype: !<ObjectOwner/79445c23-be07-4402-9705-13e9d14d8cc7>
+    PackagePath: ""
+    objects:
+      - !<own> 36a547e5-bfd2-4802-48df-a3f40a3eecc9
+- !<SceneObject/330ea772-1e73-49f6-7eeb-f1d43662bb94>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 3b1355ba-638b-48fa-54e7-29f577132070
+  Components:
+    []
+- !<SceneObject/36a547e5-bfd2-4802-48df-a3f40a3eecc9>
+  PrefabRemaps:
+    []
+  Name: LightPool
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 330ea772-1e73-49f6-7eeb-f1d43662bb94
+  Components:
+    []
+- !<SceneObject/3b1355ba-638b-48fa-54e7-29f577132070>
+  PrefabRemaps:
+    []
+  Name: Scene
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> ceba0c51-d375-4ad1-7bf9-1d50df462df7
+  Components:
+    []
+- !<RenderMeshVisual/43db8c7e-830b-4a9d-4b2a-5cc8826c135d>
+  PrefabRemaps:
+    []
+  Name: LightPool_LightPool
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 2110c9c7-1380-403c-8b6c-9720e0503fb0
+  Mesh: !<reference> 52e46893-ac5b-4e3b-be3e-e901f4494785
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/ceba0c51-d375-4ad1-7bf9-1d50df462df7>
+  PrefabRemaps:
+    []
+  Name: LightPool
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 0.010000, y: 0.010000, z: 0.010000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> eac74228-257b-4b26-7963-2bafb49aadb7
+  Components:
+    []
+- !<SceneObject/eac74228-257b-4b26-7963-2bafb49aadb7>
+  PrefabRemaps:
+    []
+  Name: LightPool_LightPool
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 43db8c7e-830b-4a9d-4b2a-5cc8826c135d
