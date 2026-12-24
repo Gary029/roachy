@@ -1,0 +1,127 @@
+# Roachy
+
+**Practice staying calm around cockroaches, in your own room, with a friendly cockroach on your side.**
+
+Roachy is an AR Lens for SPECS glasses, made for [Learn AR with SPECS, Round 3](https://learn-specs.devpost.com).
+
+![Roachy says hello, a cockroach runs when you rush, crumbs lead it home, it flies past, and torchlight sends the swarm home](docs/images/roachy.gif)
+
+*Recorded in the Lens Studio preview. It has not been tried on real glasses yet.*
+
+<!-- VIDEO: add the YouTube link here after upload -->
+
+## Who it's for
+
+People who freeze when a cockroach runs across the table. You can't choose when a real one turns up, so there is never a good moment to practice. Roachy gives you one: a virtual cockroach at about life size, on a surface you pick, that you can send away at any second.
+
+Specific phobias of all kinds affect about 7.4% of people at some point in their lives ([survey of 124,902 people in 22 countries](https://doi.org/10.1017/S0033291717000174)). Roachy is also for people who are simply scared, with no diagnosis.
+
+## How it plays
+
+1. **Meet Roachy.** He's a cockroach too. He guides you, and he is never a target.
+2. **Pick a real place.** Look at a floor, a table or a wall, and press Here.
+3. **Walk up slowly.** Rush, and the cockroach runs away from you. "He's more scared than you are."
+4. **Climb six brave steps.** Roachy points to the next one, but you can take them in any order. He remembers the ones you finished.
+
+![The six brave steps as stairs: Stay calm, Crumb trail, Lights out, Use a tool, He can fly, The swarm](docs/images/brave_steps.jpg)
+
+| Step | What you do | |
+|---|---|---|
+| 1. Stay calm | Stand still for 20 seconds while he washes his feelers. Moving pauses the circle and never takes progress away. | <img src="docs/images/stay_calm.jpg" width="300" alt="A circle of dots fills around the cockroach while Roachy watches"> |
+| 2. Crumb trail | Drop crumbs near him and lead him to his matchbox house. | <img src="docs/images/crumb_trail.jpg" width="300" alt="The cockroach next to a crumb, with the matchbox house behind"> |
+| 3. Lights out | He hates light. Hold the torch behind him and he walks home. | <img src="docs/images/lights_out.jpg" width="300" alt="A pool of torchlight behind the cockroach"> |
+| 4. Use a tool | Learn the sandal, the spray and the kind way: a cup over him. | <img src="docs/images/cup.jpg" width="300" alt="The cockroach under a clear cup, Roachy cheering"> |
+| 5. He can fly | Stay calm for three flights. He flies around you, never at you. | |
+| 6. The swarm | Four cockroaches at once. Send them all home with the torch. | <img src="docs/images/swarm.jpg" width="300" alt="Two cockroaches left and the matchbox house, with the words 2 to go"> |
+
+**Too much? Stop is always there.** One pinch clears everything.
+
+## Why it needs glasses
+
+- **Your walking is the control.** The Lens measures how fast you come closer. Below 0.6 m/s he stays still, above 1.2 m/s he runs.
+- **He is in your room.** He stands at about real size on your own floor, table or wall, so you practice where it would really happen.
+- **Your hands do the work.** You lift the cup and lower it over him. You hold the torch and aim it.
+
+## The promise: he never comes at you
+
+A practice game for scared people must not ambush them. So this is a rule in the code, and tests replay it:
+
+- When you rush, he only runs to a spot farther from you than he is now.
+- When he flies, he hops around you and never lands nearer.
+- He refuses crumbs that would lead him to you.
+- When light pushes him, he may walk sideways at a slight angle, but never straight at you.
+
+The rules are plain TypeScript with no Lens Studio code in them: [WalkRules](Assets/Scripts/Rules/WalkRules.ts), [PlaceRules](Assets/Scripts/Rules/PlaceRules.ts), [StepRules](Assets/Scripts/Rules/StepRules.ts) and [ToolRules](Assets/Scripts/Rules/ToolRules.ts).
+
+## Try it in Lens Studio
+
+You need [Lens Studio](https://lensstudio.com) 5.26. You don't need glasses.
+
+1. Clone or download this repository and open `Roachy.esproj`.
+2. In the Preview panel, choose Interactive Preview and an indoor room. We used Evening Room.
+3. Move with **W A S D** and look around with a **right-drag**. A **click** is a pinch.
+4. Press Next. Look at the floor, a table or a wall until **Here** appears, and click it.
+5. Pick a step. Tap W to walk up slowly, or hold W to rush and see him run.
+
+No surface found? After a few seconds, **Use a pretend table** appears.
+
+## What we tested
+
+| Check | Result on 24 December 2026 |
+|---|---|
+| Play tests with [LEAF](Assets/Tests/RoachyTests.ts): a scripted player walks, pinches and lifts the tools through every step | 16 of 16 pass in the headless preview |
+| The same tests in the visible Preview panel | 15 of 16. The real-surface test fails there because that outdoor scene has no surface in view |
+| [Rule tests](tests/rules.test.mjs) | 37 of 37 pass |
+| Real SPECS glasses | Not tested |
+| People who are scared of cockroaches | Not tested |
+
+Real glasses may need other walking speeds, and holding a cup with a real hand will feel different from a mouse.
+
+To run the rule tests (we used Node 24):
+
+```
+node tests/rules.test.mjs
+```
+
+To run the play tests, turn on the `RoachyTests` object in the scene, refresh the preview and look for `ROACHY-TEST` in the log.
+
+## The research behind it
+
+Meeting a fear in small steps is a known method, and researchers have already tried it with AR cockroaches:
+
+- **2010:** six people with cockroach phobia each had one long AR session, and all six improved. The gains were still there after 12 months. ([Botella et al., Behavior Therapy](https://doi.org/10.1016/j.beth.2009.07.002))
+- **2016:** 63 adults with a cockroach or spider phobia were given either real animals or AR ones. Both groups improved. Real animals did better on some measures right after treatment, and that difference was gone at 3 and 6 months. ([Botella et al., PLOS ONE](https://doi.org/10.1371/journal.pone.0148237))
+
+In the 2016 study, trained therapists led sessions of up to three hours. Roachy is not that, and those results are not ours. What Roachy adds is a guide who is a cockroach himself, a game you play by walking, and steps where you help the cockroach home.
+
+**Roachy is a playful practice game, inspired by published step-by-step AR research. It is not treatment. Stop any time.**
+
+## How it's built
+
+```
+your head and hands
+   │
+   ├─ PlaceFinder      finds a real floor, table or wall (World Query)
+   ├─ SpeedMeter       how fast you come closer
+   │
+RoachyLens             the flow: hello → place → steps → walk up → play
+   │
+   ├─ RoachyGuide      Roachy: bones, looks, talks, reacts when you pinch him
+   ├─ RealCockroach    legs, feelers, running, flying
+   └─ six steps        CalmStep, CrumbStep, LightStep ×2, ToolStep, FlightStep
+```
+
+- **Lens:** TypeScript, with Snap's InteractionKit and UIKit for pinches and buttons, and LEAF for play tests.
+- **3D models:** made in Blender with Python scripts in [art/blender](art/blender). Roachy's script there makes the light, boned copy from our original mascot, which is not in this repository. Colours are light because dark ones disappear on see-through glasses.
+- **Sounds:** made by code in [make_sounds.py](art/sound/make_sounds.py), with no samples.
+- **Design brief:** [devpost/design-brief.md](devpost/design-brief.md) is the plan from the start. Playing on real surfaces and most of the brave steps came later.
+- **AI help:** the code, models and sounds were made with Claude Code and Snap's Lens Studio agent tools.
+
+## Privacy
+
+The Lens makes no network calls of its own. It saves only which steps you finished. It does not record, identify or follow people, and it does not recognise real cockroaches.
+
+## Next
+
+1. Try it on real SPECS and tune the walking speeds.
+2. Watch people who are scared of cockroaches play it, and change what doesn't help.
