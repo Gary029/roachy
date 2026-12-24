@@ -125,3 +125,7 @@ The Lens makes no network calls of its own. It saves only which steps you finish
 
 1. Try it on real SPECS and tune the walking speeds.
 2. Watch people who are scared of cockroaches play it, and change what doesn't help.
+
+## Licence
+
+[MIT](LICENSE) for our own code, models, sounds and pictures. The files in `Packages/`, the Lens Studio template files and the agent files (`AGENTS.md`, `.claude/`) come from others and keep their own terms.
