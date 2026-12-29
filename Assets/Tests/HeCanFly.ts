@@ -13,7 +13,7 @@ export class HeCanFly extends Scenario {
       const won = () => {
         high = Math.max(high, p.roach().y)
         near = Math.min(near, p.distance())
-        return p.says() === "You didn't even flinch!"
+        return p.says() === "Three flights, and you stayed!"
       }
       await waitFor(won, 40000, "three calm flights")
       expect(high, "he really flew").toBeGreaterThan(8)

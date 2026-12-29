@@ -24,8 +24,10 @@ export interface Game {
   readonly bigger: number
   /** The user's head, seen on the surface. */
   readonly user: Spot
-  /** Walking speed in m/s. */
-  readonly speed: number
+  /** Any movement in m/s, in every direction. For steps where you stand still. */
+  readonly moving: number
+  /** Where a cockroach runs when you rush: always farther from you, and not on top of another one. */
+  escape(me: Spot, taken?: Spot[]): Spot | null
   /** What to do now. It stays, and comes back after a note. */
   task(words: string): void
   /** A short answer to something you did. */
@@ -40,6 +42,8 @@ export interface Game {
 export interface Step {
   /** Rushing makes the cockroach run off. */
   readonly scares: boolean
+  /** You rushed. Return true if he should not run from you now. */
+  rushed?(): boolean
   /** Where he must be when the step begins. Without it any spot will do. */
   start?(): Spot
   begin(): void

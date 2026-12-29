@@ -14,6 +14,7 @@ export class LadderUI {
   private next = 0
   private time = 0
   private readonly slots: vec3[] = []
+  private readonly title: Text
 
   constructor(parent: SceneObject, names: string[]) {
     const root = newObject("Ladder", parent)
@@ -24,6 +25,7 @@ export class LadderUI {
     const t = title.createComponent("Component.Text") as Text
     t.text = "Pick a brave step"
     t.size = 92
+    this.title = t
     t.textFill.color = new vec4(1, 0.97, 0.9, 1)
     names.forEach((name, i) => {
       // Two columns, read from left to right.
@@ -43,14 +45,15 @@ export class LadderUI {
     this.appear = new Appear(body, 0.35)
   }
 
-  /** at: the middle of the menu. */
-  open(at: vec3, eye: vec3, done: boolean[]): void {
+  /** at: the middle of the menu. again: the step to point at, or -1 for the first one without a star. */
+  open(at: vec3, eye: vec3, done: boolean[], again = -1): void {
     this.root.setWorldPosition(at)
     // Always looks the same size, from near or far.
     this.root.setLocalScale(vec3.one().uniformScale(Math.min(1, at.distance(eye) / 112)))
     this.root.setWorldRotation(quat.lookAt(eye.sub(at).normalize(), vec3.up()))
     done.forEach((d, i) => this.badges[i].show(d))
-    this.next = done.indexOf(false)
+    this.next = again >= 0 ? again : done.indexOf(false)
+    this.title.text = done.indexOf(false) < 0 ? "Six stars! Play any step" : "Pick a brave step"
     this.hint.show(this.next >= 0)
     if (this.next >= 0) this.hint.transform.setLocalPosition(this.hintPlace())
     this.appear.show(true)

@@ -9,17 +9,23 @@ import {RealCockroach} from "./RealCockroach"
 import {Appear, newObject} from "./Rig"
 import {RoachyGuide} from "./RoachyGuide"
 import {PlaceKind} from "./Rules/PlaceRules"
+import {Feeling, SIZES, nextSize} from "./Rules/StepRules"
 import {NerveRules, SpeedMeter, Spot, escapeSpot} from "./Rules/WalkRules"
 import {SoundName, Sounds} from "./Sounds"
 import {ToolStep} from "./ToolStep"
 
 const HOUSE = requireAsset("../Models/Matchbox.glb") as ObjectPrefab
 
-type Stage = "off" | "intro" | "place" | "steps" | "facts" | "ready" | "walk up" | "play"
+type Stage = "off" | "intro" | "place" | "steps" | "facts" | "ready" | "walk up" | "play" | "felt" | "felt done" | "finale"
 
 const HELLO = "Hi! I'm Roachy. Let's practice together."
 const CARE = ["This is practice, not treatment. Press Stop any time.", "Very scared of them? Ask a doctor or therapist first."]
 const READY_LINE = "Ready? Press Show him. He stays inside the lines."
+const FELT_LINE: {[k in Feeling]: string} = {
+  easy: "Great! Next time, come a little closer.",
+  okay: "Good. Same again, or the next step. You choose.",
+  scary: "Thanks for telling me. He'll be smaller next time."
+}
 const HIDING_LINE = "He's hiding now. Press Show him to call him back."
 const PLACE_LINE = "Where shall we play? Look at a floor, table or wall."
 const FOUND_LINE: {[k in PlaceKind]: string} = {
@@ -33,8 +39,13 @@ const RUSH_LINE = "Slowly. He's more scared than you are."
 const NAMES = ["Stay calm", "Crumb trail", "Lights out", "Use a tool", "He can fly", "The swarm"]
 const TOOLS = 3
 const SAVED = "roachy.steps"
+/** How small he starts, and the nearest you ever stood, in cm. */
+const SIZE = "roachy.size"
+const NEAREST = "roachy.nearest"
 /** Saved next to the six steps: you have read the care lines. */
 const CARED = 1 << 6
+/** And you have seen the ending. */
+const CROWNED = 1 << 7
 const POKES: {act: "giggle" | "wash" | "highFive" | "cheer"; sound: SoundName; line: string}[] = [
   {act: "giggle", sound: "giggle", line: "Hihi! That tickles!"},
   {act: "wash", sound: "wash", line: "Clean feelers smell better. Really!"},
@@ -60,6 +71,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   house!: Appear
   user: Spot = {x: 0, z: 0}
   speed = 0
+  moving = 0
 
   private stage: Stage = "off"
   private finder!: PlaceFinder
@@ -70,6 +82,8 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private nextButton!: CornerButtonUI
   private hereButton!: CornerButtonUI
   private showButton!: CornerButtonUI
+  private smallerButton!: CornerButtonUI
+  private feltButtons: CornerButtonUI[] = []
   private pretendButton!: CornerButtonUI
   private stepsButton!: CornerButtonUI
   private moveButton!: CornerButtonUI
@@ -81,6 +95,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private won = false
   private done = [false, false, false, false, false, false]
   private readonly meter = new SpeedMeter()
+  private readonly allMoves = new SpeedMeter()
   private readonly nerve = new NerveRules()
   private readonly waits: {left: number; run: () => void}[] = []
   private fact = 0
@@ -92,7 +107,12 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private glance = 0
   private pokes = 0
   private reach = 125
-  bigger = 1
+  private onSurface = 1
+  private smaller = 0
+  /** The nearest you came to him in this round, in cm. */
+  private nearest = Infinity
+  /** The step to try next, or -1 for the first one without a star. */
+  private again = -1
   private standing = vec3.zero()
 
   onAwake(): void {
@@ -127,6 +147,9 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.nextButton = corner("Next", "Next", small, 14.5, -15.5, () => this.next())
     this.hereButton = corner("Here", "Here", new vec3(12, 5.5, 1), 0, -13, () => this.takePlace())
     this.showButton = corner("ShowHim", "Show him", new vec3(14, 5.5, 1), 0, -13, () => this.showHim())
+    this.smallerButton = corner("Smaller", "Smaller first", new vec3(14, 4.5, 1), 0, -18.6, () => this.showHim(true))
+    const felt: [Feeling, string, number][] = [["easy", "Easy", -10.5], ["okay", "Okay", 0], ["scary", "Scary", 10.5]]
+    this.feltButtons = felt.map(([f, words, x]) => corner("Felt " + f, words, new vec3(9.5, 5.5, 1), x, -13, () => this.felt(f)))
     this.pretendButton = corner("Pretend", "Use a pretend table", new vec3(20, 5, 1), 0, -13, () => this.pretendPlace())
     this.stepsButton = corner("Steps", "Steps", small, -14.5, -15.5, () => this.showSteps())
     this.moveButton = corner("Move", "Move", small, -14.5, -15.5, () => this.findPlace())
@@ -141,7 +164,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   }
 
   private get buttons(): CornerButtonUI[] {
-    return [this.stopButton, this.startButton, this.nextButton, this.hereButton, this.showButton, this.pretendButton, this.stepsButton, this.moveButton]
+    return [this.stopButton, this.startButton, this.nextButton, this.hereButton, this.showButton, this.smallerButton, ...this.feltButtons, this.pretendButton, this.stepsButton, this.moveButton]
   }
 
   /** Shows only these corner buttons. */
@@ -154,6 +177,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private begin(): void {
     this.waits.length = 0
     this.meter.reset()
+    this.allMoves.reset()
     this.nerve.reset()
     this.only(this.stopButton)
     this.go("intro")
@@ -165,7 +189,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
       this.guide.play("wave")
       this.nextButton.appear.show(true)
       const stars = this.stars
-      const hello = stars ? "Welcome back! You have " + stars + (stars > 1 ? " stars." : " star.") : HELLO
+      const hello = stars ? "Welcome back! You have " + stars + (stars > 1 ? " stars." : " star.") + (this.read(NEAREST) ? " Closest: " + this.read(NEAREST) + " cm." : "") : HELLO
       this.intro = this.load() & CARED ? [hello] : [hello, ...CARE]
       this.showIntro(0)
     })
@@ -227,16 +251,19 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.place.side = 1
     const h = this.place.home
     // Further from your eyes means a little bigger.
-    this.bigger = kind === "floor" ? 1.45 : kind === "wall" ? 1.25 : 1.1
-    this.roach.appear.size = this.bigger
+    this.onSurface = kind === "floor" ? 1.45 : kind === "wall" ? 1.25 : 1.1
     this.guide.appear.size = kind === "floor" ? 1.35 : 1
-    const size = 0.75 * this.bigger
+    const size = 0.75 * this.onSurface
     this.house.size = size
     this.house.transform.setLocalPosition(new vec3(h.x, 0, h.z - 9.3 * size))
     this.bubble.side = 1
     this.sounds.play("pick")
     this.effects.win(at, this.place.transform.getWorldRotation())
     this.showSteps(1.1)
+  }
+
+  get bigger(): number {
+    return this.onSurface * SIZES[this.smaller]
   }
 
   /** Roachy's own spot: in front while you choose, beside the cockroach while you play. */
@@ -264,7 +291,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
       const eye = this.camera.getTransform().getWorldPosition()
       const flat = this.place.world(0, 0, 0)
       const to = flat.add(new vec3(0, this.place.kind === "wall" ? 6 : Math.min(23, eye.distance(flat) * 0.11), 0)).sub(eye)
-      this.ladder.open(eye.add(to.normalize().uniformScale(Math.min(112, to.length * 0.72))), eye, this.done)
+      this.ladder.open(eye.add(to.normalize().uniformScale(Math.min(112, to.length * 0.72))), eye, this.done, this.again)
     })
   }
 
@@ -304,12 +331,18 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   /** He never comes out unannounced: you call him yourself. */
   private askReady(line: string): void {
     this.go("ready")
-    this.only(this.stopButton, this.stepsButton, this.showButton)
+    this.smaller = Math.min(SIZES.length - 1, this.read(SIZE))
+    this.only(this.stopButton, this.stepsButton, this.showButton, ...(this.smaller < SIZES.length - 1 ? [this.smallerButton] : []))
     this.task(line)
   }
 
-  private showHim(): void {
+  private showHim(smaller = false): void {
     if (this.stage !== "ready") return
+    if (smaller) this.smaller = nextSize(this.smaller, "scary")
+    this.write(SIZE, this.smaller)
+    this.log("size " + SIZES[this.smaller])
+    this.nearest = Infinity
+    this.roach.appear.size = this.bigger
     this.go("walk up")
     this.only(this.stopButton, this.stepsButton)
     const s = this.steps[this.index].start?.() ?? {x: 0, z: -this.place.area.z * 0.2}
@@ -352,7 +385,48 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.guide.play("cheer")
     this.job = ""
     this.bubble.say(line, 2.6)
-    this.after(3.6, () => this.showSteps())
+    this.after(3.4, () => this.askFelt())
+  }
+
+  /** After every star: how near you came, and how it felt. The answer decides how big he is next time. */
+  private askFelt(): void {
+    this.leaveStep()
+    this.go("felt")
+    this.only(this.stopButton, ...this.feltButtons)
+    const cm = Math.round(this.nearest)
+    const best = this.read(NEAREST)
+    const record = cm < 1000 && best > 0 && cm < best - 3
+    if (cm < 1000 && (best === 0 || cm < best)) this.write(NEAREST, cm)
+    this.log("nearest " + cm)
+    this.task((record ? "Your closest yet: " : "You got this close: ") + cm + " cm. How did it feel?")
+  }
+
+  private felt(f: Feeling): void {
+    if (this.stage !== "felt") return
+    this.log("felt " + f)
+    this.write(SIZE, nextSize(this.smaller, f))
+    this.again = f === "scary" ? this.index : -1
+    this.only(this.stopButton)
+    this.guide.play(f === "easy" ? "highFive" : "wave")
+    this.job = ""
+    // The answer belongs to the finale too, so it is always heard.
+    const finale = this.stars === NAMES.length && (this.load() & CROWNED) === 0
+    this.go(finale ? "finale" : "felt done")
+    this.speak(FELT_LINE[f])
+    this.after(3.2, () => (finale ? this.finale() : this.showSteps()))
+  }
+
+  /** All six stars, once: three rounds of stars and what you did, in your own numbers. */
+  private finale(): void {
+    this.store(this.load() | CROWNED)
+    this.guide.play("cheer")
+    const lines = ["Six stars! You did every brave step.", "Your closest: " + this.read(NEAREST) + " cm. You walked there yourself."]
+    lines.forEach((words, i) => this.after(i * 4.2, () => {
+      this.speak(words, "cheer")
+      this.guide.play(i ? "highFive" : "cheer")
+    }))
+    for (let i = 0; i < 3; i++) this.after(i * 1.6, () => this.effects.win(this.place.world((i - 1) * 14, 0, 0), this.place.transform.getWorldRotation()))
+    this.after(8.6, () => this.showSteps())
   }
 
   private leaveStep(): void {
@@ -454,23 +528,31 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private watchWalking(dt: number, eye: vec3): void {
     const him = this.roach.world
     this.speed = this.meter.step(dt, eye.x, eye.z, this.roach.alive ? {x: him.x, z: him.z} : null)
+    this.moving = this.allMoves.step(dt, eye.x, eye.z)
     const before = this.nerve.mood
     const mood = this.nerve.step(dt, this.speed)
     const step = this.stage === "walk up" || (this.playing !== null && this.playing.scares)
-    if (!this.roach.alive || this.won || !step || (this.playing === this.tools && this.tools.busy)) return
+    if (this.won || !step || (this.playing === this.tools && this.tools.busy)) return
+    if (this.roach.alive && this.seen) this.nearest = Math.min(this.nearest, eye.distance(him))
     this.roach.react(mood)
     if (mood !== before) this.log("cockroach " + mood + " at " + this.speed.toFixed(2) + " m/s")
-    if (mood !== "run" || this.speed < 1.2 || this.roach.running) return
+    if (mood !== "run" || this.speed < 1.2) return
+    const staysPut = this.playing?.rushed?.() ?? false
+    if (staysPut || !this.roach.alive || this.roach.fleeing) return
     const me = this.roach.spot
-    const {x, z} = this.place.area
-    const places = [[0, -0.9], [0.5, -0.9], [0.85, -0.85], [-0.35, -0.9], [-0.85, -0.85], [0.85, -0.3]].map(([a, b]) => ({x: a * x, z: b * z}))
-    const spot = escapeSpot(me, this.user, places)
+    const spot = this.escape(me)
     this.guide.play("scared")
     this.note(RUSH_LINE, 3, "tooFast")
     if (!spot) return
     this.log("runs away from " + Math.hypot(me.x - this.user.x, me.z - this.user.z).toFixed(0) + " to " + Math.hypot(spot.x - this.user.x, spot.z - this.user.z).toFixed(0) + " cm")
     this.roach.runTo(spot)
     this.sounds.play("skitter")
+  }
+
+  escape(me: Spot, taken: Spot[] = []): Spot | null {
+    const {x, z} = this.place.area
+    const places = [[0, -0.9], [0.5, -0.9], [0.85, -0.85], [-0.35, -0.9], [-0.85, -0.85], [0.85, -0.3]].map(([a, b]) => ({x: a * x, z: b * z}))
+    return escapeSpot(me, this.user, places, taken)
   }
 
   /** Brings the task back after a note, and keeps Roachy's eyes on what matters. */
@@ -532,6 +614,16 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.log("Roachy " + p.act)
   }
 
+  /** For the tests: every step but this one has its star. */
+  almostDone(step: number): void {
+    this.done = this.done.map((_, i) => i !== step - 1)
+  }
+
+  /** How big he is now, 1 for life size. */
+  get size(): number {
+    return SIZES[this.smaller]
+  }
+
   /** For the tests: the tools were learned before. */
   learnTools(): void {
     this.done[TOOLS] = true
@@ -549,21 +641,32 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   forget(): void {
     this.done = this.done.map(() => false)
     this.store(0)
+    this.write(SIZE, 0)
+    this.write(NEAREST, 0)
+    this.again = -1
   }
 
   private load(): number {
+    return this.read(SAVED)
+  }
+
+  private store(bits: number): void {
+    this.write(SAVED, bits)
+  }
+
+  private read(key: string): number {
     try {
-      return global.persistentStorageSystem.store.getInt(SAVED)
+      return global.persistentStorageSystem.store.getInt(key)
     } catch (e) {
       return 0
     }
   }
 
-  private store(bits: number): void {
+  private write(key: string, value: number): void {
     try {
-      global.persistentStorageSystem.store.putInt(SAVED, bits)
+      global.persistentStorageSystem.store.putInt(key, value)
     } catch (e) {
-      this.log("could not save the steps")
+      this.log("could not save " + key)
     }
   }
 

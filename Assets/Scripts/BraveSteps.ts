@@ -16,6 +16,7 @@ export class CalmStep implements Step {
   private rules = new CalmRules()
   private over = false
   private told = 0
+  private invited = false
 
   constructor(private g: Game) {}
 
@@ -23,6 +24,7 @@ export class CalmStep implements Step {
     this.rules = new CalmRules()
     this.over = false
     this.told = 0
+    this.invited = false
     this.g.roach.washFeelers(true)
     this.g.progress.start(10, 7.5)
     this.g.task("Stand still. He's washing his feelers.")
@@ -31,13 +33,17 @@ export class CalmStep implements Step {
   update(dt: number): void {
     if (this.over) return
     const g = this.g
-    const full = this.rules.step(dt, g.speed)
+    const full = this.rules.step(dt, g.moving)
     g.roach.washFeelers(this.rules.still)
     g.progress.set(this.rules.part, g.roach.spot)
     this.told -= dt
     if (!this.rules.still && this.told <= 0) {
       this.told = 6
       g.note("Moving is fine. The circle waits for you.")
+    }
+    if (!this.invited && this.rules.part >= 0.5) {
+      this.invited = true
+      g.note("Halfway! Want to come a step closer? You choose.", 4)
     }
     if (!full) return
     this.over = true
@@ -52,7 +58,7 @@ export class CalmStep implements Step {
 
 /** Step 2. Lay crumbs, and he follows them to his house. */
 export class CrumbStep implements Step {
-  readonly scares = false
+  readonly scares = true
   private readonly crumbs: Appear[] = []
   private target = -1
   private used = 0
@@ -86,9 +92,18 @@ export class CrumbStep implements Step {
     g.task("Pinch near him to drop a crumb. Lead him home.")
   }
 
+  /** He forgets the crumb and runs. Once he's on his way to his door, he just goes in. */
+  rushed(): boolean {
+    if (this.over || this.going) return true
+    if (this.target >= 0) this.crumbs[this.target].show(false)
+    this.target = -1
+    this.eating = 0
+    return false
+  }
+
   private drop(p: vec3): void {
     const g = this.g
-    if (this.over || this.going || this.target >= 0) return
+    if (this.over || this.going || this.target >= 0 || g.roach.running) return
     const answer = checkCrumb(g.roach.spot, p, g.user, g.place.area)
     g.log("crumb " + answer)
     if (answer === "too far") return g.note("He can't smell that one. A bit closer to him.")
@@ -149,7 +164,7 @@ export class CrumbStep implements Step {
 
 /** Steps 3 and 6. Cockroaches avoid light, so a torch sends them home. */
 export class LightStep implements Step {
-  readonly scares = false
+  readonly scares = true
   private readonly torch: Appear
   private readonly pool: Appear
   private readonly others: RealCockroach[] = []
@@ -215,8 +230,10 @@ export class LightStep implements Step {
     const home = g.place.home
     this.quiet -= dt
     for (const r of this.out.slice()) {
+      if (r.fleeing) continue
       const s = fleeLight(r.spot, p, g.user, home, g.place.area, dt)
-      r.react(p && far(r.spot, p) < 30 ? "alert" : "still")
+      if (p && far(r.spot, p) < 30) r.react("alert")
+      else if (r !== g.roach) r.react("still")
       if (s.home) {
         this.out.splice(this.out.indexOf(r), 1)
         r.goHome({x: home.x, z: home.z - 4})
@@ -234,6 +251,20 @@ export class LightStep implements Step {
     if (this.out.length) return
     this.over = true
     g.win(this.count > 1 ? "All home! You're so brave!" : "Home! Lights out.")
+  }
+
+  /** When you rush, his cousins run too, each to a free spot. */
+  rushed(): boolean {
+    if (this.over) return true
+    const taken: Spot[] = []
+    for (const r of this.out) {
+      if (r === this.g.roach || !r.alive || r.fleeing) continue
+      const to = this.g.escape(r.spot, taken)
+      if (!to) continue
+      taken.push(to)
+      r.runTo(to)
+    }
+    return false
   }
 
   private shine(p: vec3 | null, dt: number): void {
@@ -297,7 +328,7 @@ export class FlightStep implements Step {
     const g = this.g
     if (this.over) return
     g.progress.set(this.flights / FLIGHT.flights, g.roach.spot)
-    if (g.speed > FLIGHT.calmBelow) this.calm = false
+    if (g.moving > FLIGHT.calmBelow) this.calm = false
     if (this.inAir) {
       if (g.roach.flying) return
       this.inAir = false
@@ -310,7 +341,7 @@ export class FlightStep implements Step {
       if (this.flights < FLIGHT.flights) return
       this.over = true
       g.progress.set(1, g.roach.spot)
-      g.win("You didn't even flinch!")
+      g.win("Three flights, and you stayed!")
       return
     }
     this.sit -= dt

@@ -8,8 +8,6 @@ Roachy is an AR Lens for SPECS glasses, made for [Learn AR with SPECS, Round 3](
 
 *Recorded in the Lens Studio preview. It has not been tried on real glasses yet.*
 
-<!-- VIDEO: add the YouTube link here after upload -->
-
 ## Who it's for
 
 People who freeze when a cockroach runs across the table. You can't choose when a real one turns up, so there is never a good moment to practice. Roachy gives you one: a virtual cockroach at about life size, on a surface you pick, that you can send away at any second.
@@ -20,15 +18,17 @@ Specific phobias of all kinds affect about 7.4% of people at some point in their
 
 1. **Meet Roachy.** He's a cockroach too. He guides you, and he is never a target.
 2. **Pick a real place.** Look at a floor, a table or a wall, and press Here.
-3. **Call him out when you're ready.** The cockroach never appears by surprise: you press Show him.
+3. **Call him out when you're ready.** The cockroach never appears by surprise: you press Show him. Too much? Press **Smaller first** and he comes out at three quarters of his size.
 4. **Walk up slowly.** Rush, and the cockroach runs away from you. "He's more scared than you are."
 5. **Climb six brave steps.** Roachy points to the next one, but you can take them in any order. He remembers the ones you finished.
+6. **Say how it felt.** After every star he tells you how close you got, in centimetres, and asks: Easy, Okay or Scary? Scary makes the cockroach smaller next time and points you to the same step again. Easy brings him back to life size.
+7. **Six stars.** After the last one there is a small ending, with your own closest distance in it.
 
 ![The six brave steps as stairs: Stay calm, Crumb trail, Lights out, Use a tool, He can fly, The swarm](docs/images/brave_steps.jpg)
 
 | Step | What you do | |
 |---|---|---|
-| 1. Stay calm | Stand still for 20 seconds while he washes his feelers. Moving pauses the circle and never takes progress away. | <img src="docs/images/stay_calm.jpg" width="300" alt="A circle of dots fills around the cockroach while Roachy watches"> |
+| 1. Stay calm | Stand still for 20 seconds while he washes his feelers. Moving pauses the circle and never takes progress away. Halfway, Roachy invites you a step closer. You choose. | <img src="docs/images/stay_calm.jpg" width="300" alt="A circle of dots fills around the cockroach while Roachy watches"> |
 | 2. Crumb trail | Drop crumbs near him and lead him to his matchbox house. | <img src="docs/images/crumb_trail.jpg" width="300" alt="The cockroach next to a crumb, with the matchbox house behind"> |
 | 3. Lights out | He hates light. Hold the torch behind him and he walks home. | <img src="docs/images/lights_out.jpg" width="300" alt="A pool of torchlight behind the cockroach"> |
 | 4. Use a tool | Learn the kind way: a cup over him. It's enough for the star. A sandal and a spray are there if you want them. | <img src="docs/images/cup.jpg" width="300" alt="The cockroach under a clear cup, Roachy cheering"> |
@@ -39,7 +39,8 @@ Specific phobias of all kinds affect about 7.4% of people at some point in their
 
 ## Why it needs glasses
 
-- **Your walking is the control.** The Lens measures how fast you come closer. Below 0.6 m/s he stays still, above 1.2 m/s he runs.
+- **Your walking is the control, in every step.** The Lens measures how fast you come closer. Below 0.6 m/s he stays still, above 1.2 m/s he runs, drops his crumb, or scatters with his cousins. While he flies, only flights you stay calm for count.
+- **Your distance is the score.** The number you beat is how near you dared to stand, and only glasses in your own room can measure that.
 - **He is in your room.** He stands at about real size on your own floor, table or wall, so you practice where it would really happen.
 - **Your hands do the work.** You lift the cup and lower it over him. You hold the torch and aim it.
 
@@ -121,7 +122,7 @@ RoachyLens             the flow: hello → place → steps → walk up → play
 
 ## Privacy
 
-The Lens makes no network calls of its own. It saves only which steps you finished. It does not record, identify or follow people, and it does not recognise real cockroaches.
+The Lens makes no network calls of its own. On the glasses it saves which steps you finished, your closest distance and the size you last chose. It does not record, identify or follow people, and it does not recognise real cockroaches.
 
 ## Next
 

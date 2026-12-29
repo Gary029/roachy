@@ -187,7 +187,15 @@ export class Player {
     Object.defineProperty(this.lens.pad, "point", {get: at, configurable: true})
   }
 
-  async badge(step: number): Promise<void> {
+  /** After a star Roachy asks how it felt. */
+  async answer(felt: "easy" | "okay" | "scary" = "okay"): Promise<void> {
+    await waitFor(() => this.says().indexOf("How did it feel?") > 0, 9000, "Roachy asks how it felt")
+    expect(/\d+ cm/.test(this.says()), "he says how near you came").toBe(true)
+    await this.press("Felt " + felt)
+  }
+
+  async badge(step: number, felt: "easy" | "okay" | "scary" = "okay"): Promise<void> {
+    await this.answer(felt)
     await waitFor(() => this.shown("LadderBody"), 9000, "back at the brave steps")
     await waitFor(() => this.shown("Badge " + step), 3000, "the badge")
   }

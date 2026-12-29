@@ -80,10 +80,10 @@ export type Spot = {x: number; z: number}
 
 const distance = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.z - b.z)
 
-/** The nearest place that is farther from the user than he is now. Null means he is cornered. */
-export function escapeSpot(me: Spot, user: Spot, places: Spot[]): Spot | null {
+/** The nearest free place that is farther from the user than he is now. Null means he is cornered. */
+export function escapeSpot(me: Spot, user: Spot, places: Spot[], taken: Spot[] = []): Spot | null {
   const now = distance(me, user)
-  const better = places.filter((p) => distance(p, me) > 8 && distance(p, user) > now + 0.5)
+  const better = places.filter((p) => distance(p, me) > 8 && distance(p, user) > now + 0.5 && taken.every((t) => distance(t, p) > 6))
   better.sort((a, b) => distance(a, me) - distance(b, me))
   return better.length ? better[0] : null
 }

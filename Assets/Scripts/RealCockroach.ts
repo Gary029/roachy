@@ -82,6 +82,11 @@ export class RealCockroach {
     return this.goal !== null
   }
 
+  /** Running from you, not just walking somewhere. */
+  get fleeing(): boolean {
+    return this.goal !== null && this.speed === RUN_SPEED
+  }
+
   /** Comes out at a new spot. He always grows from nothing there, so nobody ever sees him jump. */
   place(x: number, z: number, headingDegrees = 150): void {
     this.appear.hideNow()

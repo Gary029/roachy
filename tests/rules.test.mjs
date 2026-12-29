@@ -79,7 +79,7 @@ test("spray needs range and aim", () => {
 // Lens Studio imports have no file ending, Node wants one.
 registerHooks({resolve: (what, context, next) => next(/^\.\/\w+$/.test(what) ? what + ".ts" : what, context)})
 const {AREAS, placeKind, towardsUser, TOWARDS_YOU} = await import("../Assets/Scripts/Rules/PlaceRules.ts")
-const {CALM, CRUMBS, CalmRules, FLIGHT, checkCrumb, cousinSpots, fleeLight, flightSpot, startSpot} = await import("../Assets/Scripts/Rules/StepRules.ts")
+const {CALM, CRUMBS, CalmRules, FLIGHT, checkCrumb, cousinSpots, fleeLight, flightSpot, nextSize, SIZES, startSpot} = await import("../Assets/Scripts/Rules/StepRules.ts")
 const gap = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
 test("floor, table, wall and slopes", () => {
@@ -185,4 +185,28 @@ test("backing away quickly does not scare him", () => {
     rules.step(1 / 30, meter.step(1 / 30, 0, z, {x: 0, z: -80}))
   }
   assert.notEqual(rules.mood, "run")
+})
+test("for standing still, backing away counts in full", () => {
+  const meter = new SpeedMeter()
+  let z = 0
+  for (let t = 0; t < 1; t += 1 / 30) meter.step(1 / 30, 0, (z += 50 / 30))
+  assert.ok(meter.speed > CALM.stillBelow && Math.abs(meter.speed - 0.5) < 0.05)
+})
+test("scary makes him smaller, easy brings him back, never past the ends", () => {
+  assert.equal(nextSize(0, "scary"), 1)
+  assert.equal(nextSize(1, "okay"), 1)
+  assert.equal(nextSize(1, "easy"), 0)
+  assert.equal(nextSize(0, "easy"), 0)
+  assert.equal(nextSize(SIZES.length - 1, "scary"), SIZES.length - 1)
+  assert.equal(SIZES[0], 1)
+})
+test("a frightened swarm never runs to one heap", () => {
+  const user = {x: 0, z: 90}
+  const places = [[0, -14], [13, -14], [22, -14], [-9, -14], [-22, -14], [22, -5]].map(([x, z]) => ({x, z}))
+  const taken = []
+  for (const me of [{x: -14, z: 6}, {x: -3, z: 2}, {x: -8, z: -6}]) {
+    const to = escapeSpot(me, user, places, taken)
+    assert.ok(to && taken.every((t) => gap(t, to) > 6))
+    taken.push(to)
+  }
 })

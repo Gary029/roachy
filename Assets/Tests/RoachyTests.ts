@@ -17,6 +17,9 @@ import {FreePlay} from "./FreePlay"
 import {HeCanFly} from "./HeCanFly"
 import {TheSwarm} from "./TheSwarm"
 import {StopHidesAll} from "./StopHidesAll"
+import {HowItFelt} from "./HowItFelt"
+import {RushTheSwarm} from "./RushTheSwarm"
+import {SixStars} from "./SixStars"
 
 // One LEAF scenario per done criterion of devpost/design-brief.md, one per brave step, picking a place, and Stop.
 // The RoachyTests object is off in the shipped Lens. Turn it on to run all of them.
@@ -40,7 +43,10 @@ export class RoachyTests extends BaseScriptComponent {
     {id: "step4_free_play", typename: FreePlay.getTypeName()},
     {id: "step5_he_can_fly_floor", typename: HeCanFly.getTypeName()},
     {id: "step6_the_swarm", typename: TheSwarm.getTypeName()},
-    {id: "stop_hides_all", typename: StopHidesAll.getTypeName()}
+    {id: "stop_hides_all", typename: StopHidesAll.getTypeName()},
+    {id: "how_it_felt", typename: HowItFelt.getTypeName()},
+    {id: "rush_the_swarm", typename: RushTheSwarm.getTypeName()},
+    {id: "six_stars", typename: SixStars.getTypeName()}
   ]
 
   @input

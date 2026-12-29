@@ -35,6 +35,14 @@ export class CalmRules {
   }
 }
 
+/** How it felt decides his size next time, so nobody has to jump to life size. 0 is life size. */
+export type Feeling = "easy" | "okay" | "scary"
+export const SIZES = [1, 0.75, 0.55]
+export function nextSize(level: number, felt: Feeling): number {
+  const to = level + (felt === "scary" ? 1 : felt === "easy" ? -1 : 0)
+  return Math.max(0, Math.min(SIZES.length - 1, to))
+}
+
 /** Lights out: he walks away from the light, and goes in when he is near his door. */
 export const LIGHT = {fears: 17, speed: 17, homeRange: 9}
 export function fleeLight(me: Spot, light: Spot | null, user: Spot, home: Spot, area: Area, dt: number): {at: Spot; moved: boolean; home: boolean} {
