@@ -2,13 +2,13 @@ import {Scenario} from "Leaf.lspkg/Scenarios/scenario/Scenario"
 import {expect} from "Leaf.lspkg/Utils/common/Expect"
 import {play, waitFor} from "./Player"
 
-/** "Scary" makes him smaller next time, "Easy" brings him back to life size. */
+/** He starts at three quarters. "Scary" makes him smaller, "Easy" bigger, and Roachy always says which. */
 @component
 export class HowItFelt extends Scenario {
   async run(): Promise<void> {
     await play(async (p) => {
       await p.begin(1)
-      expect(p.lens.size, "life size at first").toBe(1)
+      expect(p.lens.size, "three quarters at first").toBe(0.75)
       const full = p.object("RealCockroach").getTransform().getLocalScale().x
       await p.expectCheer("You stayed so calm!", 90000)
       await p.answer("scary")
@@ -22,10 +22,11 @@ export class HowItFelt extends Scenario {
       await p.walk(-112, 0.45)
       await p.expectCheer("You stayed so calm!", 90000)
       await p.answer("easy")
+      await waitFor(() => p.says().indexOf("Great! Next time he's a bit bigger") === 0, 3000, "he says that he grows")
       await waitFor(() => p.shown("LadderBody"), 8000, "back at the brave steps")
       await p.press("Step 1")
       await p.showHim()
-      expect(p.lens.size, "life size again").toBe(1)
+      expect(p.lens.size, "three quarters again").toBe(0.75)
     })
   }
 }

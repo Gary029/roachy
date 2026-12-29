@@ -109,6 +109,16 @@ export class Player {
     this.head.setWorldRotation(quat.lookAt(eye.sub(this.lookAt).normalize(), vec3.up()))
   }
 
+  /** Stands still but looks far to the side, then back at the play place. */
+  async lookAway(seconds: number): Promise<void> {
+    const eye = this.head.getWorldPosition()
+    for (let s = 0; s < seconds; s += getDeltaTime()) {
+      await nextFrame()
+      this.head.setWorldRotation(quat.lookAt(new vec3(-1, 0, 0.2).normalize(), vec3.up()))
+    }
+    this.stand(eye.z)
+  }
+
   async walk(toZ: number, metresPerSecond: number): Promise<void> {
     let z = this.head.getWorldPosition().z
     while (z > toZ) {

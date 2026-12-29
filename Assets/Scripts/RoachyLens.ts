@@ -20,13 +20,25 @@ type Stage = "off" | "intro" | "place" | "steps" | "facts" | "ready" | "walk up"
 
 const HELLO = "Hi! I'm Roachy. Let's practice together."
 const CARE = ["This is practice, not treatment. Press Stop any time.", "Very scared of them? Ask a doctor or therapist first."]
-const READY_LINE = "Ready? Press Show him. He stays inside the lines."
+/** What is coming, step by step, before he is there. */
+const READY = [
+  "Ready? He sits and washes. You stand still.",
+  "Ready? He's hungry. You lead him home with crumbs.",
+  "Ready? He runs from your light, never at you.",
+  "Ready? He only runs if you hurry. Put a cup over him.",
+  "Ready? He'll fly three times, sideways, never at you.",
+  "Ready? First one. Then three cousins, one by one."
+]
+const FREE_READY = "Ready? Catch him three times. The cup is the kind way."
 const FELT_LINE: {[k in Feeling]: string} = {
   easy: "Great! Next time, come a little closer.",
   okay: "Good. Same again, or the next step. You choose.",
   scary: "Thanks for telling me. He'll be smaller next time."
 }
-const HIDING_LINE = "He's hiding now. Press Show him to call him back."
+/** The size line is always true: said when he grows, and when he can't get any smaller. */
+const GROWS_LINE = "Great! Next time he's a bit bigger. Smaller first still works."
+const SMALLEST_LINE = "Thanks for telling me. This is his smallest. Rest a little."
+const HIDING_LINE = "He ran home. Press Show him to call him back."
 const PLACE_LINE = "Where shall we play? Look at a floor, table or wall."
 const FOUND_LINE: {[k in PlaceKind]: string} = {
   floor: "The floor! Press Here to play.",
@@ -40,8 +52,10 @@ const NAMES = ["Stay calm", "Crumb trail", "Lights out", "Use a tool", "He can f
 const TOOLS = 3
 const SAVED = "roachy.steps"
 /** How small he starts, and the nearest you ever stood, in cm. */
-const SIZE = "roachy.size"
-const NEAREST = "roachy.nearest"
+const SIZE = "roachy.size2"
+const NEAREST = "roachy.near"
+/** The first time he is not at his full size yet. */
+const FIRST_SIZE = 1
 /** Saved next to the six steps: you have read the care lines. */
 const CARED = 1 << 6
 /** And you have seen the ending. */
@@ -113,6 +127,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private nearest = Infinity
   /** The step to try next, or -1 for the first one without a star. */
   private again = -1
+  private tooMuch = false
   private standing = vec3.zero()
 
   onAwake(): void {
@@ -325,13 +340,13 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.bubble.side = this.place.side
     const h = this.place.home
     this.house.transform.setLocalPosition(new vec3(h.x, 0, h.z - 9.3 * this.house.full))
-    this.askReady(READY_LINE)
+    this.askReady(this.index === TOOLS && this.tools.free ? FREE_READY : READY[this.index])
   }
 
   /** He never comes out unannounced: you call him yourself. */
   private askReady(line: string): void {
     this.go("ready")
-    this.smaller = Math.min(SIZES.length - 1, this.read(SIZE))
+    this.smaller = this.savedSize
     this.only(this.stopButton, this.stepsButton, this.showButton, ...(this.smaller < SIZES.length - 1 ? [this.smallerButton] : []))
     this.task(line)
   }
@@ -339,7 +354,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private showHim(smaller = false): void {
     if (this.stage !== "ready") return
     if (smaller) this.smaller = nextSize(this.smaller, "scary")
-    this.write(SIZE, this.smaller)
+    this.savedSize = this.smaller
     this.log("size " + SIZES[this.smaller])
     this.nearest = Infinity
     this.roach.appear.size = this.bigger
@@ -404,7 +419,8 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private felt(f: Feeling): void {
     if (this.stage !== "felt") return
     this.log("felt " + f)
-    this.write(SIZE, nextSize(this.smaller, f))
+    const next = nextSize(this.smaller, f)
+    this.savedSize = next
     this.again = f === "scary" ? this.index : -1
     this.only(this.stopButton)
     this.guide.play(f === "easy" ? "highFive" : "wave")
@@ -412,7 +428,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     // The answer belongs to the finale too, so it is always heard.
     const finale = this.stars === NAMES.length && (this.load() & CROWNED) === 0
     this.go(finale ? "finale" : "felt done")
-    this.speak(FELT_LINE[f])
+    this.speak(next < this.smaller ? GROWS_LINE : f === "scary" && next === this.smaller ? SMALLEST_LINE : FELT_LINE[f])
     this.after(3.2, () => (finale ? this.finale() : this.showSteps()))
   }
 
@@ -440,6 +456,14 @@ export class RoachyLens extends BaseScriptComponent implements Game {
 
   private stop(): void {
     if (this.stage === "off") return
+    // Stop while he is out means "too much", so he is smaller next time, on the same step.
+    this.tooMuch = false
+    if ((this.stage === "walk up" || this.stage === "play") && !this.won) {
+      const next = nextSize(this.smaller, "scary")
+      this.tooMuch = next !== this.smaller
+      this.savedSize = next
+      this.again = this.index
+    }
     this.leaveStep()
     this.go("off")
     this.finder.stop()
@@ -455,15 +479,13 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.after(1.2, () => this.comfort())
   }
 
-  /** After Stop everything is gone first. Then only Roachy looks in, for a kind word. */
+  /** After Stop everything is gone. Then only a kind word, and no cockroach of any kind. */
   private comfort(): void {
     this.only(this.startButton)
     this.guide.appear.size = 1
     this.guide.place(this.beside(), true)
     this.standing = vec3.zero()
-    this.guide.appear.show(true)
-    this.speak(this.stars ? "That's okay. Stopping is fine. Your stars are safe." : "That's okay. Stopping is fine. Take a breath.", "talk", 7)
-    this.after(7.3, () => this.guide.appear.show(false))
+    this.speak(this.tooMuch ? "That's okay. Stopping is fine. He'll be smaller next time." : this.stars ? "That's okay. Stopping is fine. Your stars are safe." : "That's okay. Stopping is fine. Take a breath.", "talk", 7)
   }
 
   // ---- Every frame ----
@@ -488,7 +510,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.watchWalking(getDeltaTime(), eye)
     this.finder.update(dt, cam)
     if (this.stage === "place") this.askPlace(dt)
-    if (this.stage === "intro" || (this.stage === "off" && this.guide.appear.shown)) this.guide.flyAlong(this.beside(), dt)
+    if (this.stage === "intro" || this.stage === "off") this.guide.flyAlong(this.beside(), dt)
     if (this.playing) this.playing.update(dt)
     for (const s of this.steps) if (s instanceof LightStep && s !== this.playing) s.settle(dt)
     this.talkOn(dt)
@@ -532,8 +554,9 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     const before = this.nerve.mood
     const mood = this.nerve.step(dt, this.speed)
     const step = this.stage === "walk up" || (this.playing !== null && this.playing.scares)
+    const near = this.stage === "walk up" || (this.playing !== null && !(this.playing === this.tools && this.tools.busy))
+    if (!this.won && near && this.roach.alive && this.seen) this.nearest = Math.min(this.nearest, this.userDistance())
     if (this.won || !step || (this.playing === this.tools && this.tools.busy)) return
-    if (this.roach.alive && this.seen) this.nearest = Math.min(this.nearest, eye.distance(him))
     this.roach.react(mood)
     if (mood !== before) this.log("cockroach " + mood + " at " + this.speed.toFixed(2) + " m/s")
     if (mood !== "run" || this.speed < 1.2) return
@@ -644,6 +667,16 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.write(SIZE, 0)
     this.write(NEAREST, 0)
     this.again = -1
+  }
+
+  private get savedSize(): number {
+    const s = this.read(SIZE)
+    return s ? Math.min(SIZES.length, s) - 1 : FIRST_SIZE
+  }
+
+  /** Saved as 1 to 3, because an empty store reads 0. */
+  private set savedSize(level: number) {
+    this.write(SIZE, level + 1)
   }
 
   private load(): number {

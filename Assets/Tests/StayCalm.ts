@@ -18,6 +18,9 @@ export class StayCalm extends Scenario {
       }
       expect(p.lens.progress.done - before, "backing away slowly pauses the circle too").toBeLessThan(2)
       expect(p.lens.progress.done, "and takes nothing away").toBeGreaterThan(before - 1)
+      const watched = p.lens.progress.done
+      await p.lookAway(4)
+      expect(p.lens.progress.done - watched, "looking away pauses the circle").toBeLessThan(2)
       await p.expectCheer("You stayed so calm!", 30000)
       await p.badge(1)
     })

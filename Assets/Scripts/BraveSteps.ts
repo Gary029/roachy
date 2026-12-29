@@ -10,7 +10,10 @@ const POOL = requireAsset("../Models/LightPool.glb") as ObjectPrefab
 
 const far = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.z - b.z)
 
-/** Step 1. Stand still while he washes his feelers. Moving only pauses the circle. */
+/** Degrees off the middle of your view that still count as looking at him. */
+const LOOKING = 24
+
+/** Step 1. Stand still and watch while he washes his feelers. Moving or looking away only pauses the circle. */
 export class CalmStep implements Step {
   readonly scares = true
   private rules = new CalmRules()
@@ -33,13 +36,16 @@ export class CalmStep implements Step {
   update(dt: number): void {
     if (this.over) return
     const g = this.g
-    const full = this.rules.step(dt, g.moving)
+    const cam = g.camera.getTransform()
+    const watching = g.roach.world.sub(cam.getWorldPosition()).normalize().dot(cam.back) > Math.cos((LOOKING * Math.PI) / 180)
+    // Looking away is allowed, but it does not fill the circle: the step is about staying with him.
+    const full = this.rules.step(dt, watching ? g.moving : 9)
     g.roach.washFeelers(this.rules.still)
     g.progress.set(this.rules.part, g.roach.spot)
     this.told -= dt
     if (!this.rules.still && this.told <= 0) {
       this.told = 6
-      g.note("Moving is fine. The circle waits for you.")
+      g.note(watching ? "Moving is fine. The circle waits for you." : "Look at him when you're ready. The circle waits.")
     }
     if (!this.invited && this.rules.part >= 0.5) {
       this.invited = true
