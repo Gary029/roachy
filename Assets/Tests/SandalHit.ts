@@ -11,6 +11,7 @@ export class SandalHit extends Scenario {
       const down = p.lower("Held sandal")
       await p.expectCheer("You did it!")
       await down
+      await waitFor(() => p.says() === "Now the kind way. Pick the cup.", 6000, "then the kind way")
     })
   }
 }

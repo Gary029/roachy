@@ -20,8 +20,9 @@ Specific phobias of all kinds affect about 7.4% of people at some point in their
 
 1. **Meet Roachy.** He's a cockroach too. He guides you, and he is never a target.
 2. **Pick a real place.** Look at a floor, a table or a wall, and press Here.
-3. **Walk up slowly.** Rush, and the cockroach runs away from you. "He's more scared than you are."
-4. **Climb six brave steps.** Roachy points to the next one, but you can take them in any order. He remembers the ones you finished.
+3. **Call him out when you're ready.** The cockroach never appears by surprise: you press Show him.
+4. **Walk up slowly.** Rush, and the cockroach runs away from you. "He's more scared than you are."
+5. **Climb six brave steps.** Roachy points to the next one, but you can take them in any order. He remembers the ones you finished.
 
 ![The six brave steps as stairs: Stay calm, Crumb trail, Lights out, Use a tool, He can fly, The swarm](docs/images/brave_steps.jpg)
 
@@ -30,11 +31,11 @@ Specific phobias of all kinds affect about 7.4% of people at some point in their
 | 1. Stay calm | Stand still for 20 seconds while he washes his feelers. Moving pauses the circle and never takes progress away. | <img src="docs/images/stay_calm.jpg" width="300" alt="A circle of dots fills around the cockroach while Roachy watches"> |
 | 2. Crumb trail | Drop crumbs near him and lead him to his matchbox house. | <img src="docs/images/crumb_trail.jpg" width="300" alt="The cockroach next to a crumb, with the matchbox house behind"> |
 | 3. Lights out | He hates light. Hold the torch behind him and he walks home. | <img src="docs/images/lights_out.jpg" width="300" alt="A pool of torchlight behind the cockroach"> |
-| 4. Use a tool | Learn the sandal, the spray and the kind way: a cup over him. | <img src="docs/images/cup.jpg" width="300" alt="The cockroach under a clear cup, Roachy cheering"> |
+| 4. Use a tool | Learn the kind way: a cup over him. It's enough for the star. A sandal and a spray are there if you want them. | <img src="docs/images/cup.jpg" width="300" alt="The cockroach under a clear cup, Roachy cheering"> |
 | 5. He can fly | Stay calm for three flights. He flies around you, never at you. | |
-| 6. The swarm | Four cockroaches at once. Send them all home with the torch. | <img src="docs/images/swarm.jpg" width="300" alt="Two cockroaches left and the matchbox house, with the words 2 to go"> |
+| 6. The swarm | Four cockroaches at once. Roachy tells you before the other three come out. Send them all home with the torch. | <img src="docs/images/swarm.jpg" width="300" alt="Two cockroaches left and the matchbox house, with the words 2 to go"> |
 
-**Too much? Stop is always there.** One pinch clears everything.
+**Too much? Stop is always there.** One pinch clears everything. Then Roachy looks in with a kind word, and your stars are safe.
 
 ## Why it needs glasses
 
@@ -46,6 +47,7 @@ Specific phobias of all kinds affect about 7.4% of people at some point in their
 
 A practice game for scared people must not ambush them. So this is a rule in the code, and tests replay it:
 
+- He only comes out when you call him, and he never jumps to another spot while you can see him.
 - When you rush, he only runs to a spot farther from you than he is now.
 - When he flies, he hops around you and never lands nearer.
 - He refuses crumbs that would lead him to you.
@@ -60,18 +62,18 @@ You need [Lens Studio](https://lensstudio.com) 5.26. You don't need glasses.
 1. Clone or download this repository and open `Roachy.esproj`.
 2. In the Preview panel, choose Interactive Preview and an indoor room. We used Evening Room.
 3. Move with **W A S D** and look around with a **right-drag**. A **click** is a pinch.
-4. Press Next. Look at the floor, a table or a wall until **Here** appears, and click it.
-5. Pick a step. Tap W to walk up slowly, or hold W to rush and see him run.
+4. Press Next until Roachy asks where to play. Look at the floor, a table or a wall until **Here** appears, and click it.
+5. Pick a step and press Show him. Tap W to walk up slowly, or hold W to rush and see him run.
 
 No surface found? After a few seconds, **Use a pretend table** appears.
 
 ## What we tested
 
-| Check | Result on 24 December 2026 |
+| Check | Result on 29 December 2026 |
 |---|---|
 | Play tests with [LEAF](Assets/Tests/RoachyTests.ts): a scripted player walks, pinches and lifts the tools through every step | 16 of 16 pass in the headless preview |
-| The same tests in the visible Preview panel | 15 of 16. The real-surface test fails there because that outdoor scene has no surface in view |
-| [Rule tests](tests/rules.test.mjs) | 37 of 37 pass |
+| The same tests in the visible Preview panel | 15 of 16 on 24 December, before the latest changes. Not run again since. The real-surface test fails there because that outdoor scene has no surface in view |
+| [Rule tests](tests/rules.test.mjs) | 41 of 41 pass |
 | Real SPECS glasses | Not tested |
 | People who are scared of cockroaches | Not tested |
 

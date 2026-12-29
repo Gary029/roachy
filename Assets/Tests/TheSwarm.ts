@@ -7,7 +7,10 @@ export class TheSwarm extends Scenario {
   async run(): Promise<void> {
     await play(async (p) => {
       await p.begin(6)
+      expect(p.shown("Cousin3"), "his cousins are announced first").toBe(false)
+      await waitFor(() => p.says().indexOf("Shine the light") === 0, 12000, "all cousins are out")
       expect(p.shown("Cousin3"), "his cousins are here").toBe(true)
+      for (const n of ["Cousin1", "Cousin2", "Cousin3"]) expect(p.distance(n), n + " is not nearer than he is").toBeGreaterThan(p.distance() - 1)
       const him = p.at("RoachyGuide")
       const names = ["RealCockroach", "Cousin1", "Cousin2", "Cousin3"]
       const home = p.lens.place.home

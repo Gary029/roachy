@@ -10,11 +10,8 @@ const MODELS: {[k in ToolKind]: ObjectPrefab} = {
   cup: requireAsset("../Models/Cup.glb") as ObjectPrefab
 }
 const KINDS: ToolKind[] = ["sandal", "spray", "cup"]
-const PICK_LINE: {[k in ToolKind]: string} = {
-  sandal: "First, pick the sandal.",
-  spray: "Now pick the spray.",
-  cup: "Last one. Pick the cup."
-}
+const FIRST_LINE = "Pick the cup. That's the kind way."
+const AGAIN_LINE = "Now the kind way. Pick the cup."
 const USE_LINE: {[k in ToolKind]: string} = {
   sandal: "Hold it, lift it, then bring it down on him.",
   spray: "Look at him, then pinch the bottle.",
@@ -23,10 +20,10 @@ const USE_LINE: {[k in ToolKind]: string} = {
 const CHEER: {[k in ToolKind]: string} = {sandal: "You did it!", spray: "Got him! Well done!", cup: "Trapped! You're so brave!"}
 const FREE_CATCHES = 3
 
-/** Step 4. Sandal, spray and cup. First all three in turn, and from then on your own choice. */
+/** Step 4. The cup earns the star. Sandal and spray are there if you want them, and after the star you choose. */
 export class ToolStep implements Step {
   readonly scares = true
-  /** Set before begin: every tool was learned before, so skip the lesson. */
+  /** Set before begin: the star was earned before, so skip the lesson. */
   free = false
   busy = false
   readonly buttons: ToolButtonsUI
@@ -38,7 +35,6 @@ export class ToolStep implements Step {
   private inHand: ToolKind | null = null
   private wanted: ToolKind | null = null
   private readonly watch = new LowerWatcher()
-  private learned: ToolKind[] = []
   caught = 0
   private mist = 0
   private tilt = 0
@@ -84,22 +80,20 @@ export class ToolStep implements Step {
     this.buttons.put(place.world(0, up, z + 9), eye)
     this.on = true
     this.caught = 0
-    this.learned = this.free ? KINDS.slice() : []
     this.busy = false
     this.buttons.appear.show(true)
     if (this.free) {
       this.buttons.point(null)
-      this.g.task("You know all three. Catch him " + FREE_CATCHES + " times!")
-    } else this.teachNext()
+      this.g.task("Pick any tool. Catch him " + FREE_CATCHES + " times!")
+    } else this.teach(FIRST_LINE)
   }
 
-  private teachNext(): void {
-    const kind = KINDS.find((k) => this.learned.indexOf(k) < 0)!
+  private teach(line: string): void {
     this.busy = false
     this.putAway()
     if (!this.g.roach.alive) this.g.newCockroach(0, -this.g.place.area.z * 0.2)
-    this.buttons.point(kind)
-    this.g.task(PICK_LINE[kind])
+    this.buttons.point("cup")
+    this.g.task(line)
   }
 
   private nextCatch(): void {
@@ -192,9 +186,8 @@ export class ToolStep implements Step {
     const g = this.g
     this.busy = true
     this.caught++
-    if (this.learned.indexOf(kind) < 0) this.learned.push(kind)
     g.log("success " + kind + " " + this.caught)
-    const last = this.free ? this.caught >= FREE_CATCHES : this.learned.length === KINDS.length
+    const last = this.free ? this.caught >= FREE_CATCHES : kind === "cup"
     const him = g.roach.world
     const line = this.free ? "Yes! That's " + this.caught + "!" : CHEER[kind]
     if (!last) {
@@ -212,7 +205,7 @@ export class ToolStep implements Step {
       if (!this.free || last) this.putAway()
       else this.tools[kind].pinned = false
     })
-    if (!last) g.after(3, () => (this.free ? this.nextCatch() : this.teachNext()))
+    if (!last) g.after(3, () => (this.free ? this.nextCatch() : this.teach(AGAIN_LINE)))
   }
 
   update(dt: number): void {

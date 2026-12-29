@@ -15,9 +15,12 @@ import {ToolStep} from "./ToolStep"
 
 const HOUSE = requireAsset("../Models/Matchbox.glb") as ObjectPrefab
 
-type Stage = "off" | "intro" | "place" | "steps" | "facts" | "walk up" | "play"
+type Stage = "off" | "intro" | "place" | "steps" | "facts" | "ready" | "walk up" | "play"
 
 const HELLO = "Hi! I'm Roachy. Let's practice together."
+const CARE = ["This is practice, not treatment. Press Stop any time.", "Very scared of them? Ask a doctor or therapist first."]
+const READY_LINE = "Ready? Press Show him. He stays inside the lines."
+const HIDING_LINE = "He's hiding now. Press Show him to call him back."
 const PLACE_LINE = "Where shall we play? Look at a floor, table or wall."
 const FOUND_LINE: {[k in PlaceKind]: string} = {
   floor: "The floor! Press Here to play.",
@@ -30,6 +33,8 @@ const RUSH_LINE = "Slowly. He's more scared than you are."
 const NAMES = ["Stay calm", "Crumb trail", "Lights out", "Use a tool", "He can fly", "The swarm"]
 const TOOLS = 3
 const SAVED = "roachy.steps"
+/** Saved next to the six steps: you have read the care lines. */
+const CARED = 1 << 6
 const POKES: {act: "giggle" | "wash" | "highFive" | "cheer"; sound: SoundName; line: string}[] = [
   {act: "giggle", sound: "giggle", line: "Hihi! That tickles!"},
   {act: "wash", sound: "wash", line: "Clean feelers smell better. Really!"},
@@ -64,6 +69,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private startButton!: CornerButtonUI
   private nextButton!: CornerButtonUI
   private hereButton!: CornerButtonUI
+  private showButton!: CornerButtonUI
   private pretendButton!: CornerButtonUI
   private stepsButton!: CornerButtonUI
   private moveButton!: CornerButtonUI
@@ -78,6 +84,9 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   private readonly nerve = new NerveRules()
   private readonly waits: {left: number; run: () => void}[] = []
   private fact = 0
+  private intro: string[] = []
+  /** He has been out long enough for you to see him before the step starts. */
+  private seen = false
   private job = ""
   private noteLeft = 0
   private glance = 0
@@ -117,6 +126,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.startButton = corner("StartAgain", "Start again", new vec3(15, 5, 1), 0, -8, () => this.begin())
     this.nextButton = corner("Next", "Next", small, 14.5, -15.5, () => this.next())
     this.hereButton = corner("Here", "Here", new vec3(12, 5.5, 1), 0, -13, () => this.takePlace())
+    this.showButton = corner("ShowHim", "Show him", new vec3(14, 5.5, 1), 0, -13, () => this.showHim())
     this.pretendButton = corner("Pretend", "Use a pretend table", new vec3(20, 5, 1), 0, -13, () => this.pretendPlace())
     this.stepsButton = corner("Steps", "Steps", small, -14.5, -15.5, () => this.showSteps())
     this.moveButton = corner("Move", "Move", small, -14.5, -15.5, () => this.findPlace())
@@ -131,7 +141,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   }
 
   private get buttons(): CornerButtonUI[] {
-    return [this.stopButton, this.startButton, this.nextButton, this.hereButton, this.pretendButton, this.stepsButton, this.moveButton]
+    return [this.stopButton, this.startButton, this.nextButton, this.hereButton, this.showButton, this.pretendButton, this.stepsButton, this.moveButton]
   }
 
   /** Shows only these corner buttons. */
@@ -153,16 +163,32 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.guide.appear.show(true)
     this.after(0.4, () => {
       this.guide.play("wave")
-      this.speak(HELLO, "hello")
       this.nextButton.appear.show(true)
-    })
-    this.after(5, () => {
-      if (this.stage === "intro") this.findPlace()
+      const stars = this.stars
+      const hello = stars ? "Welcome back! You have " + stars + (stars > 1 ? " stars." : " star.") : HELLO
+      this.intro = this.load() & CARED ? [hello] : [hello, ...CARE]
+      this.showIntro(0)
     })
   }
 
+  private showIntro(i: number): void {
+    this.fact = i
+    if (i >= this.intro.length) {
+      this.store(this.load() | CARED)
+      return this.findPlace()
+    }
+    this.speak(this.intro[i], i ? "talk" : "hello")
+    this.after(5, () => {
+      if (this.stage === "intro" && this.fact === i) this.showIntro(i + 1)
+    })
+  }
+
+  private get stars(): number {
+    return this.done.filter((d) => d).length
+  }
+
   private next(): void {
-    if (this.stage === "intro") this.findPlace()
+    if (this.stage === "intro") this.showIntro(this.fact + 1)
     else if (this.stage === "facts") this.showFact(this.fact + 1)
   }
 
@@ -267,14 +293,29 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   }
 
   private walkUp(): void {
-    this.go("walk up")
     const seen = this.place.local(this.camera.getTransform().getWorldPosition())
     this.place.side = seen.x > 12 ? -1 : 1
     this.bubble.side = this.place.side
     const h = this.place.home
     this.house.transform.setLocalPosition(new vec3(h.x, 0, h.z - 9.3 * this.house.full))
+    this.askReady(READY_LINE)
+  }
+
+  /** He never comes out unannounced: you call him yourself. */
+  private askReady(line: string): void {
+    this.go("ready")
+    this.only(this.stopButton, this.stepsButton, this.showButton)
+    this.task(line)
+  }
+
+  private showHim(): void {
+    if (this.stage !== "ready") return
+    this.go("walk up")
     this.only(this.stopButton, this.stepsButton)
-    this.newCockroach(0, -this.place.area.z * 0.2)
+    const s = this.steps[this.index].start?.() ?? {x: 0, z: -this.place.area.z * 0.2}
+    this.newCockroach(s.x, s.z)
+    this.seen = false
+    this.after(2, () => (this.seen = true))
     // Half a metre of slow walking, unless you already stand close.
     this.reach = Math.max(95, Math.min(this.place.kind === "wall" ? 145 : 125, this.userDistance() - 45))
     this.task(WALK_LINE)
@@ -285,9 +326,17 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   }
 
   private play(): void {
+    const step = this.steps[this.index]
+    const s = step.start?.()
+    const me = this.roach.spot
+    if (s && Math.hypot(s.x - me.x, s.z - me.z) > 3) {
+      // He ran off. He never walks back towards you, so he leaves, and you call him again.
+      this.roach.leave()
+      return this.askReady(HIDING_LINE)
+    }
     this.go("play")
     this.won = false
-    this.playing = this.steps[this.index]
+    this.playing = step
     this.playing.begin()
   }
 
@@ -329,7 +378,18 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.place.show(false)
     this.guide.appear.show(false)
     this.only()
-    this.after(2, () => this.only(this.startButton))
+    this.after(1.2, () => this.comfort())
+  }
+
+  /** After Stop everything is gone first. Then only Roachy looks in, for a kind word. */
+  private comfort(): void {
+    this.only(this.startButton)
+    this.guide.appear.size = 1
+    this.guide.place(this.beside(), true)
+    this.standing = vec3.zero()
+    this.guide.appear.show(true)
+    this.speak(this.stars ? "That's okay. Stopping is fine. Your stars are safe." : "That's okay. Stopping is fine. Take a breath.", "talk", 7)
+    this.after(7.3, () => this.guide.appear.show(false))
   }
 
   // ---- Every frame ----
@@ -354,7 +414,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.watchWalking(getDeltaTime(), eye)
     this.finder.update(dt, cam)
     if (this.stage === "place") this.askPlace(dt)
-    if (this.stage === "intro") this.guide.flyAlong(this.beside(), dt)
+    if (this.stage === "intro" || (this.stage === "off" && this.guide.appear.shown)) this.guide.flyAlong(this.beside(), dt)
     if (this.playing) this.playing.update(dt)
     for (const s of this.steps) if (s instanceof LightStep && s !== this.playing) s.settle(dt)
     this.talkOn(dt)
@@ -370,9 +430,9 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.ladder.update(dt)
     for (const b of this.buttons) b.update(dt, cam)
     const hunting = this.stage === "walk up" || this.stage === "play"
-    const lost = hunting && this.roach.appear.shown ? this.roach.world : this.stage === "steps" || this.stage === "facts" ? this.place.world(0, 0, 0) : null
+    const lost = hunting && this.roach.appear.shown ? this.roach.world : this.stage === "steps" || this.stage === "facts" || this.stage === "ready" ? this.place.world(0, 0, 0) : null
     this.arrow.update(dt, cam, lost)
-    if (this.stage === "walk up" && this.userDistance() < this.reach && this.nerve.mood === "still" && !this.roach.running) this.play()
+    if (this.stage === "walk up" && this.seen && this.userDistance() < this.reach && this.nerve.mood === "still" && !this.roach.running) this.play()
   }
 
   private askPlace(dt: number): void {
@@ -422,7 +482,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     this.glance -= dt
     // While you aim at the play area, a pinch near him still belongs to the play area.
     this.guide.interactable.enabled = !this.pad.open
-    if (this.stage !== "walk up" && this.stage !== "play") return
+    if (this.stage !== "ready" && this.stage !== "walk up" && this.stage !== "play") return
     if (this.guide.doing !== "scared") this.standBy(false, 24)
     // He looks at you while he talks, then back at the cockroach.
     this.guide.watch = this.glance > 0 || this.won || !this.roach.appear.shown ? null : this.roach.world

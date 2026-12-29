@@ -14,7 +14,7 @@ export class FactsThenWalkUp extends Scenario {
         await p.press("Next")
       }
       expect(lines.filter((l) => l.indexOf("germs") >= 0).length, "a germ fact").toBeGreaterThan(0)
-      await waitFor(() => p.shown("RealCockroach"), 3000, "the cockroach")
+      await p.showHim()
       expect(p.says(), "Roachy leads you").toBe("There he is. Come closer. Slowly.")
       const roach = p.at("RealCockroach")
       const start = p.distance()
@@ -25,7 +25,7 @@ export class FactsThenWalkUp extends Scenario {
       await waitFor(() => p.at("RealCockroach").distance(roach) > 8, 3000, "he runs when you rush")
       expect(p.at("RealCockroach").z, "he runs away from you").toBeLessThan(roach.z - 4)
       expect(p.says(), "Roachy calms you").toBe("Slowly. He's more scared than you are.")
-      await waitFor(() => p.says().indexOf("sandal") > 0 || p.says().indexOf("Come closer") > 0, 7000, "what to do comes back")
+      await waitFor(() => p.says().indexOf("cup") > 0 || p.says().indexOf("Come closer") > 0, 7000, "what to do comes back")
     })
   }
 }

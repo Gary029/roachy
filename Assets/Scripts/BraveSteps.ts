@@ -1,7 +1,7 @@
 import {Game, Step} from "./Game"
 import {RealCockroach} from "./RealCockroach"
 import {Appear, newObject, softLight} from "./Rig"
-import {CRUMBS, CalmRules, FLIGHT, checkCrumb, fleeLight, flightSpot} from "./Rules/StepRules"
+import {CRUMBS, CalmRules, FLIGHT, checkCrumb, cousinSpots, fleeLight, flightSpot, startSpot} from "./Rules/StepRules"
 import {Spot} from "./Rules/WalkRules"
 
 const CRUMB = requireAsset("../Models/Crumb.glb") as ObjectPrefab
@@ -69,13 +69,16 @@ export class CrumbStep implements Step {
     }
   }
 
+  start(): Spot {
+    const {kind, area, side} = this.g.place
+    return startSpot("crumbs", kind, area, side)
+  }
+
   begin(): void {
     const g = this.g
-    const {x, z} = g.place.area
     this.target = -1
     this.used = this.eaten = 0
     this.going = this.over = false
-    g.newCockroach(-g.place.side * x * (g.place.kind === "wall" ? 0.35 : 0.6), z * 0.45)
     g.house.show(true)
     g.pad.show(true)
     g.pad.onPress = (p) => this.drop(p)
@@ -154,6 +157,8 @@ export class LightStep implements Step {
   private over = false
   private lit = false
   private quiet = 0
+  /** His cousins are still coming out. */
+  private coming = false
 
   constructor(private g: Game, private count: number) {
     const torch = newObject("Torch" + count, g.world)
@@ -164,28 +169,39 @@ export class LightStep implements Step {
     this.pool = new Appear(pool, 0.18, 1.1)
   }
 
+  start(): Spot {
+    const {kind, area, side} = this.g.place
+    return startSpot("light", kind, area, side)
+  }
+
   begin(): void {
     const g = this.g
-    const {x, z} = g.place.area
     // The others are heavy, so they are made the first time they are needed.
     while (this.others.length < this.count - 1) this.others.push(new RealCockroach(g.place.root, "Cousin" + (this.others.length + 1)))
     this.over = this.lit = false
     this.out = [g.roach, ...this.others]
-    // On a wall Roachy floats in front of it, so they start further from him.
-    const clear = g.place.kind === "wall" ? 0.28 * x * g.place.side : 0
-    g.newCockroach(clear - g.place.side * x * 0.55, z * 0.4)
-    const spots = [[-0.1, 0.55], [-0.75, 0.05], [-0.2, 0.05]]
-    this.others.forEach((r, i) => {
-      r.appear.size = g.bigger
-      r.place(clear + spots[i][0] * x * g.place.side, spots[i][1] * z, 120 + i * 70)
-    })
+    this.coming = this.count > 1
     g.house.show(true)
-    g.pad.show(true)
     g.pad.onPress = () => g.sounds.play("click")
     this.torch.show(true)
-    if (this.count > 1) g.progress.start(this.count, 0.001)
-    g.task(this.count > 1 ? "His cousins came! Send them all home." : "He hates light. Pinch and hold to shine it behind him.")
-    if (this.count > 1) g.progress.hide()
+    if (!this.coming) {
+      g.pad.show(true)
+      return g.task("He hates light. Pinch and hold to shine it behind him.")
+    }
+    // Nobody pops up unannounced: first Roachy tells you, then they come out one by one.
+    g.task("His three cousins are coming out now.")
+    const {kind, area, side} = g.place
+    cousinSpots(kind, area, side).forEach((s, i) =>
+      g.after(2.6 + i * 0.8, () => {
+        this.others[i].appear.size = g.bigger
+        this.others[i].place(s.x, s.z, 120 + i * 70)
+      })
+    )
+    g.after(5, () => {
+      this.coming = false
+      g.pad.show(true)
+      g.task("Shine the light behind them. Send them all home.")
+    })
   }
 
   update(dt: number): void {
@@ -195,7 +211,7 @@ export class LightStep implements Step {
     for (const r of this.others) r.update(dt)
     const p = this.over ? null : g.pad.point
     this.shine(p, dt)
-    if (this.over) return
+    if (this.over || this.coming) return
     const home = g.place.home
     this.quiet -= dt
     for (const r of this.out.slice()) {
@@ -206,7 +222,7 @@ export class LightStep implements Step {
         r.goHome({x: home.x, z: home.z - 4})
         g.sounds.play("pop")
         g.log("home, " + this.out.length + " left")
-        if (this.out.length) g.note(this.out.length === 1 ? "One more!" : this.out.length + " to go!", 1.8)
+        if (this.out.length) g.task(this.out.length === 1 ? "One more!" : this.out.length + " to go!")
       } else if (s.moved) {
         r.steer(s.at)
         if (this.quiet <= 0) {

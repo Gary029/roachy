@@ -1,9 +1,22 @@
 // Plain rules for the brave steps. No Lens Studio types, so Node can replay them.
-import type {Area} from "./PlaceRules"
+import type {Area, PlaceKind} from "./PlaceRules"
 import {TOWARDS_YOU, bendAway, inside, towardsUser} from "./PlaceRules"
 import type {Spot} from "./WalkRules"
 
 const distance = (a: Spot, b: Spot) => Math.hypot(a.x - b.x, a.z - b.z)
+
+/** Where he waits before a step that leads him home: on the side away from his house. He is there before you walk up. */
+export function startSpot(step: "crumbs" | "light", kind: PlaceKind, area: Area, side: number): Spot {
+  if (step === "crumbs") return {x: -side * area.x * (kind === "wall" ? 0.35 : 0.6), z: area.z * 0.45}
+  // On a wall Roachy floats in front of it, so he starts further from him.
+  return {x: side * area.x * (kind === "wall" ? -0.27 : -0.55), z: area.z * 0.4}
+}
+
+/** The swarm: his cousins come out behind him, never nearer to you than he is, and none behind Roachy. */
+export function cousinSpots(kind: PlaceKind, area: Area, side: number): Spot[] {
+  const clear = kind === "wall" ? 0.28 : 0
+  return [[-0.1, 0.15], [0, -0.6], [-0.3, -0.35]].map(([x, z]) => ({x: side * (clear + x) * area.x, z: z * area.z}))
+}
 
 /** Stay calm: the ring fills only while you stand still. Moving pauses it and never takes anything away. */
 export const CALM = {seconds: 20, stillBelow: 0.25}
@@ -35,7 +48,7 @@ export function fleeLight(me: Spot, light: Spot | null, user: Spot, home: Spot, 
   const pull = near < 24 ? 0.9 : 0.25
   const dir = bendAway({x: away.x / l + ((home.x - me.x) / near) * pull, z: away.z / l + ((home.z - me.z) / near) * pull}, me, user)
   const go = LIGHT.speed * dt
-  const at = inside({x: me.x + dir.x * go, z: Math.max(home.z, me.z + dir.z * go)}, area, 2)
+  const at = inside({x: me.x + dir.x * go, z: Math.max(Math.min(home.z, me.z), me.z + dir.z * go)}, area, 2)
   return {at, moved: distance(at, me) > go * 0.1, home: false}
 }
 

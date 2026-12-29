@@ -60,6 +60,15 @@ test("a tool counts only after it was lifted, then brought down", () => {
   w.step(20, 0, 7)
   assert.equal(w.step(1, 9, 7), "miss")
 })
+test("carrying a tool over to him is not a miss", () => {
+  for (const reach of [TOOL_RULES.sandalReach, TOOL_RULES.cupReach]) {
+    const w = new LowerWatcher()
+    // From the hand, high up and far away, down to the table, along it, then lifted over him and lowered.
+    for (const [height, offset] of [[50, 60], [20, 40], [1, 25], [0, 20], [1, 12]]) assert.equal(w.step(height, offset, reach), "none")
+    w.step(20, 2, reach)
+    assert.equal(w.step(1, 2, reach), "hit")
+  }
+})
 test("spray needs range and aim", () => {
   assert.equal(sprayCheck(120, 5), "hit")
   assert.equal(sprayCheck(TOOL_RULES.sprayRange + 1, 5), "too far")
@@ -70,7 +79,7 @@ test("spray needs range and aim", () => {
 // Lens Studio imports have no file ending, Node wants one.
 registerHooks({resolve: (what, context, next) => next(/^\.\/\w+$/.test(what) ? what + ".ts" : what, context)})
 const {AREAS, placeKind, towardsUser, TOWARDS_YOU} = await import("../Assets/Scripts/Rules/PlaceRules.ts")
-const {CALM, CRUMBS, CalmRules, FLIGHT, checkCrumb, fleeLight, flightSpot} = await import("../Assets/Scripts/Rules/StepRules.ts")
+const {CALM, CRUMBS, CalmRules, FLIGHT, checkCrumb, cousinSpots, fleeLight, flightSpot, startSpot} = await import("../Assets/Scripts/Rules/StepRules.ts")
 const gap = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
 test("floor, table, wall and slopes", () => {
@@ -101,8 +110,8 @@ for (const fps of [12, 20, 60]) {
         // The house stands on the side away from you, and he starts on the other one.
         const side = user.x > 12 ? -1 : 1
         const home = {x: side * area.x * 0.62, z: -area.z * 0.25}
-        for (const start of [[-0.55, 0.4], [-0.1, 0.55], [-0.75, 0.05], [0.8, 0.8]]) {
-          let me = {x: side * start[0] * area.x, z: start[1] * area.z}
+        for (const start of [startSpot("light", kind, area, side), ...cousinSpots(kind, area, side), {x: side * 0.8 * area.x, z: 0.8 * area.z}]) {
+          let me = start
           let done = false
           for (let t = 0; t < 25 && !done; t += 1 / fps) {
             // The player keeps the light 10 cm behind him, seen from his house.
@@ -113,7 +122,7 @@ for (const fps of [12, 20, 60]) {
             me = s.at
             done = s.home
           }
-          assert.ok(done, `not home from ${start} with you at ${user.x},${user.z}`)
+          assert.ok(done, `not home from ${start.x},${start.z} with you at ${user.x},${user.z}`)
         }
       }
     })
@@ -134,6 +143,24 @@ for (const [kind, area] of Object.entries(AREAS)) {
         me = to
         assert.ok(gap(me, user) >= start - 3)
       }
+    }
+  })
+}
+
+for (const [kind, area] of Object.entries(AREAS)) {
+  test(`${kind}: his cousins come out behind him, inside the lines, not in his house and not in a heap`, () => {
+    for (const user of [{x: 0, z: 90}, {x: 12, z: 90}, {x: 60, z: 70}, {x: -60, z: 70}]) {
+      const side = user.x > 12 ? -1 : 1
+      const home = {x: side * area.x * 0.62, z: -area.z * 0.25}
+      const all = [startSpot("light", kind, area, side), ...cousinSpots(kind, area, side)]
+      all.forEach((c, i) => {
+        assert.ok(gap(c, user) >= gap(all[0], user) - 1, "cousin " + i + " is nearer to you")
+        assert.ok(Math.abs(c.x) < area.x - 2 && Math.abs(c.z) < area.z - 2, "outside the lines")
+        assert.ok(gap(c, home) > 12, "already home")
+        // Roachy stands at the end away from the house.
+        if (i > 0) assert.ok(c.x * side > -area.x * 0.5, "hidden behind Roachy")
+        all.slice(0, i).forEach((o) => assert.ok(gap(c, o) > 7, "on top of each other"))
+      })
     }
   })
 }

@@ -26,6 +26,8 @@ export class CupTrap extends Scenario {
       }
       expect(p.roachBody().up.y, "he is alive").toBeGreaterThan(0.8)
       await down
+      // The kind way is enough for the star.
+      await p.badge(4)
     })
   }
 }

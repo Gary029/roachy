@@ -60,12 +60,18 @@ export class RoachyTests extends BaseScriptComponent {
   private async runEverything(): Promise<void> {
     const manager = DefaultScenarioManager.getInstance()
     const words = this.only.split(" ")
+    // The frame rate goes next to every result: under about 8 the computer is too busy for a fair test.
+    let frames = 0
+    this.createEvent("UpdateEvent").bind(() => frames++)
     for (const s of RoachyTests.scenarios.filter((x) => words.some((w) => x.id.indexOf(w) >= 0))) {
+      const from = Date.now()
+      frames = 0
+      const speed = () => " | " + Math.round((frames * 1000) / Math.max(1, Date.now() - from)) + " fps"
       try {
         await manager.startScenario(s.id)
-        print("ROACHY-TEST PASS " + s.id)
+        print("ROACHY-TEST PASS " + s.id + speed())
       } catch (e) {
-        print("ROACHY-TEST FAIL " + s.id + " | " + e)
+        print("ROACHY-TEST FAIL " + s.id + speed() + " | " + e)
       }
     }
     print("ROACHY-TEST END")

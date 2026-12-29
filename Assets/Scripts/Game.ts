@@ -40,6 +40,8 @@ export interface Game {
 export interface Step {
   /** Rushing makes the cockroach run off. */
   readonly scares: boolean
+  /** Where he must be when the step begins. Without it any spot will do. */
+  start?(): Spot
   begin(): void
   update(dt: number): void
   end(): void

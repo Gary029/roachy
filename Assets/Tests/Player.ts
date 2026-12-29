@@ -22,6 +22,9 @@ export class Player {
   private readonly realHead = this.lens.camera
 
   private lookAt = PLACES.table.at
+  private watching = true
+  /** What a scared player must never see: a cockroach that jumps. */
+  private jumped = ""
 
   constructor() {
     this.finger.eventTimeoutMs = DEFAULT_EVENT_TIMEOUT_MS
@@ -31,9 +34,36 @@ export class Player {
     this.stand(0)
     this.lens.camera = this.head.getSceneObject()
     this.lens.forget()
+    this.watchForJumps().catch((e) => {
+      // LEAF cancels the wait when a test ends. Anything else is a real error.
+      if (this.watching) this.jumped = "the watcher stopped: " + e
+    })
+  }
+
+  private async watchForJumps(): Promise<void> {
+    const last: {[name: string]: vec3 | null} = {}
+    while (this.watching) {
+      for (const name of ["RealCockroach", "Cousin1", "Cousin2", "Cousin3"]) {
+        const o = findSceneObjectByName(name)
+        const t = o ? o.getTransform() : null
+        const here = t && o!.isEnabledInHierarchy && t.getLocalScale().x > 0.3 ? t.getLocalPosition() : null
+        const before = last[name]
+        last[name] = here
+        if (!here || !before || this.jumped) continue
+        const far = here.distance(before)
+        // He runs 75 cm in a second. Anything much faster is a jump.
+        if (far > 3 + 110 * getDeltaTime()) this.jumped = name + " jumped " + far.toFixed(1) + " cm in one frame"
+      }
+      await nextFrame()
+    }
+  }
+
+  expectNoJumps(): void {
+    expect(this.jumped, "no visible cockroach jumps").toBe("")
   }
 
   done(): void {
+    this.watching = false
     this.lens.camera = this.realHead
     this.head.getSceneObject().destroy()
     delete (this.lens.pad as {point?: unknown}).point
@@ -100,7 +130,7 @@ export class Player {
     this.stand(0)
     if (this.shown("StopBody")) await this.press("Stop")
     await this.press("StartAgain")
-    await waitFor(() => this.says() !== "", 5000, "Roachy says something")
+    await waitFor(() => this.says().indexOf("Hi!") === 0 || this.says().indexOf("Welcome") === 0, 5000, "Roachy says hello")
   }
 
   /** Starts over and plays on a stand-in surface, up to the menu. */
@@ -113,12 +143,31 @@ export class Player {
     await waitFor(() => this.shown("LadderBody"), 5000, "the brave steps")
   }
 
+  /** The hello and the care lines, up to picking a place. */
+  async skipIntro(): Promise<void> {
+    // A surface may be found at once, and then he skips the question.
+    const placing = () => /Where shall we play|Press Here/.test(this.says())
+    for (let i = 0; i < 4 && !placing(); i++) {
+      const line = this.says()
+      await this.press("Next")
+      await waitFor(() => this.says() !== line && this.says() !== "", 3000, "the next line")
+    }
+  }
+
+  /** He only comes out when you ask for him. */
+  async showHim(): Promise<void> {
+    await waitFor(() => this.says().indexOf("Ready?") === 0, 6000, "Roachy asks if you are ready")
+    expect(this.shown("RealCockroach"), "he waits for you").toBe(false)
+    await this.press("ShowHim")
+    await waitFor(() => this.shown("RealCockroach"), 3000, "the cockroach")
+  }
+
   /** Picks a step and walks up slowly until it starts. */
   async begin(step: number, kind: PlaceKind = "table"): Promise<void> {
     await this.choose(kind)
     await this.press("Step " + step)
     if (step === 4) for (let i = 0; i < 3; i++) await this.press("Next")
-    await waitFor(() => this.shown("RealCockroach"), 3000, "the cockroach")
+    await this.showHim()
     await this.walk(-95, 0.45)
     await waitFor(() => this.says() !== "There he is. Come closer. Slowly." && this.says() !== "", 6000, "the step starts")
   }
@@ -193,6 +242,7 @@ export async function play(run: (p: Player) => Promise<void>): Promise<void> {
   const p = new Player()
   try {
     await run(p)
+    p.expectNoJumps()
   } finally {
     p.done()
   }

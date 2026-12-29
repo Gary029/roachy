@@ -10,6 +10,8 @@ export const TOOL_RULES = {
   /** How far from the cockroach's centre the tool still covers it (cm). */
   sandalReach: 7.5,
   cupReach: 6,
+  /** Coming down this much further away is a near miss. Beyond that you are only carrying the tool. */
+  nearMiss: 9,
   /** Spray works from this close (cm), and this far off the middle of your view (degrees). */
   sprayRange: 165,
   sprayAngle: 32,
@@ -39,7 +41,8 @@ export class LowerWatcher {
     }
     if (!this.lifted || height > TOOL_RULES.contactHeight) return "none"
     this.lifted = false
-    return offset <= reach ? "hit" : "miss"
+    if (offset <= reach) return "hit"
+    return offset <= reach + TOOL_RULES.nearMiss ? "miss" : "none"
   }
 }
 

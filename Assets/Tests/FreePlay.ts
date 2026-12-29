@@ -9,6 +9,7 @@ export class FreePlay extends Scenario {
       p.lens.learnTools()
       await p.choose("table")
       await p.press("Step 4")
+      await p.showHim()
       await p.walk(-95, 0.45)
       await waitFor(() => p.shown("ToolButtons"), 8000, "no lesson, just the tools")
       await p.press("Pick cup")

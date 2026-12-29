@@ -7,7 +7,7 @@ export class PretendTable extends Scenario {
   async run(): Promise<void> {
     await play(async (p) => {
       await p.startOver()
-      await p.press("Next")
+      await p.skipIntro()
       p.head.setWorldRotation(quat.angleAxis(Math.PI / 2, vec3.right()))
       await waitFor(() => p.shown("PretendBody"), 15000, "the offer of a pretend table")
       await p.press("Pretend")

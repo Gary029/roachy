@@ -9,7 +9,7 @@ export class RealSurface extends Scenario {
     await play(async (p) => {
       // The room of the preview, seen from where its real camera starts.
       await p.startOver()
-      await p.press("Next")
+      await p.skipIntro()
       const from = p.head.getWorldPosition()
       let t = 0
       const straight = () => {

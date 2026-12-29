@@ -58,7 +58,7 @@ export class RealCockroach {
     softLight(GLOW.instantiate(glow))
     glow.getTransform().setLocalPosition(new vec3(0, 0.06, 0))
     this.glow = new Appear(glow, 0.3)
-    this.appear = new Appear(this.root, 0.3)
+    this.appear = new Appear(this.root, 0.5)
   }
 
   /** Where he is on the surface. */
@@ -82,7 +82,9 @@ export class RealCockroach {
     return this.goal !== null
   }
 
+  /** Comes out at a new spot. He always grows from nothing there, so nobody ever sees him jump. */
   place(x: number, z: number, headingDegrees = 150): void {
+    this.appear.hideNow()
     this.act = "live"
     this.actTime = 0
     this.goal = null
