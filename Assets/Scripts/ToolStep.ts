@@ -2,6 +2,7 @@ import {ToolButtonsUI} from "./ButtonsUI"
 import {Game, Step} from "./Game"
 import {HeldTool} from "./HeldTool"
 import {findNode, newObject} from "./Rig"
+import {freshSpot} from "./Rules/PlaceRules"
 import {LowerWatcher, TOOL_RULES, ToolKind, sprayCheck} from "./Rules/ToolRules"
 
 const MODELS: {[k in ToolKind]: ObjectPrefab} = {
@@ -11,7 +12,7 @@ const MODELS: {[k in ToolKind]: ObjectPrefab} = {
 }
 const KINDS: ToolKind[] = ["sandal", "spray", "cup"]
 const FIRST_LINE = "Pick the cup. That's the kind way."
-const AGAIN_LINE = "Now the kind way. Pick the cup."
+const AGAIN_LINE = "Now the kind way. Here he comes. Pick the cup."
 const USE_LINE: {[k in ToolKind]: string} = {
   sandal: "Hold it, lift it, then bring it down on him.",
   spray: "Look at him, then pinch the bottle.",
@@ -91,21 +92,26 @@ export class ToolStep implements Step {
   private teach(line: string): void {
     this.busy = false
     this.putAway()
-    if (!this.g.roach.alive) this.g.newCockroach(0, -this.g.place.area.z * 0.2)
     this.buttons.point("cup")
     this.g.task(line)
+    // Roachy says it first, then he comes out.
+    if (!this.g.roach.alive) this.g.after(1.5, () => this.comeOut())
   }
 
   private nextCatch(): void {
-    const {x, z} = this.g.place.area
-    const spots: [number, number][] = [[0.3, -0.3], [-0.2, -0.5], [0.5, -0.5]]
-    const s = spots[this.caught % spots.length]
-    this.g.newCockroach(s[0] * x, s[1] * z)
+    this.comeOut()
     this.busy = false
     // Your tool stays in your hand, or changes to the one you pressed meanwhile.
     const kind = this.wanted ?? this.inHand
     this.wanted = null
     if (kind) this.pick(kind)
+  }
+
+  /** The next one, never nearer to you than the last one was. */
+  private comeOut(): void {
+    const {place, roach, user} = this.g
+    const s = freshSpot(this.caught, roach.spot, user, place.area)
+    this.g.newCockroach(s.x, s.z)
   }
 
   private pick(kind: ToolKind): void {
@@ -189,7 +195,7 @@ export class ToolStep implements Step {
     g.log("success " + kind + " " + this.caught)
     const last = this.free ? this.caught >= FREE_CATCHES : kind === "cup"
     const him = g.roach.world
-    const line = this.free ? "Yes! That's " + this.caught + "!" : CHEER[kind]
+    const line = this.free ? "Yes! That's " + this.caught + "!" + (last ? "" : " Here comes the next one.") : CHEER[kind]
     if (!last) {
       g.after(0.35, () => {
         g.effects.win(him, g.place.transform.getWorldRotation())

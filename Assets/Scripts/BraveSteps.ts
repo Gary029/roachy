@@ -1,6 +1,7 @@
 import {Game, Step} from "./Game"
 import {RealCockroach} from "./RealCockroach"
 import {Appear, newObject, softLight} from "./Rig"
+import {mayGo} from "./Rules/PlaceRules"
 import {CRUMBS, CalmRules, FLIGHT, checkCrumb, cousinSpots, fleeLight, flightSpot, startSpot} from "./Rules/StepRules"
 import {Spot} from "./Rules/WalkRules"
 
@@ -62,6 +63,8 @@ export class CalmStep implements Step {
   }
 }
 
+const MORE_LINE = "One more, closer to his house."
+
 /** Step 2. Lay crumbs, and he follows them to his house. */
 export class CrumbStep implements Step {
   readonly scares = true
@@ -70,6 +73,8 @@ export class CrumbStep implements Step {
   private used = 0
   private eaten = 0
   private eating = 0
+  /** Fed and near his house, and only waits until you are not standing that way. */
+  private ready = false
   private going = false
   private over = false
 
@@ -90,7 +95,7 @@ export class CrumbStep implements Step {
     const g = this.g
     this.target = -1
     this.used = this.eaten = 0
-    this.going = this.over = false
+    this.ready = this.going = this.over = false
     g.house.show(true)
     g.pad.show(true)
     g.pad.onPress = (p) => this.drop(p)
@@ -104,12 +109,14 @@ export class CrumbStep implements Step {
     if (this.target >= 0) this.crumbs[this.target].show(false)
     this.target = -1
     this.eating = 0
+    if (this.ready) this.g.task(MORE_LINE)
+    this.ready = false
     return false
   }
 
   private drop(p: vec3): void {
     const g = this.g
-    if (this.over || this.going || this.target >= 0 || g.roach.running) return
+    if (this.over || this.going || this.ready || this.target >= 0 || g.roach.running) return
     const answer = checkCrumb(g.roach.spot, p, g.user, g.place.area)
     g.log("crumb " + answer)
     if (answer === "too far") return g.note("He can't smell that one. A bit closer to him.")
@@ -141,6 +148,7 @@ export class CrumbStep implements Step {
       g.sounds.play("pop")
       return g.win("Home! He trusted you.")
     }
+    if (this.ready && !g.roach.running) return this.headHome()
     if (this.target < 0 || g.roach.running) return
     if (this.eating === 0) {
       g.roach.eat(1.1)
@@ -153,11 +161,19 @@ export class CrumbStep implements Step {
     this.eaten++
     g.log("crumbs eaten " + this.eaten)
     if (this.eaten < CRUMBS.needed) return
-    if (far(g.roach.spot, g.place.home) < CRUMBS.homeRange) {
-      this.going = true
-      g.task("There's his door!")
-      g.roach.runTo(g.place.home, 13)
-    } else g.task("One more, closer to his house.")
+    if (far(g.roach.spot, g.place.home) >= CRUMBS.homeRange) return g.task(MORE_LINE)
+    this.ready = true
+    if (!mayGo(g.roach.spot, g.place.home, g.user)) g.task("Step out of his way, so he can go home.")
+  }
+
+  /** He never walks to his door while you stand on that side. */
+  private headHome(): void {
+    const g = this.g
+    if (!mayGo(g.roach.spot, g.place.home, g.user)) return
+    this.ready = false
+    this.going = true
+    g.task("There's his door!")
+    g.roach.runTo(g.place.home, 13)
   }
 
   end(): void {

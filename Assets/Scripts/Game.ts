@@ -26,7 +26,7 @@ export interface Game {
   readonly user: Spot
   /** Any movement in m/s, in every direction. For steps where you stand still. */
   readonly moving: number
-  /** Where a cockroach runs when you rush: always farther from you, and not on top of another one. */
+  /** Where a cockroach runs when you rush: always farther from you, all the way there, and not on top of another one. */
   escape(me: Spot, taken?: Spot[]): Spot | null
   /** What to do now. It stays, and comes back after a note. */
   task(words: string): void

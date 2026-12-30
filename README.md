@@ -4,7 +4,7 @@
 
 **Roachy helps people who are scared of cockroaches practice staying calm, in their own room.** It is an AR Lens for SPECS glasses with two cockroaches: Roachy, a friend who guides you, and a virtual one that you walk up to, one small step at a time.
 
-**Will he come at me?** That is what we built it to avoid. In every step he waits until you call him. When you rush, he runs to a spot farther from you, and when he flies, he hops to the side, not at you. The running and flying rules are [tested](tests/rules.test.mjs), and there is [one gap](#does-it-hold-up) we know about. [What we tested, and what we did not](#does-it-hold-up).
+**Will he come at me?** That is what we built it to avoid. In every step he waits until you call him. When you rush, he runs to a spot farther from you, and when he flies, he hops to the side, not at you. The running and flying rules are [tested](tests/rules.test.mjs). [What we tested, and what we did not](#does-it-hold-up).
 
 **Watch it:** [the demo video](https://youtu.be/WhQIvuxrW8c), 1:51, with sound.
 
@@ -77,21 +77,21 @@ You need [Lens Studio](https://lensstudio.com) 5.26 on a computer.
 
 | Check | Result on 30 December 2026 |
 | --- | --- |
-| [Rule tests](tests/rules.test.mjs): speeds, places, tools, light and flying | **44 of 44** pass. They are 20 different tests, and some run again for each frame rate or kind of surface |
-| [Play tests](Assets/Tests/RoachyTests.ts): a scripted player walks, pinches and lifts the tools through every step | **19 of 19** pass in the headless preview |
+| [Rule tests](tests/rules.test.mjs): speeds, places, tools, light and flying | **54 of 54** pass. They are 24 different tests, and some run again for each frame rate or kind of surface |
+| [Play tests](Assets/Tests/RoachyTests.ts): a scripted player walks, pinches and lifts the tools through every step | **20 of 20** pass in the headless preview |
 | The 16 play tests we had on 24 December, in the visible Preview panel | 15 of 16. Not run again since. The real-surface test fails there because that outdoor scene has no surface in view |
 | Real SPECS glasses | **Not tested** |
 | People who are scared of cockroaches | **Not tested** |
 
 **The rules that keep him away from you:**
 
-- Every step waits until you call him out. In the swarm, Roachy tells you before the other three come. In step 4, a new cockroach comes out by himself after a sandal or spray hit, and after each catch in free play.
-- When you rush, he picks a spot farther from you than he is now.
+- Every step waits until you call him out. In the swarm, Roachy tells you before the other three come. In step 4, another one comes out after a sandal or spray hit, and after each catch in free play. Roachy tells you first, and it does not come out nearer to you than the last one was.
+- When you rush, he picks a spot farther from you than he is now, and the straight way there never brings him nearer to where you stand. If there is no such spot, he stays where he is.
 - When he flies, he hops to the side and does not land nearer (within half a centimetre for each flight). In that step, rushing does not make him run.
-- He refuses crumbs that would lead him to you. His last few steps to his door have no such check.
+- He refuses crumbs that would lead him to you. He also waits with his last walk to his door while you stand on that side.
 - When light pushes him, he may walk sideways at a slight angle, but never straight at you.
 
-**A gap we know about:** the running rule checks where he ends up, not the way there. If you stand very close, beside or behind him, he can come a little nearer for a moment as he runs past. On a wall it measures from below him, not from your eyes, so he can also stop a few centimetres nearer.
+**A gap we found and fixed:** the running rule used to check only where he ends up, not the way there, so he could come a little nearer for a moment as he ran past you. On a wall it measured from below him, not from your eyes. We wrote tests that failed, and then fixed the rule. He chooses his way when he starts to run, so if you keep running yourself, you can still get nearer to him.
 
 Below 0.6 m/s he stays, above 1.2 m/s he runs, and in between he raises his feelers. Real glasses may need other speeds, and holding a cup with a real hand will feel different from a mouse.
 

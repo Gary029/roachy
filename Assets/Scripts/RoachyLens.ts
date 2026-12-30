@@ -8,7 +8,7 @@ import {Place, PlaceFinder, SurfacePad} from "./Place"
 import {RealCockroach} from "./RealCockroach"
 import {Appear, newObject} from "./Rig"
 import {RoachyGuide} from "./RoachyGuide"
-import {PlaceKind} from "./Rules/PlaceRules"
+import {PlaceKind, runPlaces} from "./Rules/PlaceRules"
 import {Feeling, SIZES, nextSize} from "./Rules/StepRules"
 import {NerveRules, SpeedMeter, Spot, escapeSpot} from "./Rules/WalkRules"
 import {SoundName, Sounds} from "./Sounds"
@@ -84,6 +84,8 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   progress!: ProgressUI
   house!: Appear
   user: Spot = {x: 0, z: 0}
+  /** The spot on the surface nearest to your eyes. On a wall that is not where you stand. */
+  private eyes: Spot = {x: 0, z: 0}
   speed = 0
   moving = 0
 
@@ -506,6 +508,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
     const eye = cam.getWorldPosition()
     const seen = this.place.local(eye)
     // On a wall "towards you" is down, where you stand.
+    this.eyes = {x: seen.x, z: seen.z}
     this.user = {x: seen.x, z: this.place.kind === "wall" ? Math.max(seen.z, 0) + 90 : seen.z}
     this.watchWalking(getDeltaTime(), eye)
     this.finder.update(dt, cam)
@@ -573,9 +576,7 @@ export class RoachyLens extends BaseScriptComponent implements Game {
   }
 
   escape(me: Spot, taken: Spot[] = []): Spot | null {
-    const {x, z} = this.place.area
-    const places = [[0, -0.9], [0.5, -0.9], [0.85, -0.85], [-0.35, -0.9], [-0.85, -0.85], [0.85, -0.3]].map(([a, b]) => ({x: a * x, z: b * z}))
-    return escapeSpot(me, this.user, places, taken)
+    return escapeSpot(me, this.place.kind === "wall" ? [this.eyes, this.user] : this.user, runPlaces(me, this.place.area), taken)
   }
 
   /** Brings the task back after a note, and keeps Roachy's eyes on what matters. */

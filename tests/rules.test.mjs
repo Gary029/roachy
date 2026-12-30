@@ -78,7 +78,7 @@ test("spray needs range and aim", () => {
 // ---- The place and the brave steps ----
 // Lens Studio imports have no file ending, Node wants one.
 registerHooks({resolve: (what, context, next) => next(/^\.\/\w+$/.test(what) ? what + ".ts" : what, context)})
-const {AREAS, placeKind, towardsUser, TOWARDS_YOU} = await import("../Assets/Scripts/Rules/PlaceRules.ts")
+const {AREAS, freshSpot, mayGo, placeKind, runPlaces, towardsUser, TOWARDS_YOU} = await import("../Assets/Scripts/Rules/PlaceRules.ts")
 const {CALM, CRUMBS, CalmRules, FLIGHT, checkCrumb, cousinSpots, fleeLight, flightSpot, nextSize, SIZES, startSpot} = await import("../Assets/Scripts/Rules/StepRules.ts")
 const gap = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 
@@ -209,4 +209,52 @@ test("a frightened swarm never runs to one heap", () => {
     assert.ok(to && taken.every((t) => gap(t, to) > 6))
     taken.push(to)
   }
+})
+
+/** The nearest a straight walk from a to b ever comes to you. */
+function nearest(a, b, user) {
+  let best = Infinity
+  for (let i = 0; i <= 50; i++) best = Math.min(best, gap({x: a.x + ((b.x - a.x) * i) / 50, z: a.z + ((b.z - a.z) * i) / 50}, user))
+  return best
+}
+for (const [kind, area] of Object.entries(AREAS)) {
+  test(`${kind}: a run never brings him nearer on the way, even when you stand beside, behind or over him`, () => {
+    let runs = 0
+    for (let ux = -80; ux <= 80; ux += 10)
+      for (let uz = -60; uz <= 100; uz += 10)
+        for (let mx = -0.9; mx <= 0.91; mx += 0.3)
+          for (let mz = -0.9; mz <= 0.91; mz += 0.3) {
+            const me = {x: mx * area.x, z: mz * area.z}
+            const eyes = {x: ux, z: uz}
+            // On a wall you look at it from the front, and your body is below.
+            const you = kind === "wall" ? [eyes, {x: ux, z: Math.max(uz, 0) + 90}] : [eyes]
+            const to = escapeSpot(me, you, runPlaces(me, area))
+            if (!to) continue
+            runs++
+            assert.ok(Math.abs(to.x) <= area.x && Math.abs(to.z) <= area.z, "outside the lines")
+            for (const u of you) assert.ok(nearest(me, to, u) >= gap(me, u) - 0.01, `nearer on the way: ${JSON.stringify({me, u, to})}`)
+          }
+    assert.ok(runs > 5000, "he almost never finds a way out: " + runs)
+  })
+  test(`${kind}: from where the steps put him he can always run, wherever you stand in front`, () => {
+    for (const ux of [-70, -30, 0, 30, 70])
+      for (const me of [{x: 0, z: -area.z * 0.2}, startSpot("crumbs", kind, area, 1), startSpot("light", kind, area, 1)]) {
+        const eyes = {x: ux, z: kind === "wall" ? -10 : 70}
+        assert.ok(escapeSpot(me, kind === "wall" ? [eyes, {x: ux, z: 90}] : [eyes], runPlaces(me, area)), JSON.stringify({me, eyes}))
+      }
+  })
+  test(`${kind}: the next one never comes out nearer to you than the last one was`, () => {
+    for (const user of [{x: 0, z: 90}, {x: 5, z: 35}, {x: -50, z: 10}, {x: 0, z: -45}, {x: 45, z: -20}])
+      for (let turn = 0; turn < 3; turn++) {
+        const last = {x: 0, z: -area.z * 0.2}
+        const s = freshSpot(turn, last, user, area)
+        assert.ok(Math.abs(s.x) < area.x - 2 && Math.abs(s.z) < area.z - 2)
+        assert.ok(gap(s, user) >= gap(last, user) - 0.01, JSON.stringify({user, s}))
+      }
+  })
+}
+test("he only walks to his door when you are not in the way", () => {
+  const door = {x: 17, z: -4}
+  assert.ok(mayGo({x: -8, z: 3}, door, {x: 0, z: 90}))
+  assert.ok(!mayGo({x: -8, z: 3}, door, {x: 40, z: -10}))
 })

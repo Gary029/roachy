@@ -19,6 +19,7 @@ import {TheSwarm} from "./TheSwarm"
 import {StopHidesAll} from "./StopHidesAll"
 import {HowItFelt} from "./HowItFelt"
 import {RushTheSwarm} from "./RushTheSwarm"
+import {RushFromBeside} from "./RushFromBeside"
 import {SixStars} from "./SixStars"
 
 // One LEAF scenario per done criterion of devpost/design-brief.md, one per brave step, picking a place, and Stop.
@@ -46,6 +47,7 @@ export class RoachyTests extends BaseScriptComponent {
     {id: "stop_hides_all", typename: StopHidesAll.getTypeName()},
     {id: "how_it_felt", typename: HowItFelt.getTypeName()},
     {id: "rush_the_swarm", typename: RushTheSwarm.getTypeName()},
+    {id: "rush_from_beside", typename: RushFromBeside.getTypeName()},
     {id: "six_stars", typename: SixStars.getTypeName()}
   ]
 

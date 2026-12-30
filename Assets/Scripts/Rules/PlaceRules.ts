@@ -53,6 +53,27 @@ export function bendAway(dir: Spot, me: Spot, user: Spot): Spot {
   return {x: n.x * TOWARDS_YOU + side.x * k, z: n.z * TOWARDS_YOU + side.z * k}
 }
 
+/** He may walk to goal by himself: you are not standing that way. */
+export const mayGo = (me: Spot, goal: Spot, user: Spot): boolean => towardsUser(me, goal, user) <= TOWARDS_YOU
+
+/** Places he can run to: the back edge, both sides of his own row, and the front for when you stand behind him. */
+export function runPlaces(me: Spot, area: Area): Spot[] {
+  const parts = [[0, -0.9], [0.5, -0.9], [0.85, -0.85], [-0.35, -0.9], [-0.85, -0.85], [0.85, -0.3], [-0.85, -0.3], [0.85, 0.8], [-0.85, 0.8], [0, 0.85]]
+  const places = parts.map(([x, z]) => ({x: x * area.x, z: z * area.z}))
+  return [...places, {x: 0.85 * area.x, z: me.z}, {x: -0.85 * area.x, z: me.z}]
+}
+
+/** Where the next one comes out: not nearer to you than the last one was. */
+export function freshSpot(turn: number, last: Spot, user: Spot, area: Area): Spot {
+  const far = (p: Spot) => Math.hypot(p.x - user.x, p.z - user.z)
+  const at = ([x, z]: number[]) => ({x: x * area.x, z: z * area.z})
+  const spots = [[0.3, -0.3], [-0.2, -0.5], [0.5, -0.5]].map(at)
+  const usual = spots[turn % spots.length]
+  if (far(usual) >= far(last)) return usual
+  const corners = [[0.7, -0.7], [-0.7, -0.7], [0.7, 0.7], [-0.7, 0.7]].map(at)
+  return [...spots, ...corners].sort((a, b) => far(b) - far(a))[0]
+}
+
 export const inside = (p: Spot, a: Area, edge = 0): Spot => ({
   x: Math.max(-a.x + edge, Math.min(a.x - edge, p.x)),
   z: Math.max(-a.z + edge, Math.min(a.z - edge, p.z))
